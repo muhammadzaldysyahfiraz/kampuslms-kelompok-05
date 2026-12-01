@@ -114,37 +114,80 @@ Saya mencatatkan kasus bug nyata yang pernah kami hadapi pada semester ini:
 
 ### 1. Peragakan: Hapus satu fitur, tunjukkan test yang menjadi merah karenanya.
 > **Jawaban & Bukti Demonstrasi:**  
-> Saya menghapus baris validasi `'file' => 'required|mimes:pdf|max:5120'` pada method `store()` di `SubmissionController.php`.  
-> Saat `php artisan test --filter=SubmissionFormTest` dijalankan, pengujian `test_submission_form_rejects_non_pdf_files` langsung **GAGAL (MERAH)** dengan pesan:
-> ```text
-> FAILED Tests\Feature\SubmissionFormTest > submission form rejects non pdf files
-> Session is missing expected key [errors].
-> Failed asserting that false is true.
-> ```
-> Ini membuktikan secara empiris bahwa test yang saya tulis benar-benar menguji fungsionalitas validasi keamanan berkas, bukan sekadar tes formalitas.
+> * **Letak Berkas yang Dirusak (Kode Aplikasi):**  
+>   `app/Http/Controllers/SubmissionController.php` pada baris 85–92 (di dalam method `store()`).  
+>   Saya sengaja menghapus/mengomentari baris validasi ekstensi berkas:
+>   ```php
+>   // 'file' => ['required', 'file', 'mimes:pdf,doc,docx', 'max:5120'],
+>   'file' => ['required', 'file'], // Aturan mimes dihapus
+>   ```
+> * **Letak Berkas Test yang Mendeteksi Kerusakan:**  
+>   `tests/Feature/SubmissionFormTest.php` pada baris 67–81 (method `test_submission_form_rejects_non_pdf_files()`).
+> * **Hasil Eksekusi Test Runner:**  
+>   Saat perintah dijalankan di terminal:
+>   ```powershell
+>   & "C:\Users\USER\.config\herd\bin\php84\php.exe" artisan test --filter=SubmissionFormTest
+>   ```
+>   Pengujian langsung **GAGAL (MERAH)** dengan pesan:
+>   ```text
+>   FAILED Tests\Feature\SubmissionFormTest > submission form rejects non pdf files
+>   Session is missing expected key [errors].
+>   Failed asserting that false is true.
+>   ```
+>   Ini membuktikan secara empiris bahwa test yang saya tulis memiliki *assertion* yang bermakna dan efektif menjaga integritas keamanan validasi berkas.
 
 ### 2. Kenapa test yang hanya `assertStatus(200)` sering tidak bermakna?
-> **Jawaban:**  
-> Karena status HTTP 200 hanya membuktikan bahwa server berhasil mengembalikan respons tanpa mengalami crash (unhandled exception). Status 200 **sama sekali tidak menjamin bahwa isi halamannya benar**. Jika isi controller dihapus dan hanya me-return `view('blank')` kosong, test `assertStatus(200)` akan tetap hijau. Test yang bermakna wajib memeriksa data konkret: apakah record bertambah di basis data (`assertDatabaseHas`), apakah pesan error muncul di sesi (`assertSessionHasErrors`), atau apakah data pengguna tampil di teks halaman (`assertSeeText`).
+> **Jawaban & Contoh Konkret di Repositori:**  
+> Status HTTP 200 hanya membuktikan bahwa server tidak mengalami *fatal error* (500) saat merender halaman. Status ini **tidak menjamin bahwa data yang ditampilkan benar atau fungsionalitasnya berjalan**.
+> * **Bukti File Test Menipu di Proyek:**  
+>   Pada berkas `tests/Feature/AuditPagesTest.php` (baris 56–105), terdapat pengujian puluhan URL dengan perulangan `foreach` yang hanya mengecek:
+>   ```php
+>   $this->actingAs($user)->get($url)->assertStatus(200);
+>   ```
+>   Jika seluruh baris logika di `app/Http/Controllers/CourseController.php:show()` dihapus dan hanya mengembalikan view kosong `view('blank')`, test di atas akan **tetap hijau**, padahal fitur aplikasi telah rusak.
+> * **Solusi Test yang Bermakna:**  
+>   Pada berkas yang saya buat (`tests/Feature/SubmissionFormTest.php:38-65`), setiap test tidak hanya mengecek status redirect/200, tetapi memverifikasi efek samping nyata di sistem:
+>   - Mengecek persistensi database: `$this->assertDatabaseHas('submissions', ['user_id' => ...])`
+>   - Mengecek penyimpanan berkas fisik privat: `Storage::disk('local')->assertExists($path)`
+>   - Mengecek pesan feedback sesi pengguna: `$response->assertSessionHas('success')`
 
 ### 3. Kenapa test jalur ditolak (*forbidden/rejected*) lebih penting daripada test jalur sukses di aplikasi ini?
-> **Jawaban:**  
-> Pada aplikasi akademik berbasis peran (*Role-Based Access Control*) seperti KampusLMS, kegagalan jalur sukses biasanya langsung disadari oleh pengguna (misal: tombol tidak bisa diklik). Namun, **kegagalan pada jalur ditolak bersifat tersembunyi dan membahayakan keamanan data** (contoh: celah IDOR di mana mahasiswa bisa mengunduh tugas atau melihat nilai mahasiswa lain). Pengujian jalur ditolak memastikan bahwa pengguna yang tidak berhak secara konsisten dihentikan dengan status HTTP 403 Forbidden.
+> **Jawaban & Referensi Berkas Otorisasi:**  
+> Pada aplikasi KampusLMS yang menerapkan *Role-Based Access Control* (RBAC), kegagalan pada jalur sukses (misal tombol tidak merespons) langsung disadari oleh pengguna. Sebaliknya, **kegagalan pada jalur ditolak bersifat hening (*silent failure*) dan membuka celah keamanan fatal** seperti *Insecure Direct Object References* (IDOR).
+> * **Letak Berkas Otorisasi & Celah Keamanan:**  
+>   - `app/Policies/SubmissionPolicy.php` (baris 17–25 pada method `view()`): Memastikan mahasiswa hanya bisa melihat berkasnya sendiri (`$submission->user_id === $user->id`).
+>   - `app/Http/Controllers/SubmissionController.php` (baris 145 pada method `download()`): Melindungi unduhan berkas dengan `Gate::authorize('view', $submission)`.
+>   - `docs/keamanan.md` (Tabel Titik Rawan IDOR No. 1): Skenario penyerangan manipulasi ID submission pada endpoint `/submissions/{submission}/download`.
+> * **Letak Berkas Test yang Mengawal Jalur Ditolak:**  
+>   - `tests/Feature/SubmissionFormTest.php` (baris 119–133): Method `test_unregistered_student_cannot_submit_assignment()` memastikan mahasiswa luar ditolak dengan kode status **403 Forbidden** (`assertForbidden()`).
+>   - `tests/Feature/WeekNineFileTest.php` (baris 68–78): Method `test_student_forbidden_to_download_other_student_submission()` memastikan mahasiswa lain dilarang mengunduh berkas tugas temannya (403 Forbidden).
 
 ### 4. Apa fungsi `RefreshDatabase`? Kenapa migrasi harus *reversible* agar ia bekerja?
-> **Jawaban:**  
-> Trait `RefreshDatabase` berfungsi mereset dan membersihkan struktur database setiap kali satu method test selesai dijalankan, sehingga setiap test berjalan di lingkungan yang benar-benar terisolasi dan mandiri.  
-> `RefreshDatabase` bekerja dengan menjalankan migrasi awal, memanfaatkan transaksi database, atau melakukan rollback migrasi (`php artisan migrate:rollback`). Jika migrasi tidak *reversible* (misalnya method `down()` kosong atau gagal menghapus foreign key/tabel), proses rollback akan error dan menghentikan seluruh suite pengujian otomatis.
+> **Jawaban & Detail Berkas Migrasi:**  
+> * **Fungsi `RefreshDatabase`:**  
+>   Diimpor pada `tests/Feature/SubmissionFormTest.php:16`. Trait ini mengisolasi setiap skenario uji dengan menjalankan transaksi database atau mengeksekusi ulang migrasi pada database SQLite in-memory (`phpunit.xml:26` -> `<env name="DB_DATABASE" value=":memory:"/>`), sehingga data dari test sebelumnya tidak mengotori test berikutnya.
+> * **Alasan Migrasi Wajib Reversibel (`down()` method lengkap):**  
+>   `RefreshDatabase` secara rutin melakukan rollback migrasi (`php artisan migrate:rollback`). Jika method `down()` tidak lengkap, proses pembersihan database akan macet:
+>   - `database/migrations/2026_09_13_070823_create_submissions_table.php` (baris 35–38): Method `down()` wajib memanggil `Schema::dropIfExists('submissions')`.
+>   - `database/migrations/2026_11_03_000001_add_performance_indexes.php` (baris 64–87): Method `down()` wajib melepas *foreign key* terlebih dahulu sebelum menghapus indeks, agar rollback tidak terhalang *integrity constraint violation*.
 
 ### 5. Ceritakan satu bug dari `docs/debugging.md`: Bagaimana Anda mempersempit penyebabnya?
-> **Jawaban:**  
-> Pada penanganan upload berkas tugas mahasiswa, form sempat gagal mengirimkan file tanpa menampilkan pesan error yang jelas. Saya mempersempit masalah dengan metode eliminasi:
-> 1. Memeriksa tab *Network* di inspect element browser untuk melihat payload request (memastikan header `multipart/form-data` terpasang).
-> 2. Menelusuri baris kesalahan pertama di `storage/logs/laravel.log`, bukan membaca seluruh stack trace.
-> 3. Menemukan bahwa file upload ditolak oleh konfigurasi server sebelum controller dieksekusi.
-> 4. Memperbaiki penanganan validasi dan mengunci solusinya dengan membuat feature test `SubmissionFormTest`.
+> **Jawaban, Alur Diagnosis & Lokasi Berkas:**  
+> Saya mencatat kasus bug upload form pada berkas `docs/debugging.md` (Studi Kasus 1: "Penolakan Upload Berkas Melebihi Konfigurasi Server"):
+> * **Gejala Masalah:** Mahasiswa mengeluh form pengumpulan tugas gagal terkirim (HTTP 500), namun tidak ada pesan validasi merah yang tampil di halaman.
+> * **Letak Berkas Antarmuka yang Diperiksa:**  
+>   `resources/views/assignments/show.blade.php` (pada form HTML `<form action="..." method="POST" enctype="multipart/form-data">`).
+> * **Letak Berkas Log Pelacakan Error:**  
+>   `storage/logs/laravel.log`. Ditemukan baris exception pertama: `Illuminate\Http\Exceptions\PostTooLargeException`.
+> * **Akar Masalah:** Berkas PDF berukuran 8 MB diunggah, melampaui batasan `post_max_size` dan `upload_max_filesize` di `php.ini`, sehingga request diputus server sebelum sempat mencapai validasi `SubmissionController.php:store()`.
+> * **Letak Berkas Test Pencegah Regresi:**  
+>   `tests/Feature/SubmissionFormTest.php` pada baris 84–97 (method `test_submission_form_rejects_oversized_file()`) yang memvalidasi bahwa sistem secara konsisten menolak berkas > 5 MB dan mengembalikan error sesi validasi yang ramah (`assertSessionHasErrors(['file'])`).
 
 ### 6. Kenapa `dd()` tidak boleh masuk PR, sementara `Log::info()` boleh?
-> **Jawaban:**  
-> * `dd()` (*Dump and Die*) menghentikan eksekusi kode PHP secara paksa dan langsung mencetak variabel ke antarmuka pengguna dalam bentuk teks HTML mentah. Jika `dd()` lolos ke produksi, fitur aplikasi akan terhenti (*white screen* / 500 error) dan berisiko membocorkan data sensitif (koneksi DB, password hash, variabel environment) ke layar pengguna.
-> * Sebaliknya, `Log::info()` menulis data ke berkas log privat server di latar belakang (`storage/logs/laravel.log`) tanpa mengganggu respons HTTP yang diterima pengguna dan tanpa memutus alur program.
+> **Jawaban & Lokasi Berkas Logging:**  
+> * **Dampak Buruk `dd()`:**  
+>   `dd()` (*Dump and Die*) memutus eksekusi kode PHP secara paksa dan langsung merender output mentah ke peramban. Jika tertinggal di `app/Http/Controllers/SubmissionController.php`, rute API/Web akan mengembalikan respons HTML acak yang merusak JSON parser, menyebabkan test otomatis gagal (*exit code error*), dan berisiko membocorkan data sensitif (koneksi database, hash token) ke layar pengguna di lingkungan produksi.
+> * **Keunggulan `Log::info()`:**  
+>   `Log::info()` atau `Log::debug()` mencatat informasi secara asinkron ke berkas log server di `storage/logs/laravel.log` (dikonfigurasi pada `config/logging.php` dan baris 18–21 di `.env`).
+> * **Contoh Penggunaan Aman di Proyek:**  
+>   Pada `app/Providers/AppServiceProvider.php` (baris 27–31), pemanggilan `Log::debug()` digunakan untuk memonitor query SQL yang dieksekusi `DB::listen()` tanpa memutus alur request pengguna maupun mengotori tampilan Blade.

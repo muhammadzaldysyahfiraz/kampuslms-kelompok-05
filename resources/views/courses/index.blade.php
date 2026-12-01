@@ -18,7 +18,7 @@
         </div> {{-- Menutup area judul. --}}
 
         @can('create', \App\Models\Course::class) {{-- Policy menentukan apakah tombol tambah ditampilkan. --}}
-            <a href="{{ route('courses.create') }}" class="btn-primary flex-shrink-0 text-xs py-2"> {{-- Membuat link menuju form tambah course. --}}
+            <a href="{{ route('courses.create') }}" class="btn-primary flex-shrink-0 w-fit text-xs py-2"> {{-- Membuat link menuju form tambah course. --}}
                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"> {{-- Membuka ikon tambah. --}}
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" /> {{-- Membentuk simbol plus. --}}
                 </svg> {{-- Menutup ikon tambah. --}}
@@ -52,29 +52,29 @@
             <button type="submit" class="absolute right-2 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-md bg-[#111111] text-white text-[11px] font-semibold">Cari</button> {{-- Mengirim form pencarian ke server. --}}
         </form> {{-- Menutup form pencarian. --}}
 
-        <div class="flex items-center justify-between sm:justify-end gap-2"> {{-- Membuka area filter status dan mode tampilan. --}}
+        <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2"> {{-- Membuka area filter status dan mode tampilan. --}}
 
-            <div class="flex items-center gap-1" role="group" aria-label="Filter status mata kuliah"> {{-- Membuka kelompok tombol filter status. --}}
+            <div class="flex flex-wrap items-center gap-1" role="group" aria-label="Filter status mata kuliah"> {{-- Membuka kelompok tombol filter status. --}}
 
-                <a href="{{ route('courses.index', ['q' => request('q'), 'status' => 'all']) }}" class="px-2.5 py-1.5 rounded-md text-xs font-semibold transition-all {{ request('status', 'all') === 'all' ? 'bg-[#111111] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}"> {{-- Membuat filter semua status dan mempertahankan q. --}}
+                <a href="{{ route('courses.index', ['q' => request('q'), 'status' => 'all']) }}" class="px-2.5 py-1.5 rounded-md text-xs font-semibold whitespace-nowrap transition-all {{ request('status', 'all') === 'all' ? 'bg-[#111111] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}"> {{-- Membuat filter semua status dan mempertahankan q. --}}
                     Semua ({{ $totalCourseCount }}) {{-- Menampilkan jumlah seluruh course. --}}
                 </a> {{-- Menutup link filter semua. --}}
 
-                <a href="{{ route('courses.index', ['q' => request('q'), 'status' => 'active']) }}" class="px-2.5 py-1.5 rounded-md text-xs font-semibold transition-all {{ request('status') === 'active' ? 'bg-[#111111] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}"> {{-- Membuat filter status active sambil mempertahankan q. --}}
+                <a href="{{ route('courses.index', ['q' => request('q'), 'status' => 'active']) }}" class="px-2.5 py-1.5 rounded-md text-xs font-semibold whitespace-nowrap transition-all {{ request('status') === 'active' ? 'bg-[#111111] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}"> {{-- Membuat filter status active sambil mempertahankan q. --}}
                     Aktif ({{ $courseCounts->get('active', 0) }}) {{-- Menampilkan jumlah course aktif dari seluruh data. --}}
                 </a> {{-- Menutup link filter active. --}}
 
-                <a href="{{ route('courses.index', ['q' => request('q'), 'status' => 'draft']) }}" class="px-2.5 py-1.5 rounded-md text-xs font-semibold transition-all {{ request('status') === 'draft' ? 'bg-[#111111] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}"> {{-- Membuat filter status draft sambil mempertahankan q. --}}
-                    Draft ({{ $courseCounts->get('draft', 0) }}) {{-- Menampilkan jumlah course draft dari seluruh data. --}}
+                <a href="{{ route('courses.index', ['q' => request('q'), 'status' => 'draft']) }}" class="px-2.5 py-1.5 rounded-md text-xs font-semibold whitespace-nowrap transition-all {{ request('status') === 'draft' ? 'bg-[#111111] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}"> {{-- Membuat filter status draft sambil mempertahankan q. --}}
+                    Draf ({{ $courseCounts->get('draft', 0) }}) {{-- Menampilkan jumlah course draft dari seluruh data. --}}
                 </a> {{-- Menutup link filter draft. --}}
 
-                <a href="{{ route('courses.index', ['q' => request('q'), 'status' => 'archived']) }}" class="px-2.5 py-1.5 rounded-md text-xs font-semibold transition-all {{ request('status') === 'archived' ? 'bg-[#111111] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}"> {{-- Membuat filter status archived sambil mempertahankan q. --}}
+                <a href="{{ route('courses.index', ['q' => request('q'), 'status' => 'archived']) }}" class="px-2.5 py-1.5 rounded-md text-xs font-semibold whitespace-nowrap transition-all {{ request('status') === 'archived' ? 'bg-[#111111] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}"> {{-- Membuat filter status archived sambil mempertahankan q. --}}
                     Arsip ({{ $courseCounts->get('archived', 0) }}) {{-- Menampilkan jumlah course archived dari seluruh data. --}}
                 </a> {{-- Menutup link filter archived. --}}
 
             </div> {{-- Menutup kelompok filter status. --}}
 
-            <div class="flex items-center bg-slate-100 p-0.5 rounded-md border border-slate-200" role="group" aria-label="Pilihan tampilan data"> {{-- Membuka pilihan grid atau tabel. --}}
+            <div class="flex items-center bg-slate-100 p-0.5 rounded-md border border-slate-200 shrink-0" role="group" aria-label="Pilihan tampilan data"> {{-- Membuka pilihan grid atau tabel. --}}
 
                 <button type="button" onclick="switchViewMode('grid')" id="view-grid-btn" class="p-1 rounded text-slate-900 bg-white shadow-2xs transition-all cursor-pointer" title="Tampilan Kartu Grid" aria-label="Tampilan Kartu Grid" aria-pressed="true"> {{-- Tombol untuk menampilkan mode grid. --}}
                     <svg class="w-3.5 h-3.5" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"> {{-- Membuka ikon grid. --}}
@@ -96,31 +96,25 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-8"> {{-- Membuat grid responsif untuk kartu course. --}}
 
             @forelse ($courses as $course) {{-- Mengulangi data course yang sudah difilter dan dipaginasi dari controller. --}}
-                <div class="course-card two-tone-card group"> {{-- Membuka kartu mata kuliah Two-Tone Swiss Index. --}}
+                <div class="course-card two-tone-card group min-w-0"> {{-- Membuka kartu mata kuliah Two-Tone Swiss Index. --}}
 
-                    <div class="two-tone-body"> {{-- Membuka area isi utama kartu. --}}
-                        <div class="flex items-center justify-between gap-2 mb-2.5"> {{-- Membuka bagian kode, SKS, dan status. --}}
+                    <div class="two-tone-body min-w-0"> {{-- Membuka area isi utama kartu. --}}
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5"> {{-- Membuka bagian kode, SKS, dan status. --}}
 
-                            <div class="flex items-center gap-1.5"> {{-- Mengelompokkan kode dan SKS. --}}
-                                <span class="font-mono text-[11px] font-semibold text-slate-800 bg-slate-100 px-2 py-0.5 rounded border border-slate-200">{{ $course->code }}</span> {{-- Menampilkan kode mata kuliah. --}}
-                                <span class="font-mono text-[11px] font-medium text-slate-600">{{ $course->sks }} SKS</span> {{-- Menampilkan jumlah SKS. --}}
+                            <div class="flex items-center gap-1.5 min-w-0"> {{-- Mengelompokkan kode dan SKS. --}}
+                                <span class="font-mono text-[11px] font-semibold text-slate-800 bg-slate-100 px-2 py-0.5 rounded border border-slate-200 truncate max-w-[140px]">{{ $course->code }}</span> {{-- Menampilkan kode mata kuliah. --}}
+                                <span class="font-mono text-[11px] font-medium text-slate-600 shrink-0">{{ $course->sks }} SKS</span> {{-- Menampilkan jumlah SKS. --}}
                             </div> {{-- Menutup kelompok kode dan SKS. --}}
 
-                            @if ($course->status === 'active') {{-- Memeriksa apakah status course aktif. --}}
-                                <span class="status status-active"><span class="status-dot" aria-hidden="true"></span>Aktif</span> {{-- Menampilkan status aktif. --}}
-                            @elseif ($course->status === 'draft') {{-- Memeriksa apakah status course draft. --}}
-                                <span class="status status-draft"><span class="status-dot" aria-hidden="true"></span>Draft</span> {{-- Menampilkan status draft. --}}
-                            @else {{-- Menangani status archived. --}}
-                                <span class="status status-archived"><span class="status-dot" aria-hidden="true"></span>Diarsipkan</span> {{-- Menampilkan status arsip. --}}
-                            @endif {{-- Mengakhiri kondisi status. --}}
+                            <x-course-status :status="$course->status" />
 
                         </div> {{-- Menutup bagian header kartu. --}}
 
-                        <h2 class="text-sm font-bold text-slate-900 group-hover:text-slate-700 transition-colors line-clamp-1 mb-1"> {{-- Membuka judul mata kuliah. --}}
-                            <a href="{{ route('courses.show', $course) }}" class="focus:outline-none focus:underline">{{ $course->name }}</a> {{-- Menghubungkan nama course ke halaman detail. --}}
+                        <h2 class="text-sm font-bold text-slate-900 group-hover:text-slate-700 transition-colors line-clamp-1 [overflow-wrap:anywhere] mb-1"> {{-- Membuka judul mata kuliah. --}}
+                            <a href="{{ route('courses.show', $course) }}" title="{{ $course->name }}" class="focus:outline-none focus:underline">{{ $course->name }}</a> {{-- Menghubungkan nama course ke halaman detail. --}}
                         </h2> {{-- Menutup judul mata kuliah. --}}
 
-                        <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed font-normal"> {{-- Membuka deskripsi course. --}}
+                        <p class="text-xs text-slate-600 line-clamp-2 [overflow-wrap:anywhere] leading-relaxed font-normal"> {{-- Membuka deskripsi course. --}}
                             {{ $course->description ?? 'Kurikulum pembelajaran terpadu untuk program studi sistem informasi.' }} {{-- Menampilkan deskripsi atau teks default jika kosong. --}}
                         </p> {{-- Menutup deskripsi. --}}
                     </div> {{-- Menutup area isi utama kartu. --}}
@@ -171,7 +165,7 @@
                     @if (request()->filled('q') || request('status', 'all') !== 'all') {{-- Memeriksa apakah kosong karena search atau filter. --}}
                         <h3 class="text-sm font-bold text-slate-900 mb-1">Tidak ada mata kuliah ditemukan</h3>
                         <p class="text-xs text-slate-600 mb-4 max-w-sm">Tidak ada mata kuliah yang sesuai dengan kata kunci atau filter status yang dipilih.</p>
-                        <a href="{{ route('courses.index') }}" class="btn-outline text-xs">Reset Pencarian & Filter</a>
+                        <a href="{{ route('courses.index') }}" class="btn-outline text-xs">Reset Filter & Pencarian</a>
                     @else {{-- Menangani kondisi database memang belum memiliki course. --}}
                         <h3 class="text-sm font-bold text-slate-900 mb-1">Belum ada mata kuliah</h3>
                         <p class="text-xs text-slate-600 mb-4 max-w-sm">Daftar perkuliahan semester ini masih kosong atau belum diterbitkan.</p>
@@ -188,99 +182,99 @@
     <div id="courses-table-view" class="hidden"> {{-- Membuka tampilan tabel dan menyembunyikannya secara default. --}}
         <div class="lms-card overflow-hidden mb-6"> {{-- Membuka container tabel. --}}
 
-            <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between"> {{-- Membuka header tabel. --}}
+            <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2"> {{-- Membuka header tabel. --}}
                 <h3 class="section-title">Tabel mata kuliah</h3> {{-- Menampilkan judul tabel. --}}
-                <span class="text-xs text-slate-600 font-mono">{{ $courses->count() }} data halaman ini</span> {{-- Menampilkan jumlah course yang sedang ada di halaman aktif. --}}
+                <span class="text-xs text-slate-600 font-mono">
+                    @if ($courses->hasPages())
+                        Halaman {{ $courses->currentPage() }} dari {{ $courses->lastPage() }} ·
+                    @endif
+                    {{ $courses->count() }} data halaman ini
+                </span> {{-- Menampilkan jumlah course yang sedang ada di halaman aktif. --}}
             </div> {{-- Menutup header tabel. --}}
 
-            <div class="overflow-x-auto"> {{-- Membuat tabel dapat di-scroll secara horizontal pada layar kecil. --}}
-                <table class="w-full text-left text-xs" id="courses-table" aria-label="Tabel daftar mata kuliah"> {{-- Membuka tabel course. --}}
+            @if ($courses->isNotEmpty())
+                <div class="overflow-x-auto"> {{-- Membuat tabel dapat di-scroll secara horizontal pada layar kecil. --}}
+                    <table class="w-full text-left text-xs" id="courses-table" aria-label="Tabel daftar mata kuliah"> {{-- Membuka tabel course. --}}
 
-                    <thead class="bg-slate-50/50 text-[11px] font-semibold text-slate-600 border-b border-slate-200"> {{-- Membuka kepala tabel. --}}
-                        <tr> {{-- Membuka baris header. --}}
-                            <th scope="col" class="px-5 py-2.5">Kode</th> {{-- Menampilkan kolom kode. --}}
-                            <th scope="col" class="px-5 py-2.5">Nama Mata Kuliah</th> {{-- Menampilkan kolom nama. --}}
-                            <th scope="col" class="px-5 py-2.5">SKS</th> {{-- Menampilkan kolom SKS. --}}
-                            <th scope="col" class="px-5 py-2.5">Dosen Pengampu</th> {{-- Menampilkan kolom dosen. --}}
-                            <th scope="col" class="px-5 py-2.5">Status</th> {{-- Menampilkan kolom status. --}}
-                            <th scope="col" class="px-5 py-2.5 text-right">Aksi</th> {{-- Menampilkan kolom aksi. --}}
-                        </tr> {{-- Menutup baris header. --}}
-                    </thead> {{-- Menutup kepala tabel. --}}
+                        <thead class="bg-slate-50/50 text-[11px] font-semibold text-slate-600 border-b border-slate-200"> {{-- Membuka kepala tabel. --}}
+                            <tr> {{-- Membuka baris header. --}}
+                                <th scope="col" class="px-5 py-2.5">Kode</th> {{-- Menampilkan kolom kode. --}}
+                                <th scope="col" class="px-5 py-2.5">Nama Mata Kuliah</th> {{-- Menampilkan kolom nama. --}}
+                                <th scope="col" class="px-5 py-2.5">SKS</th> {{-- Menampilkan kolom SKS. --}}
+                                <th scope="col" class="px-5 py-2.5">Dosen Pengampu</th> {{-- Menampilkan kolom dosen. --}}
+                                <th scope="col" class="px-5 py-2.5">Status</th> {{-- Menampilkan kolom status. --}}
+                                <th scope="col" class="px-5 py-2.5 text-right">Aksi</th> {{-- Menampilkan kolom aksi. --}}
+                            </tr> {{-- Menutup baris header. --}}
+                        </thead> {{-- Menutup kepala tabel. --}}
 
-                    <tbody class="divide-y divide-slate-100 text-slate-700"> {{-- Membuka isi tabel. --}}
+                        <tbody class="divide-y divide-slate-100 text-slate-700"> {{-- Membuka isi tabel. --}}
 
-                        @forelse ($courses as $course) {{-- Mengulangi course hasil query server-side. --}}
-                            <tr class="hover:bg-slate-50 transition-colors"> {{-- Membuka satu baris course. --}}
+                            @foreach ($courses as $course) {{-- Mengulangi course hasil query server-side. --}}
+                                <tr class="hover:bg-slate-50 transition-colors"> {{-- Membuka satu baris course. --}}
 
-                                <td class="px-5 py-3 font-mono font-semibold text-slate-900">{{ $course->code }}</td> {{-- Menampilkan kode course. --}}
+                                    <td class="px-5 py-3 font-mono font-semibold text-slate-900 whitespace-nowrap">{{ $course->code }}</td> {{-- Menampilkan kode course. --}}
 
-                                <td class="px-5 py-3 font-semibold text-slate-900"> {{-- Membuka kolom nama course. --}}
-                                    <a href="{{ route('courses.show', $course) }}" class="hover:underline focus:outline-none focus:underline">{{ $course->name }}</a> {{-- Menghubungkan nama course ke halaman detail. --}}
-                                </td> {{-- Menutup kolom nama. --}}
+                                    <td class="px-5 py-3 font-semibold text-slate-900 min-w-[200px] max-w-xs"> {{-- Membuka kolom nama course. --}}
+                                        <a href="{{ route('courses.show', $course) }}" title="{{ $course->name }}" class="hover:underline focus:outline-none focus:underline line-clamp-2 [overflow-wrap:anywhere]">{{ $course->name }}</a> {{-- Menghubungkan nama course ke halaman detail. --}}
+                                    </td> {{-- Menutup kolom nama. --}}
 
-                                <td class="px-5 py-3 font-mono text-slate-600">{{ $course->sks }} SKS</td> {{-- Menampilkan jumlah SKS. --}}
+                                    <td class="px-5 py-3 font-mono text-slate-600 whitespace-nowrap">{{ $course->sks }} SKS</td> {{-- Menampilkan jumlah SKS. --}}
 
-                                <td class="px-5 py-3 text-slate-700">{{ $course->lecturer->name ?? 'Belum Ditugaskan' }}</td> {{-- Menampilkan nama dosen dari relasi lecturer. --}}
+                                    <td class="px-5 py-3 text-slate-700 max-w-[180px] truncate" title="{{ $course->lecturer->name ?? 'Belum Ditugaskan' }}">{{ $course->lecturer->name ?? 'Belum Ditugaskan' }}</td> {{-- Menampilkan nama dosen dari relasi lecturer. --}}
 
-                                <td class="px-5 py-3"> {{-- Membuka kolom status. --}}
-                                    @if ($course->status === 'active') {{-- Memeriksa status active. --}}
-                                        <span class="status status-active"><span class="status-dot" aria-hidden="true"></span>Aktif</span> {{-- Menampilkan status aktif. --}}
-                                    @elseif ($course->status === 'draft') {{-- Memeriksa status draft. --}}
-                                        <span class="status status-draft"><span class="status-dot" aria-hidden="true"></span>Draft</span> {{-- Menampilkan status draft. --}}
-                                    @else {{-- Menangani status archived. --}}
-                                        <span class="status status-archived"><span class="status-dot" aria-hidden="true"></span>Diarsipkan</span> {{-- Menampilkan status arsip. --}}
-                                    @endif {{-- Mengakhiri kondisi status. --}}
-                                </td> {{-- Menutup kolom status. --}}
+                                    <td class="px-5 py-3 whitespace-nowrap"> {{-- Membuka kolom status. --}}
+                                        <x-course-status :status="$course->status" />
+                                    </td> {{-- Menutup kolom status. --}}
 
-                                <td class="px-5 py-3 text-right"> {{-- Membuka kolom aksi. --}}
-                                    <div class="inline-flex items-center gap-1"> {{-- Membuka kelompok tombol aksi. --}}
+                                    <td class="px-5 py-3 text-right whitespace-nowrap"> {{-- Membuka kolom aksi. --}}
+                                        <div class="inline-flex items-center gap-1"> {{-- Membuka kelompok tombol aksi. --}}
 
-                                        <a href="{{ route('courses.show', $course) }}" class="px-2 py-1 rounded text-xs font-semibold text-slate-800 hover:text-slate-950 hover:bg-slate-100 transition-colors" aria-label="Lihat detail {{ $course->name }}">{{ $activeRole === 'mahasiswa' ? 'Buka' : 'Lihat' }}</a> {{-- Membuka detail course. --}}
+                                            <a href="{{ route('courses.show', $course) }}" class="px-2 py-1 rounded text-xs font-semibold text-slate-800 hover:text-slate-950 hover:bg-slate-100 transition-colors" aria-label="Lihat detail {{ $course->name }}">{{ $activeRole === 'mahasiswa' ? 'Buka' : 'Lihat' }}</a> {{-- Membuka detail course. --}}
 
-                                        @if ($activeRole !== 'mahasiswa') {{-- Hanya admin atau dosen yang mendapatkan aksi edit dan hapus. --}}
-                                            @can('update', $course)
-                                                <span class="text-slate-300" aria-hidden="true">•</span> {{-- Menampilkan pemisah aksi. --}}
-                                                <a href="{{ route('courses.edit', $course) }}" class="px-2 py-1 rounded text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors" aria-label="Edit {{ $course->name }}">Edit</a> {{-- Blade hanya menyaring tampilan; controller tetap mengotorisasi request. --}}
-                                            @endcan
+                                            @if ($activeRole !== 'mahasiswa') {{-- Hanya admin atau dosen yang mendapatkan aksi edit dan hapus. --}}
+                                                @can('update', $course)
+                                                    <span class="text-slate-300" aria-hidden="true">•</span> {{-- Menampilkan pemisah aksi. --}}
+                                                    <a href="{{ route('courses.edit', $course) }}" class="px-2 py-1 rounded text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors" aria-label="Edit {{ $course->name }}">Edit</a> {{-- Blade hanya menyaring tampilan; controller tetap mengotorisasi request. --}}
+                                                @endcan
 
-                                            @can('delete', $course)
-                                                <span class="text-slate-300" aria-hidden="true">•</span> {{-- Menampilkan pemisah aksi. --}}
-                                                <form action="{{ route('courses.destroy', $course) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus mata kuliah {{ $course->name }}?')" class="inline"> {{-- Membuat form DELETE untuk menghapus course. --}}
-                                                    @csrf {{-- Menambahkan token CSRF untuk melindungi form. --}}
-                                                    @method('DELETE') {{-- Mengubah method POST HTML menjadi DELETE untuk resource route Laravel. --}}
-                                                    <button type="submit" class="px-2 py-1 rounded text-xs font-medium text-rose-700 hover:text-rose-900 hover:bg-rose-50 transition-colors cursor-pointer" aria-label="Hapus mata kuliah {{ $course->name }}">Hapus</button> {{-- Menjalankan penghapusan setelah konfirmasi. --}}
-                                                </form> {{-- Menutup form hapus. --}}
-                                            @endcan
-                                        @endif {{-- Mengakhiri kondisi role aksi. --}}
-                                    </div> {{-- Menutup kelompok aksi. --}}
-                                </td> {{-- Menutup kolom aksi. --}}
+                                                @can('delete', $course)
+                                                    <span class="text-slate-300" aria-hidden="true">•</span> {{-- Menampilkan pemisah aksi. --}}
+                                                    <form action="{{ route('courses.destroy', $course) }}" method="POST" onsubmit="return confirm({{ \Illuminate\Support\Js::from('Apakah Anda yakin ingin menghapus mata kuliah ' . $course->name . '?') }})" class="inline"> {{-- Membuat form DELETE untuk menghapus course. --}}
+                                                        @csrf {{-- Menambahkan token CSRF untuk melindungi form. --}}
+                                                        @method('DELETE') {{-- Mengubah method POST HTML menjadi DELETE untuk resource route Laravel. --}}
+                                                        <button type="submit" class="px-2 py-1 rounded text-xs font-medium text-rose-700 hover:text-rose-900 hover:bg-rose-50 transition-colors cursor-pointer" aria-label="Hapus mata kuliah {{ $course->name }}">Hapus</button> {{-- Menjalankan penghapusan setelah konfirmasi. --}}
+                                                    </form> {{-- Menutup form hapus. --}}
+                                                @endcan
+                                            @endif {{-- Mengakhiri kondisi role aksi. --}}
+                                        </div> {{-- Menutup kelompok aksi. --}}
+                                    </td> {{-- Menutup kolom aksi. --}}
 
-                            </tr> {{-- Menutup satu baris course. --}}
+                                </tr> {{-- Menutup satu baris course. --}}
+                            @endforeach
 
-                        @empty {{-- Menangani tabel tanpa hasil. --}}
-                            <tr> {{-- Membuka baris pesan kosong. --}}
-                                <td colspan="6" class="px-5 py-8 text-center text-slate-600"> {{-- Menggabungkan seluruh kolom untuk pesan kosong. --}}
-
-                                    @if (request()->filled('q') || request('status', 'all') !== 'all') {{-- Memeriksa apakah kosong karena pencarian atau filter. --}}
-                                        <p class="font-bold text-slate-800 mb-1">Tidak ada mata kuliah yang cocok</p> {{-- Menampilkan judul hasil kosong. --}}
-                                        <p class="text-xs text-slate-600 mb-3">Tidak ditemukan hasil sesuai kata kunci atau filter status.</p> {{-- Menjelaskan bahwa filter tidak menemukan hasil. --}}
-                                        <a href="{{ route('courses.index') }}" class="btn-outline text-xs">Reset Filter & Pencarian</a> {{-- Menyediakan tombol reset. --}}
-                                    @else {{-- Menangani kondisi database memang kosong. --}}
-                                        <p class="font-bold text-slate-800 mb-1">Belum ada mata kuliah</p> {{-- Menampilkan pesan database kosong. --}}
-                                    @endif {{-- Mengakhiri kondisi hasil kosong. --}}
-
-                                </td> {{-- Menutup sel pesan kosong. --}}
-                            </tr> {{-- Menutup baris pesan kosong. --}}
-                        @endforelse {{-- Mengakhiri perulangan tabel. --}}
-
-                    </tbody> {{-- Menutup isi tabel. --}}
-                </table> {{-- Menutup tabel. --}}
-            </div> {{-- Menutup wrapper tabel. --}}
+                        </tbody> {{-- Menutup isi tabel. --}}
+                    </table> {{-- Menutup tabel. --}}
+                </div> {{-- Menutup wrapper tabel. --}}
+            @else
+                <div class="px-6 py-10 text-center text-slate-600">
+                    @if (request()->filled('q') || request('status', 'all') !== 'all')
+                        <p class="text-sm font-bold text-slate-800 mb-1">Tidak ada mata kuliah yang cocok</p>
+                        <p class="text-xs text-slate-600 mb-4 max-w-sm mx-auto">Tidak ditemukan hasil sesuai kata kunci atau filter status.</p>
+                        <a href="{{ route('courses.index') }}" class="btn-outline text-xs">Reset Filter & Pencarian</a>
+                    @else
+                        <p class="text-sm font-bold text-slate-800 mb-1">Belum ada mata kuliah</p>
+                        <p class="text-xs text-slate-600 mb-4 max-w-sm mx-auto">Daftar perkuliahan semester ini masih kosong atau belum diterbitkan.</p>
+                        @can('create', \App\Models\Course::class)
+                            <a href="{{ route('courses.create') }}" class="btn-primary text-xs">Tambah Mata Kuliah Baru</a>
+                        @endcan
+                    @endif
+                </div>
+            @endif
         </div> {{-- Menutup container tabel. --}}
     </div> {{-- Menutup tampilan tabel. --}}
 
     @if ($courses->hasPages()) {{-- Menampilkan pagination hanya jika jumlah data membutuhkan lebih dari satu halaman. --}}
-        <div class="mt-6 flex justify-center"> {{-- Membuat container pagination berada di tengah. --}}
+        <div class="mt-6"> {{-- Membuat container pagination penuh lebar agar selaras dengan layout Tailwind pagination. --}}
             {{ $courses->links() }} {{-- Menampilkan tombol pagination Laravel dengan query string q dan status yang dipertahankan oleh withQueryString(). --}}
         </div> {{-- Menutup container pagination. --}}
     @endif {{-- Mengakhiri kondisi pagination. --}}

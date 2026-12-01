@@ -45,15 +45,8 @@
 
         <div class="mt-4 sm:mt-5 bg-white py-6 sm:py-7 px-5 sm:px-8 shadow-sm border border-slate-200/90 rounded-2xl">
             
-            {{-- Flash Notification Alerts --}}
-            @if (session('success'))
-                <div class="mb-5 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 flex items-start gap-2.5">
-                    <svg class="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                    </svg>
-                    <span>{{ session('success') }}</span>
-                </div>
-            @endif
+            {{-- Flash Notification Alerts (Seragam dengan layout utama: success, error, warning, info) --}}
+            <x-flash-messages containerClass="mb-5 space-y-2" />
 
             @if ($errors->any())
                 <div class="mb-5 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800 flex items-start gap-2.5">

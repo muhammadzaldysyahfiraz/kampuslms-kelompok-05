@@ -181,7 +181,7 @@
                                 {{ $course->sks }} SKS
                             </span>
                             @if ($course->status === 'active')
-                                <span class="status status-active text-xs"><span class="status-dot" aria-hidden="true"></span>Aktif</span>
+                                <x-course-status :status="$course->status" />
                             @endif
                         </div>
                         <h3 class="text-base sm:text-lg font-bold text-slate-900 truncate">

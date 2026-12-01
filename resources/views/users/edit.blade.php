@@ -17,7 +17,7 @@
             {{-- Form Header --}}
             <div class="border-b border-slate-100 pb-5 mb-6">
                 <div class="flex items-center gap-3 mb-1.5">
-                    <div class="w-8 h-8 rounded-lg bg-slate-100 text-slate-800 flex items-center justify-center font-bold" aria-hidden="true">
+                    <div class="w-8 h-8 rounded-lg bg-slate-100 text-slate-800 flex items-center justify-center font-bold shrink-0" aria-hidden="true">
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
                         </svg>
@@ -32,21 +32,7 @@
             </div>
 
             {{-- Error Summary Alert if any --}}
-            @if ($errors->any())
-                <div class="p-4 rounded-lg bg-rose-50 border border-rose-200 mb-6" role="alert" aria-labelledby="user-edit-errors">
-                    <div class="flex items-center gap-2 text-rose-800 text-xs font-bold mb-1">
-                        <svg class="w-4 h-4" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" />
-                        </svg>
-                        <span id="user-edit-errors">Terdapat beberapa kesalahan pengisian formulir:</span>
-                    </div>
-                    <ul class="list-disc list-inside text-xs text-rose-800 space-y-0.5 font-normal">
-                        @foreach ($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
-                </div>
-            @endif
+            <x-form-errors id="user-edit-errors" />
 
             {{-- Form Edit Pengguna --}}
             <form action="{{ route('users.update', $user) }}" method="POST" class="space-y-5">
@@ -101,7 +87,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label for="role" class="form-label">
-                            Peran Pengguna (Role) <span class="text-rose-700" aria-hidden="true">*</span>
+                            Peran Pengguna <span class="text-rose-700" aria-hidden="true">*</span>
                         </label>
                         <select
                             id="role"
@@ -165,7 +151,7 @@
                 </div>
 
                 {{-- Tombol Aksi Form --}}
-                <div class="pt-4 border-t border-slate-100 flex items-center justify-end gap-3">
+                <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-end gap-3">
                     <a href="{{ route('users.index') }}" class="btn-outline">
                         Batal
                     </a>

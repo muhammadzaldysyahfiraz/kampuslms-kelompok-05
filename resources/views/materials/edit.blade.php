@@ -17,6 +17,8 @@
             <span class="font-normal text-slate-600">— {{ $material->title }}</span>
         </h1>
 
+        <x-form-errors />
+
         @can('update', $material)
         <form action="{{ route('materials.update', $material) }}" method="POST" enctype="multipart/form-data">
             @csrf

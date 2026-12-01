@@ -37,11 +37,11 @@
          TOP NAVIGATION BAR (Sesuai Spesifikasi Modul Kuliah & Minimalist UI)
          ==================================================================== --}}
     <header class="sticky top-0 z-30 bg-white border-b border-slate-200" role="banner">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-2">
             
             {{-- Logo Brand & Desktop Navbar Links --}}
-            <div class="flex items-center gap-6">
-                <a href="{{ route('dashboard') }}" class="flex items-center gap-2.5 group" aria-label="Beranda KampusLMS">
+            <div class="flex items-center gap-4 lg:gap-6 min-w-0">
+                <a href="{{ route('dashboard') }}" class="flex items-center gap-2.5 group shrink-0" aria-label="Beranda KampusLMS">
                     <div class="w-7 h-7 rounded-lg bg-[#111111] text-white flex items-center justify-center font-bold text-xs shadow-2xs group-hover:scale-105 transition-transform" aria-hidden="true">
                         <svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm0 0v-3.675A55.378 55.378 0 0 1 12 8.443m-7.007 11.55A5.981 5.981 0 0 0 6.75 15.75v-1.5" />
@@ -65,7 +65,7 @@
             </div>
 
             {{-- Right Context: Profile & Auth Action --}}
-            <div class="flex items-center gap-3">
+            <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
                 @auth
                     @php
                         $navUnreadCount = auth()->user()->unreadNotifications()->count();
@@ -123,7 +123,7 @@
                                         $itemData = $notif->data ?? [];
                                         $itemTitle = $itemData['title'] ?? ($itemData['assignment_title'] ?? 'Pemberitahuan');
                                         if (isset($itemData['assignment_title']) && !isset($itemData['title'])) {
-                                            $itemTitle = 'Nilai: ' . $itemData['assignment_title'];
+                                            $itemTitle = 'Nilai Dirilis: ' . $itemData['assignment_title'];
                                         }
                                         $itemCourse = $itemData['course_name'] ?? null;
                                     @endphp
@@ -166,13 +166,13 @@
                             <p class="text-xs font-bold text-slate-900 truncate leading-tight">
                                 {{ auth()->user()->name }}
                             </p>
-                            <div class="flex items-center gap-1.5 mt-0.5">
-                                <span class="status status-{{ auth()->user()->role }} text-[10px] py-0 leading-none">
+                            <div class="flex items-center gap-1.5 mt-0.5 min-w-0">
+                                <span class="status status-{{ auth()->user()->role }} text-[10px] py-0 leading-none shrink-0">
                                     <span class="status-dot" aria-hidden="true"></span>
                                     {{ ucfirst(auth()->user()->role) }}
                                 </span>
                                 @if (auth()->user()->nim_nip)
-                                    <span class="text-[10px] text-slate-400 font-mono">· {{ auth()->user()->nim_nip }}</span>
+                                    <span class="text-[10px] text-slate-400 font-mono truncate">· {{ auth()->user()->nim_nip }}</span>
                                 @endif
                             </div>
                         </div>
@@ -182,7 +182,7 @@
                             @csrf
                             <button 
                                 type="submit" 
-                                title="Keluar dari akun (Logout)" 
+                                title="Keluar dari akun" 
                                 class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-rose-50 hover:border-rose-200 hover:text-rose-700 text-xs font-semibold text-slate-700 transition-colors cursor-pointer"
                                 aria-label="Keluar dari akun"
                             >
@@ -212,7 +212,7 @@
         </div>
 
         {{-- Mobile Nav Menu (Menggunakan $navItems yang sama dengan desktop, 44px touch targets) --}}
-        <nav id="mobile-nav-drawer" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1" aria-label="Navigasi Mobile">
+        <nav id="mobile-nav-drawer" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1" aria-label="Navigasi Seluler">
             @foreach ($navItems as $item)
                 <a href="{{ $item['url'] }}"
                    aria-current="{{ $item['active'] ? 'page' : 'false' }}"
@@ -233,9 +233,9 @@
             @endauth
 
             @auth
-                <div class="pt-2 mt-2 border-t border-slate-100 flex items-center justify-between px-3">
-                    <span class="text-xs text-slate-600 truncate">{{ auth()->user()->name }} ({{ auth()->user()->role }})</span>
-                    <form action="{{ route('logout') }}" method="POST" class="inline">
+                <div class="pt-2 mt-2 border-t border-slate-100 flex items-center justify-between gap-3 px-3">
+                    <span class="text-xs text-slate-600 truncate min-w-0 flex-1">{{ auth()->user()->name }} ({{ auth()->user()->role }})</span>
+                    <form action="{{ route('logout') }}" method="POST" class="inline shrink-0">
                         @csrf
                         <button type="submit" class="inline-flex items-center min-h-11 px-2 text-xs text-rose-600 hover:text-rose-700 font-semibold cursor-pointer">
                             Keluar
@@ -253,41 +253,7 @@
     </header>
 
     {{-- Flash Message Notification Banner (Spot Pastels with ARIA and Auto-Dismiss) --}}
-    @if (session('success'))
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 w-full transition-opacity duration-300" id="flash-success" role="status" aria-live="polite">
-            <div class="p-3.5 rounded-lg bg-[#EDF3EC] border border-[#245228]/30 text-[#245228] text-xs font-semibold flex items-center justify-between shadow-2xs">
-                <div class="flex items-center gap-2.5">
-                    <svg class="w-4 h-4 flex-shrink-0 text-[#245228]" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-                    </svg>
-                    <span>{{ session('success') }}</span>
-                </div>
-                <button type="button" onclick="dismissFlash('flash-success')" class="text-[#245228]/70 hover:text-[#245228] p-1.5 rounded hover:bg-[#245228]/10 cursor-pointer transition-colors" aria-label="Tutup notifikasi berhasil">
-                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
-                    </svg>
-                </button>
-            </div>
-        </div>
-    @endif
-
-    @if (session('error'))
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 w-full transition-opacity duration-300" id="flash-error" role="alert" aria-live="assertive">
-            <div class="p-3.5 rounded-lg bg-[#FDEBEC] border border-[#8C2220]/30 text-[#8C2220] text-xs font-semibold flex items-center justify-between shadow-2xs">
-                <div class="flex items-center gap-2.5">
-                    <svg class="w-4 h-4 flex-shrink-0 text-[#8C2220]" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" />
-                    </svg>
-                    <span>{{ session('error') }}</span>
-                </div>
-                <button type="button" onclick="dismissFlash('flash-error')" class="text-[#8C2220]/70 hover:text-[#8C2220] p-1.5 rounded hover:bg-[#8C2220]/10 cursor-pointer transition-colors" aria-label="Tutup peringatan kesalahan">
-                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
-                    </svg>
-                </button>
-            </div>
-        </div>
-    @endif
+    <x-flash-messages containerClass="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 w-full space-y-2" />
 
     {{-- Konten Utama via Blade Slot (WCAG 2.4.1 Landmark) --}}
     <main id="main-content" tabindex="-1" class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full focus:outline-none">
@@ -376,20 +342,14 @@
             }
         }
 
-        function dismissFlash(id) {
-            const el = document.getElementById(id);
-            if (el) {
-                el.style.opacity = '0';
-                setTimeout(() => el.remove(), 300);
-            }
-        }
-
         // Auto-dismiss flash message after 6 seconds (Nielsen H1: Visibility of System Status)
         document.addEventListener('DOMContentLoaded', () => {
-            const successFlash = document.getElementById('flash-success');
-            if (successFlash) {
-                setTimeout(() => dismissFlash('flash-success'), 6000);
-            }
+            document.querySelectorAll('[data-flash-auto-dismiss]').forEach((el) => {
+                setTimeout(() => {
+                    el.style.opacity = '0';
+                    setTimeout(() => el.remove(), 300);
+                }, 6000);
+            });
         });
 
         // Global Keyboard Shortcut: Cmd/Ctrl + K or "/" to focus active search input (Norman Signifier & Mapping)

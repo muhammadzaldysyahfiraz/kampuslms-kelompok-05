@@ -13,7 +13,7 @@
             dari <span class="font-semibold text-slate-900 font-mono">{{ $paginator->total() }}</span> data
         </p>
 
-        <div class="flex items-center gap-1.5">
+        <div class="flex flex-wrap items-center justify-between sm:justify-end gap-1.5">
 
             {{-- Halaman sebelumnya --}}
             @if ($paginator->onFirstPage())
@@ -34,8 +34,13 @@
                 </a>
             @endif
 
-            {{-- Nomor halaman (disembunyikan di layar sempit agar tidak terjadi overflow horizontal) --}}
-            <div class="hidden sm:flex items-center gap-1.5">
+            {{-- Ringkasan halaman aktif khusus layar sempit (< sm) --}}
+            <span class="sm:hidden text-xs font-mono font-semibold text-slate-700 px-2">
+                Hal. {{ $paginator->currentPage() }} / {{ $paginator->lastPage() }}
+            </span>
+
+            {{-- Nomor halaman (wrap rapi agar tidak meluber jika halaman sangat banyak) --}}
+            <div class="hidden sm:flex flex-wrap items-center justify-center gap-1.5">
                 @foreach ($elements as $element)
                     @if (is_string($element))
                         <span class="inline-flex items-center justify-center h-11 w-9 text-xs font-semibold text-slate-400 cursor-default" aria-hidden="true">{{ $element }}</span>

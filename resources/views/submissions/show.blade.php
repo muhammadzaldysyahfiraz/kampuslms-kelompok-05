@@ -68,12 +68,12 @@
                 <span>
                     @if ($submission->grade)
                         @can('view', $submission->grade)
-                            <strong class="text-slate-900 font-semibold text-sm">{{ $submission->grade->score }}</strong> / {{ $submission->assignment->max_score ?? 100 }} pts
+                            <strong class="text-slate-900 font-semibold text-sm">{{ $submission->grade->score }}</strong> / {{ $submission->assignment->max_score ?? 100 }} poin
                         @else
                             <strong class="text-slate-900">Belum dapat dilihat</strong>
                         @endcan
                     @else
-                        <strong class="text-slate-900">Belum Dinilai</strong> / {{ $submission->assignment->max_score ?? 100 }} pts
+                        <strong class="text-slate-900">Belum Dinilai</strong> / {{ $submission->assignment->max_score ?? 100 }} poin
                     @endif
                 </span>
             </div>
@@ -84,84 +84,71 @@
                     <p class="text-xs text-slate-700 leading-relaxed whitespace-pre-line">{{ $submission->grade->feedback }}</p>
                 </div>
             @endif
-
-            {{-- Formulir Input Nilai (Khusus Dosen Pengampu & Admin) --}}
-            @if (in_array($activeRole, ['dosen', 'admin']))
-                <div class="pt-6 border-t border-slate-100 space-y-4">
-                    <div class="flex items-center justify-between">
-                        <h2 class="text-sm font-bold text-slate-900">
-                            {{ $submission->grade ? 'Perbarui Penilaian Dosen' : 'Formulir Penilaian Dosen' }}
-                        </h2>
-                        <span class="text-xs text-slate-500 font-mono">Nilai maks: {{ $submission->assignment->max_score ?? 100 }} pts</span>
-                    </div>
-
-                    <form action="{{ route('submissions.grade.store', $submission) }}" method="POST" class="space-y-4">
-                        @csrf
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                            <div>
-                                <label for="score" class="block text-xs font-semibold text-slate-700 mb-1">
-                                    Skor Nilai <span class="text-rose-500">*</span>
-                                </label>
-                                <input
-                                    type="number"
-                                    step="0.01"
-                                    min="0"
-                                    max="{{ $submission->assignment->max_score ?? 100 }}"
-                                    name="score"
-                                    id="score"
-                                    value="{{ old('score', $submission->grade?->score) }}"
-                                    required
-                                    placeholder="Contoh: 85"
-                                    class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-mono text-slate-900 focus:outline-none focus:border-slate-900"
-                                >
-                            </div>
-                            <div class="sm:col-span-2">
-                                <label for="feedback" class="block text-xs font-semibold text-slate-700 mb-1">
-                                    Catatan / Umpan Balik (Opsional)
-                                </label>
-                                <input
-                                    type="text"
-                                    name="feedback"
-                                    id="feedback"
-                                    value="{{ old('feedback', $submission->grade?->feedback) }}"
-                                    placeholder="Tuliskan catatan evaluasi pengerjaan untuk mahasiswa..."
-                                    class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs text-slate-900 focus:outline-none focus:border-slate-900"
-                                >
-                            </div>
-                        </div>
-
-                        <div class="flex justify-end">
-                            <button type="submit" class="btn-primary text-xs py-2 px-4">
-                                {{ $submission->grade ? 'Simpan Perubahan Nilai' : 'Simpan Penilaian' }}
-                            </button>
-                        </div>
-                    </form>
-                </div>
-            @endif
         </div>
 
+        {{-- Formulir Penilaian Tunggal (Sesuai GradePolicy::create untuk Dosen Pengampu) --}}
         @can('create', [\App\Models\Grade::class, $submission])
-            <form action="{{ route('submissions.grade.store', $submission) }}" method="POST" class="lms-card space-y-4 p-6 sm:p-8">
-                @csrf
-                <div>
-                    <h2 class="text-base font-bold text-slate-900">Penilaian</h2>
-                    <p class="mt-1 text-xs text-slate-600">Nilai dan feedback ini hanya bisa dilihat mahasiswa pemilik pengumpulan.</p>
+            <div class="lms-card p-6 sm:p-8 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                    <div>
+                        <h2 class="text-base font-bold text-slate-900">
+                            {{ $submission->grade ? 'Perbarui Penilaian Dosen' : 'Formulir Penilaian Dosen' }}
+                        </h2>
+                        <p class="mt-0.5 text-xs text-slate-600">Nilai dan umpan balik ini hanya dapat dilihat oleh mahasiswa pemilik pengumpulan.</p>
+                    </div>
+                    <span class="text-xs text-slate-500 font-mono shrink-0">Nilai maks: {{ $submission->assignment->max_score ?? 100 }} poin</span>
                 </div>
 
-                <label class="block text-sm font-semibold text-slate-800">
-                    Nilai (maksimal {{ $submission->assignment->max_score }})
-                    <input type="number" name="score" min="0" max="{{ $submission->assignment->max_score }}" step="0.01" required value="{{ old('score', $submission->grade?->score) }}" class="mt-1 block w-full rounded-md border-slate-300 text-sm focus:border-slate-700 focus:ring-slate-700">
-                    @error('score') <span class="mt-1 block text-xs font-normal text-rose-700">{{ $message }}</span> @enderror
-                </label>
+                <x-form-errors id="grade-form-errors" class="mb-4" />
 
-                <label class="block text-sm font-semibold text-slate-800">
-                    Feedback
-                    <textarea name="feedback" rows="4" maxlength="2000" class="mt-1 block w-full rounded-md border-slate-300 text-sm focus:border-slate-700 focus:ring-slate-700">{{ old('feedback', $submission->grade?->feedback) }}</textarea>
-                    @error('feedback') <span class="mt-1 block text-xs font-normal text-rose-700">{{ $message }}</span> @enderror
-                </label>
+                <form action="{{ route('submissions.grade.store', $submission) }}" method="POST" class="space-y-4">
+                    @csrf
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label for="score" class="form-label">
+                                Skor Nilai <span class="text-rose-700" aria-hidden="true">*</span>
+                            </label>
+                            <input
+                                type="number"
+                                step="0.01"
+                                min="0"
+                                max="{{ $submission->assignment->max_score ?? 100 }}"
+                                name="score"
+                                id="score"
+                                value="{{ old('score', $submission->grade?->score) }}"
+                                required
+                                placeholder="Contoh: 85"
+                                class="form-input font-mono"
+                            >
+                            @error('score')
+                                <span class="mt-1 block text-xs font-medium text-rose-700">{{ $message }}</span>
+                            @enderror
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label for="feedback" class="form-label">
+                                Umpan Balik (Feedback) — Opsional
+                            </label>
+                            <textarea
+                                name="feedback"
+                                id="feedback"
+                                rows="3"
+                                maxlength="2000"
+                                placeholder="Tuliskan catatan evaluasi pengerjaan untuk mahasiswa..."
+                                class="form-input resize-y"
+                            >{{ old('feedback', $submission->grade?->feedback) }}</textarea>
+                            @error('feedback')
+                                <span class="mt-1 block text-xs font-medium text-rose-700">{{ $message }}</span>
+                            @enderror
+                        </div>
+                    </div>
 
-                <button type="submit" class="btn-primary text-xs">Simpan nilai</button>
-            </form>
+                    <div class="flex justify-end">
+                        <button type="submit" class="btn-primary text-xs py-2 px-4">
+                            Simpan nilai
+                        </button>
+                    </div>
+                </form>
+            </div>
         @endcan
     </div>
     @endcan

@@ -31,8 +31,8 @@
 
 | Lingkungan | URL | Status |
 |:---|:---|:---|
-| Produksi (HTTPS) | `https://kampuslms-production.up.railway.app` | **Aktif** (`GET /login` → `200 OK`, deployment `51ca3610`) |
-| Health check | `https://kampuslms-production.up.railway.app/up` | **Aktif** (`GET /up` & `HEAD /up` → `200 OK`) |
+| **Produksi Aktif (HTTPS — Hostinger, Minggu 15)** | `https://digital-lightsalmon-kangaroo-15.hostingersite.com` | **Aktif** (PHP 8.4 + LiteSpeed + MySQL 8 `u227429118_kampuslms` + Cron Queue Worker `* * * * *`; `GET /login` & `/up` → `200 OK`, `/.env` → `403`, `/composer.json` → `404`) |
+| Produksi Sebelumnya (Railway, Minggu 12) | `https://kampuslms-production.up.railway.app` | **Nonaktif (`REMOVED`)** sejak kredit trial Railway habis pada Minggu 15 (dokumentasi lengkap arsitektur Docker/Railway tetap dipertahankan di bawah sebagai referensi). |
 | Lokal | `http://127.0.0.1:8000` | Aktif (pengembangan) |
 
 ### 1.2 Alur Permintaan Produksi

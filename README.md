@@ -2,7 +2,7 @@
 
 Platform Learning Management System (LMS) berbasis web untuk mendukung alur perkuliahan akademik secara terstruktur (autentikasi multi-peran, manajemen mata kuliah, enrollment, distribusi materi privat, penugasan, pengumpulan berkas privat, penilaian, rekap nilai, notifikasi asinkron, dan REST API).
 
-- **Aplikasi Live (HTTPS):** <https://kampuslms-production.up.railway.app>
+- **Aplikasi Live (HTTPS):** <https://digital-lightsalmon-kangaroo-15.hostingersite.com> *(bermigrasi dari Railway pada Minggu 15 karena batas kuota trial; lihat [`docs/deployment.md`](docs/deployment.md) & [`docs/integrasi.md`](docs/integrasi.md))*
 - **Mata Kuliah:** SI2514024 — Pemrograman Web (Semester Ganjil 2026/2027)
 - **Program Studi:** Sistem Informasi — Institut Teknologi Kalimantan (ITK)
 - **Dosen Pengampu / Asdos:** Pak Aidil Saputra Kirsan / Kak Achmad Zaki Zaidan
@@ -176,7 +176,7 @@ Panduan lengkap arsitektur server, variabel produksi, prosedur deploy ulang, pem
 - [`docs/deployment.md`](docs/deployment.md) — Arsitektur server produksi Railway, langkah deploy dari nol, checklist keamanan, dan catatan kendala.
 - [`docs/debugging.md`](docs/debugging.md) — Catatan bug nyata yang ditemui selama pengembangan, proses diagnosis, perbaikan, dan test regresi.
 - [`docs/jalur-frontend.md`](docs/jalur-frontend.md) — Keputusan pemilihan jalur frontend (Blade + Tailwind CSS v4 + Vite) beserta alasannya.
-- `docs/integrasi.md` — Hasil uji alur penuh dari nol di server produksi beserta temuan & perbaikannya *(disusun pada tahap integrasi produksi Minggu 15)*.
+- [`docs/integrasi.md`](docs/integrasi.md) — Hasil uji alur penuh 20 mahasiswa, uji ketahanan BREAK #1–#8, kejanggalan integrasi produksi, dan perbaikannya.
 
 ### Catatan Praktikum Minggu 13–15
 

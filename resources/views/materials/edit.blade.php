@@ -12,7 +12,7 @@
     </div>
 
     <div class="lms-card p-6 sm:p-7 max-w-2xl">
-        <h1 class="text-xl font-bold text-slate-900 tracking-tight mb-6">
+        <h1 class="text-xl font-bold text-slate-900 tracking-tight mb-6 break-words [overflow-wrap:anywhere]">
             Edit Materi
             <span class="font-normal text-slate-600">— {{ $material->title }}</span>
         </h1>
@@ -104,14 +104,14 @@
                 {{-- Input Berkas (Tipe File) --}}
                 <div id="group_file" class="group-file-panel space-y-2">
                     @if ($material->file_path)
-                        <div class="p-3 bg-slate-50/70 border border-slate-200 rounded-lg flex items-center justify-between text-xs">
-                            <div class="flex items-center gap-2 min-w-0">
-                                <svg class="w-4 h-4 text-sky-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <div class="p-3 bg-slate-50/70 border border-slate-200 rounded-lg flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs">
+                            <div class="flex items-start sm:items-center gap-2 min-w-0 flex-1">
+                                <svg class="w-4 h-4 text-sky-600 shrink-0 mt-0.5 sm:mt-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
                                 </svg>
-                                <span class="truncate">Berkas saat ini: <strong class="text-slate-800">{{ $material->original_name }}</strong> ({{ $material->file_size ? \Illuminate\Support\Number::fileSize($material->file_size) : '-' }})</span>
+                                <span class="min-w-0 break-all" title="{{ $material->original_name }}">Berkas saat ini: <strong class="text-slate-800">{{ $material->original_name }}</strong> ({{ $material->file_size ? \Illuminate\Support\Number::fileSize($material->file_size) : '-' }})</span>
                             </div>
-                            <a href="{{ route('materials.download', $material) }}" class="text-sky-700 hover:underline font-semibold shrink-0 ml-2">Unduh</a>
+                            <a href="{{ route('materials.download', $material) }}" class="text-sky-700 hover:underline font-semibold shrink-0 sm:ml-2">Unduh</a>
                         </div>
                     @endif
 
@@ -193,7 +193,7 @@
                 </div>
             </div>
 
-            <div class="mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-end sm:gap-3">
+            <div class="mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-end gap-2.5 sm:gap-3">
                 <a href="{{ route('courses.show', $material->course) }}" class="btn-outline text-xs w-full sm:w-auto inline-flex items-center justify-center gap-2">
                     <svg class="w-4 h-4 text-slate-600" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 10.5 15 15.75 10.5M19.5 15h-6v-6" />

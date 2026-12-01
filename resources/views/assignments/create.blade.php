@@ -12,7 +12,7 @@
     </div>
 
     <div class="lms-card p-6 sm:p-7 max-w-2xl">
-        <h1 class="text-xl font-bold text-slate-900 tracking-tight mb-6">
+        <h1 class="text-xl font-bold text-slate-900 tracking-tight mb-6 break-words [overflow-wrap:anywhere]">
             Buat Tugas untuk {{ $course->name }}
         </h1>
 
@@ -159,7 +159,7 @@
                 </div>
             </div>
 
-            <div class="mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-end sm:gap-3">
+            <div class="mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-end gap-2.5 sm:gap-3">
                 <a href="{{ route('courses.show', $course) }}" class="btn-outline text-xs w-full sm:w-auto inline-flex items-center justify-center gap-2">
                     <svg class="w-4 h-4 text-slate-600" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 10.5 15 15.75 10.5M19.5 15h-6v-6" />

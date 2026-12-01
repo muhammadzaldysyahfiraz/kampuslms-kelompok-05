@@ -184,7 +184,7 @@
                                 <x-course-status :status="$course->status" />
                             @endif
                         </div>
-                        <h3 class="text-base sm:text-lg font-bold text-slate-900 truncate">
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900 break-words [overflow-wrap:anywhere]">
                             <a href="{{ route('courses.show', $course) }}" class="hover:text-sky-700 transition-colors">
                                 {{ $course->name }}
                             </a>
@@ -229,8 +229,8 @@
                             <div class="p-5 sm:p-6 space-y-3.5">
                                 <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                                     <div class="min-w-0 flex-1">
-                                        <div class="flex items-center gap-2">
-                                            <a href="{{ route('submissions.show', $sub) }}" class="text-sm sm:text-base font-bold text-slate-900 hover:text-sky-700 transition-colors">
+                                        <div class="flex flex-wrap items-center gap-2">
+                                            <a href="{{ route('submissions.show', $sub) }}" class="text-sm sm:text-base font-bold text-slate-900 hover:text-sky-700 transition-colors break-words [overflow-wrap:anywhere]">
                                                 {{ $assignment->title }}
                                             </a>
                                             @if ($sub->is_late)
@@ -279,9 +279,9 @@
                                 {{-- Kotak Feedback dari Dosen --}}
                                 @if ($grade !== null && !empty($grade->feedback))
                                     <div class="mt-2.5 p-3.5 rounded-lg bg-slate-50 border border-slate-200/80 text-xs text-slate-700">
-                                        <div class="flex items-center justify-between text-slate-500 mb-1.5 font-mono text-[11px]">
+                                        <div class="flex flex-wrap items-center justify-between gap-1 text-slate-500 mb-1.5 font-mono text-[11px]">
                                             <div class="flex items-center gap-1.5 font-sans font-bold text-slate-800">
-                                                <svg class="w-3.5 h-3.5 text-slate-500" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                                <svg class="w-3.5 h-3.5 text-slate-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                                     <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 0 1 .865-.502 49.188 49.188 0 0 0 3.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0 0 12 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018Z" />
                                                 </svg>
                                                 <span>Umpan Balik Dosen ({{ $grade->grader->name ?? 'Dosen Pengampu' }}):</span>
@@ -290,7 +290,7 @@
                                                 <span>{{ $grade->graded_at->format('d M Y, H:i') }}</span>
                                             @endif
                                         </div>
-                                        <p class="text-slate-800 leading-relaxed font-normal whitespace-pre-line pl-5 italic">
+                                        <p class="text-slate-800 leading-relaxed font-normal whitespace-pre-line pl-5 italic break-words [overflow-wrap:anywhere]">
                                             &ldquo;{{ $grade->feedback }}&rdquo;
                                         </p>
                                     </div>
@@ -305,7 +305,7 @@
                                 @endif
 
                                 {{-- Link Navigasi Cepat ke Berkas Pengumpulan --}}
-                                <div class="pt-2 flex items-center justify-between text-xs">
+                                <div class="pt-2 flex flex-wrap items-center justify-between gap-2 text-xs">
                                     <span class="text-slate-400 text-[11px]">
                                         ID Pengumpulan: <span class="font-mono">#{{ $sub->id }}</span>
                                     </span>

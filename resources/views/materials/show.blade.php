@@ -2,18 +2,18 @@
 
     {{-- Breadcrumb & Aksi --}}
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
-        <div class="flex items-center gap-2 text-xs text-slate-600">
-            <a href="{{ route('courses.index') }}" class="text-slate-500 hover:text-slate-800 transition-colors">Mata kuliah</a>
-            <span class="text-slate-300" aria-hidden="true">/</span>
-            <a href="{{ route('courses.show', $material->course) }}" class="text-slate-500 hover:text-slate-800 transition-colors">
+        <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-600 min-w-0">
+            <a href="{{ route('courses.index') }}" class="text-slate-500 hover:text-slate-800 transition-colors shrink-0">Mata kuliah</a>
+            <span class="text-slate-300 shrink-0" aria-hidden="true">/</span>
+            <a href="{{ route('courses.show', $material->course) }}" class="text-slate-500 hover:text-slate-800 transition-colors break-words [overflow-wrap:anywhere]">
                 {{ $material->course->name }}
             </a>
-            <span class="text-slate-300" aria-hidden="true">/</span>
-            <span class="text-slate-800 font-semibold">{{ $material->title }}</span>
+            <span class="text-slate-300 shrink-0" aria-hidden="true">/</span>
+            <span class="text-slate-800 font-semibold break-words [overflow-wrap:anywhere]">{{ $material->title }}</span>
         </div>
 
         @can('update', $material)
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
                 <a
                     href="{{ route('materials.edit', $material) }}"
                     class="btn-secondary text-xs inline-flex items-center gap-2"
@@ -53,7 +53,7 @@
                     </span>
                 </div>
 
-                <h1 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight leading-snug mb-5">
+                <h1 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight leading-snug mb-5 break-words [overflow-wrap:anywhere]">
                     {{ $material->title }}
                 </h1>
 
@@ -61,22 +61,22 @@
                     <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">
                         Deskripsi Materi
                     </h2>
-                    <div class="text-sm text-slate-700 leading-relaxed whitespace-pre-line">
+                    <div class="text-sm text-slate-700 leading-relaxed whitespace-pre-line break-words [overflow-wrap:anywhere]">
                         {{ $material->description ?: 'Tidak ada deskripsi materi.' }}
                     </div>
 
                     @if ($material->type === 'file' && $material->file_path)
                         <div class="pt-5 border-t border-slate-100">
                             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                                <div class="flex items-center gap-3 min-w-0">
+                                <div class="flex items-start sm:items-center gap-3 min-w-0 flex-1">
                                     <div class="w-10 h-10 rounded-lg bg-slate-100 text-slate-800 flex items-center justify-center shrink-0 border border-slate-200">
                                         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
                                         </svg>
                                     </div>
-                                    <div class="min-w-0">
-                                        <p class="text-sm font-semibold text-slate-900 truncate">{{ $material->original_name ?: 'Berkas Materi' }}</p>
-                                        <p class="text-xs text-slate-500 font-mono mt-0.5">
+                                    <div class="min-w-0 flex-1">
+                                        <p class="text-sm font-semibold text-slate-900 break-all" title="{{ $material->original_name ?: 'Berkas Materi' }}">{{ $material->original_name ?: 'Berkas Materi' }}</p>
+                                        <p class="text-xs text-slate-500 font-mono mt-0.5 break-all">
                                             {{ $material->file_size ? \Illuminate\Support\Number::fileSize($material->file_size) : '-' }}
                                             @if ($material->mime_type)
                                                 · {{ $material->mime_type }}
@@ -93,6 +93,12 @@
                                     </svg>
                                     <span>Unduh Berkas</span>
                                 </a>
+                            </div>
+                        </div>
+                    @elseif ($material->type === 'file')
+                        <div class="pt-5 border-t border-slate-100">
+                            <div class="p-4 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600">
+                                Berkas unduhan untuk materi ini belum tersedia. Silakan hubungi dosen pengampu jika Anda memerlukan dokumen terkait.
                             </div>
                         </div>
                     @endif
@@ -171,7 +177,7 @@
                 </div>
             </div>
 
-            <p class="text-xs text-slate-600 leading-relaxed">
+            <p class="text-xs text-slate-600 leading-relaxed break-words [overflow-wrap:anywhere]">
                 Apakah Anda yakin ingin menghapus materi <strong class="text-slate-800">"{{ $material->title }}"</strong>? Berkas dan riwayat materi tidak dapat dipulihkan kembali.
             </p>
 

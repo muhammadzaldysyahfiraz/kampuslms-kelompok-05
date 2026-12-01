@@ -80,7 +80,7 @@
                     <thead class="bg-slate-50/50 text-[11px] font-semibold text-slate-600 border-b border-slate-200">
                         <tr>
                             <th scope="col" class="px-5 py-2.5">Pengguna</th>
-                            <th scope="col" class="px-5 py-2.5">Role</th>
+                            <th scope="col" class="px-5 py-2.5">Peran</th>
                             <th scope="col" class="px-5 py-2.5">NIM / NIP</th>
                             <th scope="col" class="px-5 py-2.5">Terdaftar</th>
                             <th scope="col" class="px-5 py-2.5 text-right">Aksi</th>

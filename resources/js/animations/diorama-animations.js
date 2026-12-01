@@ -54,7 +54,7 @@ function resetTransforms() {
     '[data-anime="loving"], .anime-loving-character, ' +
     '[data-anime="loving-shadow"], .anime-loving-shadow, ' +
     '.diorama-canopy, .diorama-canopy svg, svg.diorama-canopy, .canopy-left, .canopy-right, ' +
-    '[data-anime="auth-hero"], .hero-diorama .hero-art, ' +
+    '.hero-diorama .hero-art, ' +
     '#email, #password, [data-tactile="spring"]'
   );
 
@@ -261,11 +261,11 @@ function startContinuousLoops() {
 
 /**
  * Initialize Tactile Spring Feedback on buttons
- * Targets: [data-tactile="spring"], .demo-fill-btn, .greeting-action-btn
+ * Targets: [data-tactile="spring"], .greeting-action-btn
  */
 function initTactileFeedback() {
   const buttons = document.querySelectorAll(
-    '[data-tactile="spring"], .demo-fill-btn, .greeting-action-btn'
+    '[data-tactile="spring"], .greeting-action-btn'
   );
 
   if (buttons.length === 0) return;
@@ -291,13 +291,11 @@ function initTactileFeedback() {
 
 /**
  * Initialize Input Focus Lean-In on login page
- * Targets: #email, #password, and backdrop heroes ([data-anime="auth-hero"], .hero-diorama .hero-art)
+ * Targets: #email, #password, and backdrop heroes (.hero-diorama .hero-art)
  */
 function initFocusLeanIn() {
   const inputs = document.querySelectorAll('#email, #password');
-  const authHeroes = document.querySelectorAll(
-    '[data-anime="auth-hero"], .hero-diorama .hero-art'
-  );
+  const authHeroes = document.querySelectorAll('.hero-diorama .hero-art');
 
   if (inputs.length === 0) return;
 

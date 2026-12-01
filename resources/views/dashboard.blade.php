@@ -144,7 +144,7 @@
                                 <span class="text-xs font-semibold text-slate-600">Kelas Aktif</span>
                             </div>
                             <span class="mt-1 block text-[11px] font-mono text-slate-500 truncate">
-                                {{ $publishedAssignmentsCount }} tugas terbit{{ $draftAssignmentsCount > 0 ? ' · ' . $draftAssignmentsCount . ' draft' : '' }}
+                                {{ $publishedAssignmentsCount }} tugas diterbitkan{{ $draftAssignmentsCount > 0 ? ' · ' . $draftAssignmentsCount . ' draf' : '' }}
                             </span>
                         </div>
                     @elseif ($activeRole === 'admin')
@@ -165,11 +165,11 @@
                                 <span class="text-xs font-semibold text-slate-600">Kelas Aktif</span>
                             </div>
                             <span class="mt-1 block text-[11px] font-mono text-slate-500 truncate">
-                                {{ $draftCoursesCount }} draft · {{ $archivedCoursesCount }} diarsipkan
+                                {{ $draftCoursesCount }} draf · {{ $archivedCoursesCount }} diarsipkan
                             </span>
                         </div>
                         <div class="p-4 sm:px-6">
-                            <span class="text-slate-500 block font-medium text-xs">Partisipasi Kelas (Enrollment)</span>
+                            <span class="text-slate-500 block font-medium text-xs">Partisipasi Kelas</span>
                             <div class="mt-1 flex items-baseline gap-1.5 whitespace-nowrap">
                                 <span class="text-xl font-extrabold font-mono text-slate-900 tracking-tight">{{ $totalStudents }}</span>
                                 <span class="text-xs font-semibold text-slate-600">Mhs Terdaftar</span>
@@ -220,7 +220,7 @@
                 <div class="lms-card overflow-hidden">
                     <div class="p-5 border-b border-slate-200/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                         <div>
-                            <h2 class="section-title">Tata kelola kurikulum & enrollment</h2>
+                            <h2 class="section-title">Tata kelola kurikulum & pendaftaran kelas</h2>
                             <p class="text-xs text-slate-500 mt-0.5">Ringkasan seluruh mata kuliah, dosen pengampu, dan kuota pendaftaran mahasiswa</p>
                         </div>
                         <a href="{{ route('courses.index') }}" class="text-xs font-semibold text-slate-700 hover:text-slate-950 transition-colors inline-flex items-center gap-1 group">
@@ -238,7 +238,7 @@
                                     <tr class="bg-slate-50/80 border-b border-slate-200/80 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
                                         <th class="py-3 px-4">Mata Kuliah</th>
                                         <th class="py-3 px-4">Dosen Pengampu</th>
-                                        <th class="py-3 px-4 text-center">Enrollment</th>
+                                        <th class="py-3 px-4 text-center">Peserta</th>
                                         <th class="py-3 px-4 text-center">Konten</th>
                                         <th class="py-3 px-4 text-center">Status</th>
                                         <th class="py-3 px-4 text-right">Aksi</th>
@@ -402,7 +402,7 @@
                                     <h2 class="section-title">Antrean penilaian tugas</h2>
                                 </div>
                                 <a href="{{ route('dosen.submissions.index') }}" class="text-xs font-semibold text-slate-700 hover:text-slate-950 flex items-center gap-1 shrink-0">
-                                    Semua submission →
+                                    Semua Pengumpulan →
                                 </a>
                             </div>
 
@@ -450,7 +450,7 @@
                                         </svg>
                                         <p class="mb-2">Belum ada pengumpulan tugas baru yang menunggu penilaian.</p>
                                         <a href="{{ route('dosen.submissions.index') }}" class="text-xs font-semibold text-slate-700 hover:text-slate-950 hover:underline">
-                                            Buka Daftar Submission →
+                                            Buka Daftar Pengumpulan →
                                         </a>
                                     </div>
                                 @endforelse
@@ -613,7 +613,7 @@
                                     @elseif($u->role === 'admin')
                                         <span class="status status-admin"><span class="status-dot" aria-hidden="true"></span>Admin</span>
                                     @else
-                                        <span class="status status-mahasiswa"><span class="status-dot" aria-hidden="true"></span>Mhs</span>
+                                        <span class="status status-mahasiswa"><span class="status-dot" aria-hidden="true"></span>Mahasiswa</span>
                                     @endif
                                 </div>
                             </div>

@@ -123,7 +123,7 @@
                                         $itemData = $notif->data ?? [];
                                         $itemTitle = $itemData['title'] ?? ($itemData['assignment_title'] ?? 'Pemberitahuan');
                                         if (isset($itemData['assignment_title']) && !isset($itemData['title'])) {
-                                            $itemTitle = 'Nilai: ' . $itemData['assignment_title'];
+                                            $itemTitle = 'Nilai Dirilis: ' . $itemData['assignment_title'];
                                         }
                                         $itemCourse = $itemData['course_name'] ?? null;
                                     @endphp
@@ -182,7 +182,7 @@
                             @csrf
                             <button 
                                 type="submit" 
-                                title="Keluar dari akun (Logout)" 
+                                title="Keluar dari akun" 
                                 class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-rose-50 hover:border-rose-200 hover:text-rose-700 text-xs font-semibold text-slate-700 transition-colors cursor-pointer"
                                 aria-label="Keluar dari akun"
                             >
@@ -212,7 +212,7 @@
         </div>
 
         {{-- Mobile Nav Menu (Menggunakan $navItems yang sama dengan desktop, 44px touch targets) --}}
-        <nav id="mobile-nav-drawer" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1" aria-label="Navigasi Mobile">
+        <nav id="mobile-nav-drawer" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1" aria-label="Navigasi Seluler">
             @foreach ($navItems as $item)
                 <a href="{{ $item['url'] }}"
                    aria-current="{{ $item['active'] ? 'page' : 'false' }}"
@@ -253,41 +253,7 @@
     </header>
 
     {{-- Flash Message Notification Banner (Spot Pastels with ARIA and Auto-Dismiss) --}}
-    @if (session('success'))
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 w-full transition-opacity duration-300" id="flash-success" role="status" aria-live="polite">
-            <div class="p-3.5 rounded-lg bg-[#EDF3EC] border border-[#245228]/30 text-[#245228] text-xs font-semibold flex items-center justify-between gap-2 shadow-2xs">
-                <div class="flex items-center gap-2.5 min-w-0 flex-1">
-                    <svg class="w-4 h-4 flex-shrink-0 text-[#245228]" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-                    </svg>
-                    <span class="break-words [overflow-wrap:anywhere]">{{ session('success') }}</span>
-                </div>
-                <button type="button" onclick="dismissFlash('flash-success')" class="shrink-0 text-[#245228]/70 hover:text-[#245228] p-1.5 rounded hover:bg-[#245228]/10 cursor-pointer transition-colors" aria-label="Tutup notifikasi berhasil">
-                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
-                    </svg>
-                </button>
-            </div>
-        </div>
-    @endif
-
-    @if (session('error'))
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 w-full transition-opacity duration-300" id="flash-error" role="alert" aria-live="assertive">
-            <div class="p-3.5 rounded-lg bg-[#FDEBEC] border border-[#8C2220]/30 text-[#8C2220] text-xs font-semibold flex items-center justify-between gap-2 shadow-2xs">
-                <div class="flex items-center gap-2.5 min-w-0 flex-1">
-                    <svg class="w-4 h-4 flex-shrink-0 text-[#8C2220]" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" />
-                    </svg>
-                    <span class="break-words [overflow-wrap:anywhere]">{{ session('error') }}</span>
-                </div>
-                <button type="button" onclick="dismissFlash('flash-error')" class="shrink-0 text-[#8C2220]/70 hover:text-[#8C2220] p-1.5 rounded hover:bg-[#8C2220]/10 cursor-pointer transition-colors" aria-label="Tutup peringatan kesalahan">
-                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
-                    </svg>
-                </button>
-            </div>
-        </div>
-    @endif
+    <x-flash-messages containerClass="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 w-full space-y-2" />
 
     {{-- Konten Utama via Blade Slot (WCAG 2.4.1 Landmark) --}}
     <main id="main-content" tabindex="-1" class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full focus:outline-none">
@@ -376,20 +342,14 @@
             }
         }
 
-        function dismissFlash(id) {
-            const el = document.getElementById(id);
-            if (el) {
-                el.style.opacity = '0';
-                setTimeout(() => el.remove(), 300);
-            }
-        }
-
         // Auto-dismiss flash message after 6 seconds (Nielsen H1: Visibility of System Status)
         document.addEventListener('DOMContentLoaded', () => {
-            const successFlash = document.getElementById('flash-success');
-            if (successFlash) {
-                setTimeout(() => dismissFlash('flash-success'), 6000);
-            }
+            document.querySelectorAll('[data-flash-auto-dismiss]').forEach((el) => {
+                setTimeout(() => {
+                    el.style.opacity = '0';
+                    setTimeout(() => el.remove(), 300);
+                }, 6000);
+            });
         });
 
         // Global Keyboard Shortcut: Cmd/Ctrl + K or "/" to focus active search input (Norman Signifier & Mapping)

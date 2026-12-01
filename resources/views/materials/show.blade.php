@@ -156,7 +156,7 @@
         id="delete-material-dialog"
         closedby="any"
         aria-labelledby="delete-dialog-title"
-        class="rounded-xl border border-slate-200 bg-white p-6 shadow-2xl backdrop:bg-slate-900/50 backdrop:backdrop-blur-sm max-w-md w-full m-auto"
+        class="rounded-xl border border-slate-200 bg-white p-5 sm:p-6 shadow-2xl backdrop:bg-slate-900/50 backdrop:backdrop-blur-sm max-w-md w-[calc(100%-2rem)] m-auto"
     >
         <div class="space-y-4">
             <div class="flex items-center gap-3">
@@ -175,7 +175,7 @@
                 Apakah Anda yakin ingin menghapus materi <strong class="text-slate-800">"{{ $material->title }}"</strong>? Berkas dan riwayat materi tidak dapat dipulihkan kembali.
             </p>
 
-            <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-slate-100">
+            <div class="flex flex-wrap items-center justify-end gap-2.5 pt-2 border-t border-slate-100">
                 <button
                     type="button"
                     onclick="document.getElementById('delete-material-dialog')?.close()"

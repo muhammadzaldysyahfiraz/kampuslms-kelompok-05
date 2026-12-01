@@ -65,7 +65,7 @@
                 </a> {{-- Menutup link filter active. --}}
 
                 <a href="{{ route('courses.index', ['q' => request('q'), 'status' => 'draft']) }}" class="px-2.5 py-1.5 rounded-md text-xs font-semibold whitespace-nowrap transition-all {{ request('status') === 'draft' ? 'bg-[#111111] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}"> {{-- Membuat filter status draft sambil mempertahankan q. --}}
-                    Draft ({{ $courseCounts->get('draft', 0) }}) {{-- Menampilkan jumlah course draft dari seluruh data. --}}
+                    Draf ({{ $courseCounts->get('draft', 0) }}) {{-- Menampilkan jumlah course draft dari seluruh data. --}}
                 </a> {{-- Menutup link filter draft. --}}
 
                 <a href="{{ route('courses.index', ['q' => request('q'), 'status' => 'archived']) }}" class="px-2.5 py-1.5 rounded-md text-xs font-semibold whitespace-nowrap transition-all {{ request('status') === 'archived' ? 'bg-[#111111] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}"> {{-- Membuat filter status archived sambil mempertahankan q. --}}
@@ -165,7 +165,7 @@
                     @if (request()->filled('q') || request('status', 'all') !== 'all') {{-- Memeriksa apakah kosong karena search atau filter. --}}
                         <h3 class="text-sm font-bold text-slate-900 mb-1">Tidak ada mata kuliah ditemukan</h3>
                         <p class="text-xs text-slate-600 mb-4 max-w-sm">Tidak ada mata kuliah yang sesuai dengan kata kunci atau filter status yang dipilih.</p>
-                        <a href="{{ route('courses.index') }}" class="btn-outline text-xs">Reset Pencarian & Filter</a>
+                        <a href="{{ route('courses.index') }}" class="btn-outline text-xs">Reset Filter & Pencarian</a>
                     @else {{-- Menangani kondisi database memang belum memiliki course. --}}
                         <h3 class="text-sm font-bold text-slate-900 mb-1">Belum ada mata kuliah</h3>
                         <p class="text-xs text-slate-600 mb-4 max-w-sm">Daftar perkuliahan semester ini masih kosong atau belum diterbitkan.</p>

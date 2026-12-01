@@ -16,6 +16,8 @@
             Buat Materi untuk {{ $course->name }}
         </h1>
 
+        <x-form-errors />
+
         @can('create', [\App\Models\Material::class, $course])
         <form action="{{ route('courses.materials.store', $course) }}" method="POST" enctype="multipart/form-data">
             @csrf

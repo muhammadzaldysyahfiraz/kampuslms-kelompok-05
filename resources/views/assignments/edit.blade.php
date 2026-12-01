@@ -17,6 +17,8 @@
             <span class="font-normal text-slate-600">— {{ $assignment->title }}</span>
         </h1>
 
+        <x-form-errors />
+
         @can('update', $assignment)
         <form action="{{ route('assignments.update', $assignment) }}" method="POST">
             @csrf
@@ -104,10 +106,10 @@
                         class="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 ring-focus transition-shadow focus:border-sky-600 focus:ring-sky-600 cursor-pointer"
                     >
                         <option value="published" {{ old('status', $assignment->status) === 'published' ? 'selected' : '' }}>
-                            Diterbitkan (Published — Mahasiswa dapat melihat & menerima notifikasi)
+                            Diterbitkan — Mahasiswa dapat melihat & menerima notifikasi
                         </option>
                         <option value="draft" {{ old('status', $assignment->status) === 'draft' ? 'selected' : '' }}>
-                            Draf (Draft — Disimpan sementara, belum terlihat oleh mahasiswa)
+                            Draf — Disimpan sementara, belum terlihat oleh mahasiswa
                         </option>
                     </select>
                     @error('status')

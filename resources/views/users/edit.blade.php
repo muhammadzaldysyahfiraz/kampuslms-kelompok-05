@@ -32,21 +32,7 @@
             </div>
 
             {{-- Error Summary Alert if any --}}
-            @if ($errors->any())
-                <div class="p-4 rounded-lg bg-rose-50 border border-rose-200 mb-6" role="alert" aria-labelledby="user-edit-errors">
-                    <div class="flex items-center gap-2 text-rose-800 text-xs font-bold mb-1">
-                        <svg class="w-4 h-4" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" />
-                        </svg>
-                        <span id="user-edit-errors">Terdapat beberapa kesalahan pengisian formulir:</span>
-                    </div>
-                    <ul class="list-disc list-inside text-xs text-rose-800 space-y-0.5 font-normal break-words [overflow-wrap:anywhere]">
-                        @foreach ($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
-                </div>
-            @endif
+            <x-form-errors id="user-edit-errors" />
 
             {{-- Form Edit Pengguna --}}
             <form action="{{ route('users.update', $user) }}" method="POST" class="space-y-5">
@@ -101,7 +87,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label for="role" class="form-label">
-                            Peran Pengguna (Role) <span class="text-rose-700" aria-hidden="true">*</span>
+                            Peran Pengguna <span class="text-rose-700" aria-hidden="true">*</span>
                         </label>
                         <select
                             id="role"

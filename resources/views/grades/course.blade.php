@@ -28,13 +28,7 @@
                     <span class="font-mono text-xs font-semibold px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-800 border border-slate-200">
                         {{ $course->sks }} SKS
                     </span>
-                    @if ($course->status === 'active')
-                        <span class="status status-active"><span class="status-dot" aria-hidden="true"></span>Aktif</span>
-                    @elseif ($course->status === 'draft')
-                        <span class="status status-draft"><span class="status-dot" aria-hidden="true"></span>Draft</span>
-                    @else
-                        <span class="status status-archived"><span class="status-dot" aria-hidden="true"></span>Diarsipkan</span>
-                    @endif
+                    <x-course-status :status="$course->status" />
                 </div>
 
                 <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
@@ -130,7 +124,7 @@
             <div class="two-tone-footer text-slate-600 font-mono text-[11px]">
                 <span>Status Antrean</span>
                 <span class="font-bold {{ $totalPending > 0 ? 'text-amber-700' : 'text-emerald-700' }}">
-                    {{ $totalPending > 0 ? $totalPending . ' Pending' : 'Lengkap' }}
+                    {{ $totalPending > 0 ? $totalPending . ' Menunggu Penilaian' : 'Lengkap' }}
                 </span>
             </div>
         </div>
@@ -207,7 +201,7 @@
                                         {{ $assignment->title }}
                                     </div>
                                     <div class="flex items-center justify-center gap-1.5 mt-0.5 text-[10px] text-slate-500 font-mono font-normal">
-                                        <span>Maks: <strong class="text-slate-800">{{ $assignment->max_score }}</strong> pts</span>
+                                        <span>Maks: <strong class="text-slate-800">{{ $assignment->max_score }}</strong> poin</span>
                                         <span class="text-slate-300">·</span>
                                         <span>{{ $assignment->due_at?->format('d/m') ?? '-' }}</span>
                                     </div>

@@ -157,7 +157,7 @@
                                     @endif
                                 </div>
                                 <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-mono border border-slate-200 shrink-0">
-                                    {{ $material->type }}
+                                    {{ $material->type === 'file' ? 'Berkas Unduhan' : 'Tautan Eksternal' }}
                                 </span>
                             </div>
                         @endforeach
@@ -222,7 +222,7 @@
                                             {{ $assignment->title }}
                                         </a>
                                         <span class="status {{ $assignment->status === 'published' ? 'status-active' : 'status-draft' }} whitespace-nowrap">
-                                            <span class="status-dot" aria-hidden="true"></span>{{ ucfirst($assignment->status) }}
+                                            <span class="status-dot" aria-hidden="true"></span>{{ $assignment->status === 'published' ? 'Diterbitkan' : 'Draf' }}
                                         </span>
                                         @can('update', $assignment)
                                             <a href="{{ route('assignments.edit', $assignment) }}" class="text-xs text-slate-500 hover:text-slate-800 font-medium">
@@ -232,7 +232,7 @@
                                     </div>
                                     <p class="text-xs text-slate-600 mt-1 font-normal">
                                         Tenggat: <strong class="text-slate-800 font-mono">{{ $assignment->due_at ? $assignment->due_at->format('d M Y, H:i') : 'Fleksibel' }}</strong>
-                                        &bull; Skor Maksimal: <span class="font-mono font-bold text-slate-900">{{ $assignment->max_score }} pts</span>
+                                        &bull; Skor Maksimal: <span class="font-mono font-bold text-slate-900">{{ $assignment->max_score }} poin</span>
                                     </p>
                                 </div>
                             </div>
@@ -360,7 +360,7 @@
                                             <form action="{{ route('courses.enrollments.destroy', [$course, $student]) }}" method="POST" onsubmit="return confirm({{ \Illuminate\Support\Js::from('Keluarkan ' . $student->name . ' dari mata kuliah ini?') }})" class="flex-shrink-0">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit" title="Keluarkan mahasiswa" class="p-1 rounded text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer" aria-label="Keluarkan {{ $student->name }}">
+                                                <button type="submit" title="Keluarkan mahasiswa" class="p-1.5 rounded border border-rose-200 bg-rose-50/70 text-rose-700 hover:text-rose-900 hover:bg-rose-100 transition-colors cursor-pointer" aria-label="Keluarkan {{ $student->name }}">
                                                     <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
                                                     </svg>

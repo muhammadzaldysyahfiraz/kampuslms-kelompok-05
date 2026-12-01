@@ -16,6 +16,8 @@
             Buat Tugas untuk {{ $course->name }}
         </h1>
 
+        <x-form-errors />
+
         @can('create', [\App\Models\Assignment::class, $course])
         <form action="{{ route('courses.assignments.store', $course) }}" method="POST">
             @csrf
@@ -105,10 +107,10 @@
                         class="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 ring-focus transition-shadow focus:border-sky-600 focus:ring-sky-600 cursor-pointer"
                     >
                         <option value="published" {{ old('status', 'published') === 'published' ? 'selected' : '' }}>
-                            Diterbitkan (Published — Mahasiswa langsung dapat melihat & menerima notifikasi)
+                            Diterbitkan — Mahasiswa langsung dapat melihat & menerima notifikasi
                         </option>
                         <option value="draft" {{ old('status') === 'draft' ? 'selected' : '' }}>
-                            Draf (Draft — Disimpan sementara, belum terlihat oleh mahasiswa)
+                            Draf — Disimpan sementara, belum terlihat oleh mahasiswa
                         </option>
                     </select>
                     @error('status')

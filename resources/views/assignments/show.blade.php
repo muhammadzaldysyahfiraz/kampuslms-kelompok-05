@@ -37,7 +37,7 @@
                     Edit Tugas
                 </a>
                 @can('delete', $assignment)
-                    <form action="{{ route('assignments.destroy', $assignment) }}" method="POST" onsubmit="return confirm('Hapus tugas ini?')">
+                    <form action="{{ route('assignments.destroy', $assignment) }}" method="POST" onsubmit="return confirm({{ \Illuminate\Support\Js::from('Apakah Anda yakin ingin menghapus tugas ' . $assignment->title . '?') }})">
                         @csrf
                         @method('DELETE')
                         <button type="submit" class="btn-danger-soft text-xs py-2 px-3">Hapus Tugas</button>
@@ -47,23 +47,7 @@
         @endcan
     </div>
 
-
-
-    @if ($errors->any())
-        <div class="mb-6 p-4 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 text-xs font-medium space-y-1">
-            <div class="flex items-center gap-2 font-semibold">
-                <svg class="w-4 h-4 text-rose-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-                </svg>
-                <span>Terjadi kendala pada formulir:</span>
-            </div>
-            <ul class="list-disc list-inside pl-5 space-y-0.5">
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
+    <x-form-errors title="Terjadi kendala pada formulir:" />
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
 
@@ -93,7 +77,7 @@
                             <svg class="w-3.5 h-3.5 text-slate-600" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
                             </svg>
-                            Maks: {{ $assignment->max_score }} pts
+                            Maks: {{ $assignment->max_score }} poin
                         </span>
                     </div>
                 </div>
@@ -119,7 +103,7 @@
 
             {{-- Role-aware actions --}}
             @auth
-                @if (auth()->user()->role === 'mahasiswa' || auth()->user()->role === 'student')
+                @if (auth()->user()->role === 'mahasiswa')
                     @php
                         $user = auth()->user();
                         $isEnrolled = $isEnrolled ?? ($assignment->course->relationLoaded('students') ? $assignment->course->students->contains('id', $user->id) : $assignment->course->hasStudent($user));
@@ -194,7 +178,7 @@
                                         <div class="pt-3 border-t border-slate-200/80 flex items-center justify-between text-xs">
                                             <span class="font-semibold text-slate-700">Hasil Penilaian Dosen:</span>
                                             <span class="font-mono font-bold text-sm text-slate-900 bg-white px-3 py-1 rounded border border-slate-200">
-                                                {{ $submission->grade->score }} / {{ $assignment->max_score }} pts
+                                                {{ $submission->grade->score }} / {{ $assignment->max_score }} poin
                                             </span>
                                         </div>
                                         @if ($submission->grade->feedback)
@@ -459,7 +443,7 @@
                         <dt class="text-slate-500 font-normal">Status</dt>
                         <dd class="text-right">
                             <span class="status {{ ($assignment->status ?? 'draft') === 'published' ? 'status-active' : 'status-draft' }}">
-                                <span class="status-dot" aria-hidden="true"></span>{{ ucfirst($assignment->status ?? 'draft') }}
+                                <span class="status-dot" aria-hidden="true"></span>{{ ($assignment->status ?? 'draft') === 'published' ? 'Diterbitkan' : 'Draf' }}
                             </span>
                         </dd>
                     </div>

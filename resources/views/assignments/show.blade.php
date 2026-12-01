@@ -2,18 +2,18 @@
 
     {{-- Breadcrumb & aksi --}}
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
-        <div class="flex items-center gap-2 text-xs text-slate-600">
-            <a href="{{ route('courses.index') }}" class="text-slate-500 hover:text-slate-800 transition-colors">Mata kuliah</a>
-            <span class="text-slate-300" aria-hidden="true">/</span>
-            <a href="{{ route('courses.show', $assignment->course) }}" class="text-slate-500 hover:text-slate-800 transition-colors">
+        <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-600 min-w-0">
+            <a href="{{ route('courses.index') }}" class="text-slate-500 hover:text-slate-800 transition-colors shrink-0">Mata kuliah</a>
+            <span class="text-slate-300 shrink-0" aria-hidden="true">/</span>
+            <a href="{{ route('courses.show', $assignment->course) }}" class="text-slate-500 hover:text-slate-800 transition-colors break-words [overflow-wrap:anywhere]">
                 {{ $assignment->course->name }}
             </a>
-            <span class="text-slate-300" aria-hidden="true">/</span>
-            <span class="text-slate-800 font-semibold">{{ $assignment->title }}</span>
+            <span class="text-slate-300 shrink-0" aria-hidden="true">/</span>
+            <span class="text-slate-800 font-semibold break-words [overflow-wrap:anywhere]">{{ $assignment->title }}</span>
         </div>
 
         @can('update', $assignment)
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
                 @if (($assignment->status ?? 'draft') === 'draft')
                     <form action="{{ route('assignments.update', $assignment) }}" method="POST">
                         @csrf
@@ -58,10 +58,10 @@
             <div class="lms-card p-6 sm:p-7">
                 <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-4">
                     <div class="min-w-0">
-                        <h1 class="text-xl font-bold text-slate-900 tracking-tight leading-snug break-words">
+                        <h1 class="text-xl font-bold text-slate-900 tracking-tight leading-snug break-words [overflow-wrap:anywhere]">
                             {{ $assignment->title }}
                         </h1>
-                        <p class="text-sm text-slate-600 mt-1.5 font-normal">
+                        <p class="text-sm text-slate-600 mt-1.5 font-normal break-words [overflow-wrap:anywhere]">
                             Mata kuliah: <a href="{{ route('courses.show', $assignment->course) }}" class="font-semibold text-slate-800 hover:underline">{{ $assignment->course->name }}</a>
                         </p>
                     </div>
@@ -86,7 +86,7 @@
                     <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">
                         Instruksi Pengerjaan
                     </h2>
-                    <div class="text-sm text-slate-700 leading-relaxed whitespace-pre-line">
+                    <div class="text-sm text-slate-700 leading-relaxed whitespace-pre-line break-words [overflow-wrap:anywhere]">
                         {{ $assignment->instructions ?: 'Tidak ada instruksi tambahan.' }}
                     </div>
 
@@ -113,7 +113,7 @@
                     @endphp
 
                     <div class="lms-card p-6 space-y-6">
-                        <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
                             <div>
                                 <h2 class="text-sm font-bold text-slate-900">Status Pengumpulan Anda</h2>
                                 <p class="text-xs text-slate-500 mt-0.5">Pantau status pengerjaan dan berkas jawaban tugas Anda</p>
@@ -137,15 +137,15 @@
                         @if ($submission)
                             <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-5 space-y-4">
                                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                                    <div class="flex items-center gap-3 min-w-0">
+                                    <div class="flex items-start sm:items-center gap-3 min-w-0 flex-1">
                                         <div class="w-10 h-10 rounded-lg bg-white border border-slate-200 text-slate-900 flex items-center justify-center shrink-0">
                                             <svg class="w-5 h-5 text-emerald-700" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                                             </svg>
                                         </div>
-                                        <div class="min-w-0">
+                                        <div class="min-w-0 flex-1">
                                             <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Berkas Jawaban Terkumpul</p>
-                                            <p class="text-sm font-bold text-slate-900 truncate mt-0.5">{{ $submission->original_name }}</p>
+                                            <p class="text-sm font-bold text-slate-900 break-all mt-0.5" title="{{ $submission->original_name }}">{{ $submission->original_name }}</p>
                                             <p class="text-[11px] text-slate-600 font-mono mt-0.5">
                                                 {{ $submission->file_size ? \Illuminate\Support\Number::fileSize($submission->file_size) : '-' }} ·
                                                 Diserahkan {{ $submission->submitted_at?->format('d M Y, H:i') ?? $submission->created_at->format('d M Y, H:i') }}
@@ -153,7 +153,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="flex items-center gap-2 shrink-0">
+                                    <div class="flex flex-wrap items-center gap-2 shrink-0">
                                         <a href="{{ route('submissions.download', $submission) }}" class="btn-primary text-xs py-2 px-3.5 inline-flex items-center gap-1.5">
                                             <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
@@ -249,12 +249,12 @@
                                         </div>
 
                                         {{-- Client-side inspection feedback (Modern Web Guidance: validate-input-after-interaction) --}}
-                                        <div id="file-client-preview" class="hidden mt-2 p-2.5 rounded-lg bg-slate-100 border border-slate-200 text-xs text-slate-900 flex items-center justify-between">
-                                            <div class="flex items-center gap-1.5 min-w-0">
-                                                <svg class="w-4 h-4 text-slate-700 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                        <div id="file-client-preview" class="hidden mt-2 p-2.5 rounded-lg bg-slate-100 border border-slate-200 text-xs text-slate-900 flex items-center justify-between gap-2">
+                                            <div class="flex items-center gap-1.5 min-w-0 flex-1">
+                                                <svg class="w-4 h-4 text-slate-700 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                                                 </svg>
-                                                <span id="file-client-name" class="font-semibold truncate max-w-[200px]"></span>
+                                                <span id="file-client-name" class="font-semibold truncate min-w-0 flex-1"></span>
                                             </div>
                                             <span id="file-client-size" class="text-[11px] text-slate-700 shrink-0 font-mono font-semibold"></span>
                                         </div>
@@ -373,11 +373,11 @@
                                                 </td>
                                                 <td class="py-2.5 px-3">
                                                     @if ($sub && $sub->file_path)
-                                                        <a href="{{ route('submissions.download', $sub) }}" class="inline-flex items-center gap-1 font-semibold text-sky-700 hover:text-sky-900 hover:underline" title="{{ $sub->original_name }}">
-                                                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                                        <a href="{{ route('submissions.download', $sub) }}" class="inline-flex items-center gap-1 max-w-[180px] font-semibold text-sky-700 hover:text-sky-900 hover:underline" title="{{ $sub->original_name }}">
+                                                            <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                                                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
                                                             </svg>
-                                                            <span class="truncate max-w-[120px]">{{ $sub->original_name }}</span>
+                                                            <span class="truncate min-w-0">{{ $sub->original_name }}</span>
                                                         </a>
                                                     @else
                                                         <span class="text-slate-400 italic">-</span>
@@ -408,8 +408,19 @@
                                 </table>
                             </div>
                         @else
-                            <div class="p-6 text-center text-xs text-slate-500 bg-slate-50 rounded-lg border border-slate-200">
-                                Belum ada mahasiswa yang terdaftar di kelas ini.
+                            <div class="p-8 text-center bg-slate-50/70 rounded-lg border border-slate-200">
+                                <div class="w-10 h-10 rounded-lg bg-white border border-slate-200 text-slate-400 mx-auto flex items-center justify-center mb-3">
+                                    <svg class="w-5 h-5" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Z" />
+                                    </svg>
+                                </div>
+                                <p class="text-sm font-bold text-slate-900 mb-1">Belum Ada Mahasiswa Terdaftar</p>
+                                <p class="text-xs text-slate-600 max-w-sm mx-auto mb-4 leading-relaxed">
+                                    Belum ada peserta yang terdaftar di kelas ini. Daftarkan mahasiswa terlebih dahulu melalui halaman detail mata kuliah agar dapat mengumpulkan tugas.
+                                </p>
+                                <a href="{{ route('courses.show', $assignment->course) }}" class="btn-outline text-xs py-1.5 px-3 inline-flex items-center gap-1.5">
+                                    <span>Kelola Peserta Mata Kuliah</span>
+                                </a>
                             </div>
                         @endif
                     </div>

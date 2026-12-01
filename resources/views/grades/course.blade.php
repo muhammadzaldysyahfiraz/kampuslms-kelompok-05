@@ -31,7 +31,7 @@
                     <x-course-status :status="$course->status" />
                 </div>
 
-                <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+                <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight break-words [overflow-wrap:anywhere]">
                     Rekap Nilai Kelas: {{ $course->name }}
                 </h1>
                 <p class="text-slate-600 text-xs sm:text-sm mt-1 max-w-3xl leading-relaxed">
@@ -190,14 +190,14 @@
                     <thead>
                         <tr class="border-b border-slate-200 bg-slate-100/90 text-slate-700 font-semibold uppercase tracking-wider text-[11px]">
                             {{-- Kolom Mahasiswa --}}
-                            <th scope="col" class="py-3.5 px-4 sticky left-0 bg-slate-100 z-20 min-w-[220px] border-r border-slate-200/80">
+                            <th scope="col" class="py-3.5 px-4 sticky left-0 bg-slate-100 z-20 min-w-[160px] sm:min-w-[220px] max-w-[180px] sm:max-w-[240px] border-r border-slate-200/80">
                                 Mahasiswa
                             </th>
 
                             {{-- Kolom tiap Tugas --}}
                             @foreach ($assignments as $assignment)
-                                <th scope="col" class="py-3.5 px-3 min-w-[140px] text-center border-r border-slate-200/80">
-                                    <div class="truncate font-bold text-slate-900 text-xs" title="{{ $assignment->title }}">
+                                <th scope="col" class="py-3.5 px-3 min-w-[140px] max-w-[200px] text-center border-r border-slate-200/80">
+                                    <div class="truncate max-w-[176px] mx-auto font-bold text-slate-900 text-xs" title="{{ $assignment->title }}">
                                         {{ $assignment->title }}
                                     </div>
                                     <div class="flex items-center justify-center gap-1.5 mt-0.5 text-[10px] text-slate-500 font-mono font-normal">
@@ -265,7 +265,7 @@
 
                                                 {{-- Tombol Aksi Cepat Edit/Lihat Pengumpulan --}}
                                                 <a href="{{ route('submissions.show', $sub) }}"
-                                                   class="p-1 rounded text-slate-400 hover:text-slate-900 hover:bg-slate-200/60 transition-colors opacity-0 group-hover/cell:opacity-100 focus:opacity-100 shrink-0"
+                                                   class="p-1 rounded text-slate-400 hover:text-slate-900 hover:bg-slate-200/60 transition-colors sm:opacity-0 sm:group-hover/cell:opacity-100 focus:opacity-100 shrink-0"
                                                    title="Buka pengumpulan & ubah nilai {{ $student->name }}"
                                                    aria-label="Lihat pengumpulan {{ $student->name }}">
                                                     <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">

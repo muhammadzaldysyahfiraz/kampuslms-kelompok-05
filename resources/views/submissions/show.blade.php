@@ -14,10 +14,10 @@
 
         <div class="lms-card p-6 sm:p-8 space-y-6">
             <div class="border-b border-slate-100 pb-4">
-                <p class="text-xs font-medium text-slate-600 font-mono">
+                <p class="text-xs font-medium text-slate-600 font-mono break-words [overflow-wrap:anywhere]">
                     {{ $submission->assignment->course->code ?? 'KULIAH' }} <span aria-hidden="true">·</span> {{ $submission->assignment->course->name ?? '' }}
                 </p>
-                <h1 class="text-2xl font-bold text-slate-900 mt-1">
+                <h1 class="text-2xl font-bold text-slate-900 mt-1 break-words [overflow-wrap:anywhere]">
                     {{ $submission->assignment->title }}
                 </h1>
             </div>
@@ -42,18 +42,18 @@
             @if ($submission->note)
                 <div class="pt-4 border-t border-slate-100 space-y-1.5">
                     <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">Catatan Mahasiswa</h2>
-                    <p class="text-sm text-slate-700 leading-relaxed whitespace-pre-line">{{ $submission->note }}</p>
+                    <p class="text-sm text-slate-700 leading-relaxed whitespace-pre-line break-words [overflow-wrap:anywhere]">{{ $submission->note }}</p>
                 </div>
             @endif
 
             <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs">
-                <div class="flex items-center gap-2">
-                    <svg class="w-4 h-4 text-sky-700" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                <div class="flex items-start sm:items-center gap-2 min-w-0 flex-1">
+                    <svg class="w-4 h-4 text-sky-700 shrink-0 mt-0.5 sm:mt-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
                     </svg>
-                    <span>Berkas Jawaban: <strong class="text-slate-800">{{ $submission->original_name ?? 'submission-file.pdf' }}</strong> ({{ $submission->file_size ? \Illuminate\Support\Number::fileSize($submission->file_size) : '-' }})</span>
+                    <span class="min-w-0 break-all" title="{{ $submission->original_name ?? 'submission-file.pdf' }}">Berkas Jawaban: <strong class="text-slate-800">{{ $submission->original_name ?? 'submission-file.pdf' }}</strong> ({{ $submission->file_size ? \Illuminate\Support\Number::fileSize($submission->file_size) : '-' }})</span>
                 </div>
-                <div class="flex items-center gap-2">
+                <div class="flex items-center gap-2 shrink-0">
                     <a href="{{ route('submissions.download', $submission) }}" class="btn-primary text-xs py-1.5 px-3 inline-flex items-center gap-1.5">
                         <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
@@ -81,7 +81,7 @@
             @if ($submission->grade && $submission->grade->feedback)
                 <div class="pt-4 border-t border-slate-100 space-y-1.5">
                     <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">Catatan & Umpan Balik Dosen</h2>
-                    <p class="text-xs text-slate-700 leading-relaxed whitespace-pre-line">{{ $submission->grade->feedback }}</p>
+                    <p class="text-xs text-slate-700 leading-relaxed whitespace-pre-line break-words [overflow-wrap:anywhere]">{{ $submission->grade->feedback }}</p>
                 </div>
             @endif
         </div>

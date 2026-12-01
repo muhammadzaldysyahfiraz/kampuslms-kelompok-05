@@ -20,7 +20,7 @@
             @endcan
 
             @can('update', $course)
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2">
                     <a href="{{ route('courses.edit', $course) }}" class="btn-secondary text-xs py-2">
                         <svg class="w-4 h-4 text-slate-700" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
@@ -29,7 +29,7 @@
                     </a>
 
                     @can('delete', $course)
-                    <form action="{{ route('courses.destroy', $course) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus mata kuliah {{ $course->name }}?')" class="inline">
+                    <form action="{{ route('courses.destroy', $course) }}" method="POST" onsubmit="return confirm({{ \Illuminate\Support\Js::from('Apakah Anda yakin ingin menghapus mata kuliah ' . $course->name . '?') }})" class="inline">
                         @csrf
                         @method('DELETE')
                         <button type="submit" class="btn-danger-soft text-xs py-2 px-3" aria-label="Hapus mata kuliah {{ $course->name }}">
@@ -47,12 +47,12 @@
 
     {{-- Card Header Detail Mata Kuliah --}}
     <div class="lms-card p-6 sm:p-7 mb-8">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-3">
-            <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-3">
+            <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight min-w-0 flex-1 break-words [overflow-wrap:anywhere]">
                 {{ $course->name }}
             </h1>
 
-            <div class="flex items-center gap-3 sm:gap-4 flex-shrink-0">
+            <div class="flex flex-wrap items-center gap-3 sm:gap-4 flex-shrink-0">
                 {{-- In-Component Hero: Compact Reading Doodle with Contact Shadow --}}
                 <div class="relative flex-shrink-0 flex flex-col items-center select-none" id="course-reading-hero">
                     <img src="{{ asset('images/illustrations/opendoodles-reading.svg') }}"
@@ -72,18 +72,12 @@
                     <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-slate-100 text-slate-800 border border-slate-200 font-mono">
                         {{ $course->sks }} SKS
                     </span>
-                    @if ($course->status === 'active')
-                        <span class="status status-active"><span class="status-dot" aria-hidden="true"></span>Aktif</span>
-                    @elseif ($course->status === 'draft')
-                        <span class="status status-draft"><span class="status-dot" aria-hidden="true"></span>Draft</span>
-                    @else
-                        <span class="status status-archived"><span class="status-dot" aria-hidden="true"></span>Diarsipkan</span>
-                    @endif
+                    <x-course-status :status="$course->status" />
                 </div>
             </div>
         </div>
 
-        <p class="text-slate-700 text-sm max-w-3xl leading-relaxed font-normal">
+        <p class="text-slate-700 text-sm max-w-3xl leading-relaxed font-normal break-words [overflow-wrap:anywhere]">
             {{ $course->description ?? 'Tidak ada deskripsi rinci untuk mata kuliah ini. Pengajar dapat memperbarui silabus dan deskripsi melalui menu edit.' }}
         </p>
     </div>
@@ -96,19 +90,19 @@
             
             {{-- Modul Materi Perkuliahan --}}
             <div class="lms-card p-6">
-                <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
-                    <div class="flex items-center gap-2.5">
-                        <div class="w-8 h-8 rounded-lg bg-slate-100 text-slate-800 flex items-center justify-center font-bold" aria-hidden="true">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-100">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-8 h-8 rounded-lg bg-slate-100 text-slate-800 flex items-center justify-center font-bold shrink-0" aria-hidden="true">
                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
                             </svg>
                         </div>
-                        <div>
+                        <div class="min-w-0">
                             <h2 class="text-base font-bold text-slate-900">Materi Pembelajaran</h2>
                             <p class="text-xs text-slate-600 font-normal">Bahan ajar dan referensi materi perkuliahan</p>
                         </div>
                     </div>
-                    <div class="flex items-center gap-2.5">
+                    <div class="flex flex-wrap items-center gap-2.5 shrink-0">
                         <span class="font-mono text-[11px] font-bold px-2.5 py-1 rounded-md bg-slate-100 text-slate-800 border border-slate-200">
                             {{ $course->materials->count() }} Materi
                         </span>
@@ -130,23 +124,23 @@
                         @foreach ($course->materials as $material)
                             <div class="py-3.5 flex items-start justify-between gap-4">
                                 <div class="min-w-0 flex-1">
-                                    <div class="flex items-center gap-2">
-                                        <a href="{{ route('materials.show', $material) }}" class="text-sm font-semibold text-slate-900 hover:text-sky-700 transition-colors">
+                                    <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                                        <a href="{{ route('materials.show', $material) }}" class="text-sm font-semibold text-slate-900 hover:text-sky-700 transition-colors break-words [overflow-wrap:anywhere]">
                                             {{ $material->title }}
                                         </a>
                                         @can('update', $material)
-                                            <a href="{{ route('materials.edit', $material) }}" class="text-xs text-slate-500 hover:text-slate-800 font-medium ml-1">
+                                            <a href="{{ route('materials.edit', $material) }}" class="text-xs text-slate-500 hover:text-slate-800 font-medium">
                                                 (Edit)
                                             </a>
                                         @endcan
                                     </div>
-                                    <p class="text-xs text-slate-600 mt-0.5 font-normal leading-relaxed">
+                                    <p class="text-xs text-slate-600 mt-0.5 font-normal leading-relaxed break-words [overflow-wrap:anywhere]">
                                         {{ $material->description ?? 'Tidak ada keterangan materi.' }}
                                     </p>
                                     @if ($material->type === 'file' && $material->file_path)
                                         <div class="mt-1.5 flex items-center gap-2">
                                             <a href="{{ route('materials.download', $material) }}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-700 hover:text-sky-900 hover:underline">
-                                                <svg class="w-3.5 h-3.5 text-sky-600" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                                <svg class="w-3.5 h-3.5 text-sky-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                                     <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
                                                 </svg>
                                                 <span>Unduh Berkas ({{ $material->file_size ? \Illuminate\Support\Number::fileSize($material->file_size) : 'PDF' }})</span>
@@ -156,7 +150,7 @@
                                         <a href="{{ $material->external_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold text-sky-800 mt-1.5 hover:underline focus:outline-none focus:underline">
                                             <span>Buka Tautan Materi</span>
                                             <span class="sr-only">(buka di tab baru)</span>
-                                            <svg class="w-3.5 h-3.5" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+                                            <svg class="w-3.5 h-3.5 shrink-0" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25" />
                                             </svg>
                                         </a>
@@ -170,26 +164,38 @@
                     </div>
                 @else
                     <div class="py-8 text-center text-slate-600 text-xs font-normal">
-                        Belum ada materi yang diunggah untuk mata kuliah ini.
+                        <p class="font-semibold text-slate-800 mb-1">Belum ada materi perkuliahan</p>
+                        <p class="max-w-sm mx-auto mb-3">
+                            @can('create', [\App\Models\Material::class, $course])
+                                Unggah bahan ajar, dokumen PDF, atau tautan referensi untuk mahasiswa di kelas ini.
+                            @else
+                                Belum ada materi yang diunggah oleh dosen pengampu untuk mata kuliah ini.
+                            @endcan
+                        </p>
+                        @can('create', [\App\Models\Material::class, $course])
+                            <a href="{{ route('courses.materials.create', $course) }}" class="btn-outline text-xs py-1.5 px-3">
+                                + Tambah Materi Pertama
+                            </a>
+                        @endcan
                     </div>
                 @endif
             </div>
 
             {{-- Modul Tugas Perkuliahan --}}
             <div class="lms-card p-6">
-                <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
-                    <div class="flex items-center gap-2.5">
-                        <div class="w-8 h-8 rounded-lg bg-slate-100 text-slate-800 flex items-center justify-center font-bold" aria-hidden="true">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-100">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-8 h-8 rounded-lg bg-slate-100 text-slate-800 flex items-center justify-center font-bold shrink-0" aria-hidden="true">
                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
                             </svg>
                         </div>
-                        <div>
+                        <div class="min-w-0">
                             <h2 class="text-base font-bold text-slate-900">Daftar Tugas & Evaluasi</h2>
                             <p class="text-xs text-slate-600 font-normal">Penugasan dan tenggat waktu pengumpulan tugas</p>
                         </div>
                     </div>
-                    <div class="flex items-center gap-2.5">
+                    <div class="flex flex-wrap items-center gap-2.5 shrink-0">
                         <span class="font-mono text-[11px] font-bold px-2.5 py-1 rounded-md bg-slate-100 text-slate-800 border border-slate-200">
                             {{ $course->assignments->count() }} Tugas
                         </span>
@@ -211,21 +217,21 @@
                         @foreach ($course->assignments as $assignment)
                             <div class="py-3.5 flex items-start justify-between gap-4">
                                 <div class="min-w-0 flex-1">
-                                    <div class="flex items-center gap-2">
-                                        <a href="{{ route('assignments.show', $assignment) }}" class="text-sm font-semibold text-slate-900 hover:text-sky-700 transition-colors">
+                                    <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                                        <a href="{{ route('assignments.show', $assignment) }}" class="text-sm font-semibold text-slate-900 hover:text-sky-700 transition-colors break-words [overflow-wrap:anywhere]">
                                             {{ $assignment->title }}
                                         </a>
-                                        <span class="status {{ $assignment->status === 'published' ? 'status-active' : 'status-draft' }}">
+                                        <span class="status {{ $assignment->status === 'published' ? 'status-active' : 'status-draft' }} whitespace-nowrap">
                                             <span class="status-dot" aria-hidden="true"></span>{{ ucfirst($assignment->status) }}
                                         </span>
                                         @can('update', $assignment)
-                                            <a href="{{ route('assignments.edit', $assignment) }}" class="text-xs text-slate-500 hover:text-slate-800 font-medium ml-1">
+                                            <a href="{{ route('assignments.edit', $assignment) }}" class="text-xs text-slate-500 hover:text-slate-800 font-medium">
                                                 (Edit)
                                             </a>
                                         @endcan
                                     </div>
                                     <p class="text-xs text-slate-600 mt-1 font-normal">
-                                        Tenggat: <strong class="text-slate-800 font-mono">{{ $assignment->due_at->format('d M Y, H:i') }}</strong>
+                                        Tenggat: <strong class="text-slate-800 font-mono">{{ $assignment->due_at ? $assignment->due_at->format('d M Y, H:i') : 'Fleksibel' }}</strong>
                                         &bull; Skor Maksimal: <span class="font-mono font-bold text-slate-900">{{ $assignment->max_score }} pts</span>
                                     </p>
                                 </div>
@@ -234,7 +240,19 @@
                     </div>
                 @else
                     <div class="py-8 text-center text-slate-600 text-xs font-normal">
-                        Belum ada tugas yang dibuat untuk mata kuliah ini.
+                        <p class="font-semibold text-slate-800 mb-1">Belum ada tugas yang dibuat</p>
+                        <p class="max-w-sm mx-auto mb-3">
+                            @can('create', [\App\Models\Assignment::class, $course])
+                                Buat penugasan atau evaluasi kelas agar mahasiswa dapat mengumpulkan berkas tugasnya.
+                            @else
+                                Belum ada tugas yang diterbitkan untuk mata kuliah ini.
+                            @endcan
+                        </p>
+                        @can('create', [\App\Models\Assignment::class, $course])
+                            <a href="{{ route('courses.assignments.create', $course) }}" class="btn-outline text-xs py-1.5 px-3">
+                                + Tambah Tugas Pertama
+                            </a>
+                        @endcan
                     </div>
                 @endif
             </div>
@@ -266,9 +284,9 @@
                             </div>
                         </div>
 
-                        <div class="flex justify-between text-xs font-normal pt-3 text-slate-700">
-                            <span class="text-slate-600">NIP / ID:</span>
-                            <span class="font-mono font-semibold text-slate-900">{{ $course->lecturer->nim_nip ?? '-' }}</span>
+                        <div class="flex justify-between gap-2 text-xs font-normal pt-3 text-slate-700">
+                            <span class="text-slate-600 shrink-0">NIP / ID:</span>
+                            <span class="font-mono font-semibold text-slate-900 truncate">{{ $course->lecturer->nim_nip ?? '-' }}</span>
                         </div>
                     @else
                         <p class="text-xs text-rose-700 font-medium">Dosen belum ditetapkan untuk mata kuliah ini.</p>
@@ -277,7 +295,7 @@
 
                 {{-- Peserta Perkuliahan (Tanpa Kapasitas Palsu /30 atau Timestamp Mentah) --}}
                 <div class="pt-5">
-                    <div class="flex items-center justify-between">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
                         <span class="section-title">Peserta kuliah</span>
                         <span class="text-xs font-bold text-slate-900 font-mono bg-slate-100 border border-slate-200 px-2.5 py-0.5 rounded">
                             {{ $course->students_count }} Mahasiswa
@@ -287,16 +305,16 @@
                     {{-- Form Daftarkan Mahasiswa & Daftar Peserta (Hanya Admin / Dosen Pengampu) --}}
                     @can('manageContent', $course)
                         <div class="mt-4 pt-4 border-t border-slate-100">
-                            <h4 class="text-xs font-bold text-slate-900 mb-2 flex items-center justify-between">
+                            <h4 class="text-xs font-bold text-slate-900 mb-2 flex items-center justify-between gap-2">
                                 <span>Daftarkan Mahasiswa</span>
-                                <span class="text-[10px] text-slate-500 font-normal">{{ $availableStudents->count() }} belum terdaftar</span>
+                                <span class="text-[10px] text-slate-500 font-normal shrink-0">{{ $availableStudents->count() }} belum terdaftar</span>
                             </h4>
 
                             @if ($availableStudents->isNotEmpty())
                                 <form action="{{ route('courses.enrollments.store', $course) }}" method="POST" class="space-y-3">
                                     @csrf
                                     <div>
-                                        <select name="student_id" required class="w-full text-xs py-1.5 px-2.5 rounded-lg border border-slate-200 bg-white text-slate-800 focus:outline-none focus:border-slate-900">
+                                        <select name="student_id" required class="w-full max-w-full text-xs py-1.5 px-2.5 rounded-lg border border-slate-200 bg-white text-slate-800 focus:outline-none focus:border-slate-900">
                                             <option value="">-- Pilih Mahasiswa --</option>
                                             @foreach ($availableStudents as $mhs)
                                                 <option value="{{ $mhs->id }}">
@@ -329,17 +347,17 @@
                                 <div class="max-h-52 overflow-y-auto space-y-2 pr-1 divide-y divide-slate-100">
                                     @foreach ($course->students as $student)
                                         <div class="pt-2 first:pt-0 flex items-center justify-between gap-2 text-xs">
-                                            <div class="min-w-0 flex items-center gap-2">
+                                            <div class="min-w-0 flex-1 flex items-center gap-2">
                                                 <div class="w-6 h-6 rounded bg-slate-100 text-slate-700 flex items-center justify-center font-bold text-[10px] flex-shrink-0">
                                                     {{ strtoupper(substr($student->name, 0, 1)) }}
                                                 </div>
-                                                <div class="truncate">
+                                                <div class="min-w-0 flex-1">
                                                     <p class="font-semibold text-slate-900 truncate">{{ $student->name }}</p>
-                                                    <p class="text-[10px] text-slate-500 font-mono">{{ $student->nim_nip ?? $student->email }}</p>
+                                                    <p class="text-[10px] text-slate-500 font-mono truncate">{{ $student->nim_nip ?? $student->email }}</p>
                                                 </div>
                                             </div>
 
-                                            <form action="{{ route('courses.enrollments.destroy', [$course, $student]) }}" method="POST" onsubmit="return confirm('Keluarkan {{ $student->name }} dari mata kuliah ini?')" class="flex-shrink-0">
+                                            <form action="{{ route('courses.enrollments.destroy', [$course, $student]) }}" method="POST" onsubmit="return confirm({{ \Illuminate\Support\Js::from('Keluarkan ' . $student->name . ' dari mata kuliah ini?') }})" class="flex-shrink-0">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" title="Keluarkan mahasiswa" class="p-1 rounded text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer" aria-label="Keluarkan {{ $student->name }}">
@@ -353,7 +371,7 @@
                                 </div>
                             @else
                                 <p class="text-[11px] text-slate-500 italic py-2 text-center">
-                                    Belum ada mahasiswa yang terdaftar di kelas ini.
+                                    {{ $availableStudents->isNotEmpty() ? 'Belum ada mahasiswa terdaftar. Pilih mahasiswa pada formulir di atas untuk mendaftarkan.' : 'Belum ada mahasiswa yang terdaftar di kelas ini.' }}
                                 </p>
                             @endif
                         </div>

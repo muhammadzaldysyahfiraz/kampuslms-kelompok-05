@@ -9,7 +9,7 @@
             <span>Kembali ke Manajemen Pengguna</span>
         </a>
 
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
             <a href="{{ route('users.edit', $user) }}" class="btn-secondary text-xs py-2">
                 <svg class="w-4 h-4 text-slate-700" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
@@ -17,7 +17,7 @@
                 <span>Edit Profil</span>
             </a>
 
-            <form action="{{ route('users.destroy', $user) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus pengguna {{ $user->name }}?')" class="inline">
+            <form action="{{ route('users.destroy', $user) }}" method="POST" onsubmit="return confirm({{ \Illuminate\Support\Js::from('Apakah Anda yakin ingin menghapus pengguna ' . $user->name . '?') }})" class="inline">
                 @csrf
                 @method('DELETE')
                 <button type="submit" class="btn-danger-soft text-xs py-2 px-3" aria-label="Hapus akun pengguna {{ $user->name }}">
@@ -39,22 +39,22 @@
                     {{ strtoupper(substr($user->name, 0, 2)) }}
                 </div>
 
-                <div class="text-center sm:text-left flex-1">
+                <div class="text-center sm:text-left flex-1 min-w-0 w-full">
                     <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1.5">
-                        <h1 class="text-2xl font-bold text-slate-900 tracking-tight">
+                        <h1 class="text-2xl font-bold text-slate-900 tracking-tight break-words [overflow-wrap:anywhere]">
                             {{ $user->name }}
                         </h1>
                         @if ($user->role === 'admin')
-                            <span class="status status-admin"><span class="status-dot" aria-hidden="true"></span>Administrator</span>
+                            <span class="status status-admin whitespace-nowrap"><span class="status-dot" aria-hidden="true"></span>Administrator</span>
                         @elseif ($user->role === 'dosen')
-                            <span class="status status-dosen"><span class="status-dot" aria-hidden="true"></span>Dosen</span>
+                            <span class="status status-dosen whitespace-nowrap"><span class="status-dot" aria-hidden="true"></span>Dosen</span>
                         @else
-                            <span class="status status-mahasiswa"><span class="status-dot" aria-hidden="true"></span>Mahasiswa</span>
+                            <span class="status status-mahasiswa whitespace-nowrap"><span class="status-dot" aria-hidden="true"></span>Mahasiswa</span>
                         @endif
                     </div>
 
-                    <p class="text-sm font-mono text-slate-600 mb-1 font-normal">{{ $user->email }}</p>
-                    <p class="text-xs text-slate-600 font-normal">
+                    <p class="text-sm font-mono text-slate-600 mb-1 font-normal break-words [overflow-wrap:anywhere]">{{ $user->email }}</p>
+                    <p class="text-xs text-slate-600 font-normal break-words [overflow-wrap:anywhere]">
                         NIM / NIP: <strong class="text-slate-900 font-mono font-semibold">{{ $user->nim_nip ?? 'Tidak ada' }}</strong>
                     </p>
                 </div>

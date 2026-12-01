@@ -17,7 +17,7 @@
             {{-- Form Header --}}
             <div class="border-b border-slate-100 pb-5 mb-6">
                 <div class="flex items-center gap-3 mb-1.5">
-                    <div class="w-8 h-8 rounded-lg bg-slate-100 text-slate-800 flex items-center justify-center font-bold" aria-hidden="true">
+                    <div class="w-8 h-8 rounded-lg bg-slate-100 text-slate-800 flex items-center justify-center font-bold shrink-0" aria-hidden="true">
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
                         </svg>
@@ -37,7 +37,7 @@
                         </svg>
                         <span id="form-error-summary">Terdapat beberapa kesalahan pengisian formulir:</span>
                     </div>
-                    <ul class="list-disc list-inside text-xs text-rose-800 space-y-0.5 font-normal">
+                    <ul class="list-disc list-inside text-xs text-rose-800 space-y-0.5 font-normal break-words [overflow-wrap:anywhere]">
                         @foreach ($errors->all() as $error)
                             <li>{{ $error }}</li>
                         @endforeach
@@ -187,7 +187,7 @@
                 </div>
 
                 {{-- Tombol Aksi Form --}}
-                <div class="pt-4 border-t border-slate-100 flex items-center justify-end gap-3">
+                <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-end gap-3">
                     <a href="{{ route('courses.index') }}" class="btn-outline">
                         Batal
                     </a>

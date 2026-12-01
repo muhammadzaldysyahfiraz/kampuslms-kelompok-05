@@ -17,7 +17,7 @@
             {{-- Form Header --}}
             <div class="border-b border-slate-100 pb-5 mb-6">
                 <div class="flex items-center gap-3 mb-1.5">
-                    <div class="w-8 h-8 rounded-lg bg-slate-100 text-slate-800 flex items-center justify-center font-bold" aria-hidden="true">
+                    <div class="w-8 h-8 rounded-lg bg-slate-100 text-slate-800 flex items-center justify-center font-bold shrink-0" aria-hidden="true">
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M18 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0ZM3 19.235v-.11a6.375 6.375 0 0 1 12.75 0v.109A12.318 12.318 0 0 1 9.374 21c-2.331 0-4.512-.645-6.374-1.766Z" />
                         </svg>
@@ -40,7 +40,7 @@
                         </svg>
                         <span id="user-form-errors">Terdapat beberapa kesalahan pengisian formulir:</span>
                     </div>
-                    <ul class="list-disc list-inside text-xs text-rose-800 space-y-0.5 font-normal">
+                    <ul class="list-disc list-inside text-xs text-rose-800 space-y-0.5 font-normal break-words [overflow-wrap:anywhere]">
                         @foreach ($errors->all() as $error)
                             <li>{{ $error }}</li>
                         @endforeach
@@ -170,7 +170,7 @@
                 </div>
 
                 {{-- Tombol Aksi Form --}}
-                <div class="pt-4 border-t border-slate-100 flex items-center justify-end gap-3">
+                <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-end gap-3">
                     <a href="{{ route('users.index') }}" class="btn-outline">
                         Batal
                     </a>

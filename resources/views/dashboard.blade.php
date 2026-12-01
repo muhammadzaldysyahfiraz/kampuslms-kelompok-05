@@ -63,7 +63,7 @@
                         </div>
 
                         <div class="min-w-0">
-                            <h2 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight mt-0.5">
+                            <h2 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight mt-0.5 break-words [overflow-wrap:anywhere]">
                                 @if ($activeRole === 'dosen')
                                     Selamat datang, {{ $currentUser->name ?? 'Bapak/Ibu Dosen' }}
                                 @elseif ($activeRole === 'admin')
@@ -85,7 +85,7 @@
                     </div>
 
                     {{-- Role Specific Quick Action Buttons --}}
-                    <div class="flex items-center gap-2 flex-shrink-0">
+                    <div class="flex flex-wrap items-center gap-2 flex-shrink-0">
                         @if ($activeRole === 'dosen')
                             <a href="{{ route('courses.index') }}" class="btn-outline text-xs py-2 greeting-action-btn" data-tactile="spring">
                                 <span>Kelas Saya</span>
@@ -231,72 +231,72 @@
                         </a>
                     </div>
 
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse text-xs">
-                            <thead>
-                                <tr class="bg-slate-50/80 border-b border-slate-200/80 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
-                                    <th class="py-3 px-4">Mata Kuliah</th>
-                                    <th class="py-3 px-4">Dosen Pengampu</th>
-                                    <th class="py-3 px-4 text-center">Enrollment</th>
-                                    <th class="py-3 px-4 text-center">Konten</th>
-                                    <th class="py-3 px-4 text-center">Status</th>
-                                    <th class="py-3 px-4 text-right">Aksi</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-slate-100">
-                                @forelse ($allCourses as $course)
-                                    <tr class="hover:bg-slate-50/70 transition-colors">
-                                        <td class="py-3 px-4">
-                                            <div class="flex items-center gap-2">
-                                                <span class="font-mono text-[11px] font-bold text-slate-800 bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200/90 shrink-0">
-                                                    {{ $course->code }}
-                                                </span>
-                                                <a href="{{ route('courses.show', $course) }}" class="font-bold text-slate-900 hover:text-slate-700 truncate">
-                                                    {{ $course->name }}
-                                                </a>
-                                                <span class="text-[11px] font-mono text-slate-400 shrink-0">({{ $course->sks }} SKS)</span>
-                                            </div>
-                                        </td>
-                                        <td class="py-3 px-4 text-slate-700">
-                                            {{ $course->lecturer->name ?? 'Belum ditugaskan' }}
-                                        </td>
-                                        <td class="py-3 px-4 text-center">
-                                            <span class="font-mono font-semibold text-slate-800">{{ $course->students_count }}</span>
-                                            <span class="text-slate-500">mhs</span>
-                                        </td>
-                                        <td class="py-3 px-4 text-center font-mono text-[11px] text-slate-600">
-                                            {{ $course->materials_count }} materi · {{ $course->assignments_count }} tugas
-                                        </td>
-                                        <td class="py-3 px-4 text-center">
-                                            @if ($course->status === 'active')
-                                                <span class="status status-active"><span class="status-dot" aria-hidden="true"></span>Aktif</span>
-                                            @elseif ($course->status === 'draft')
-                                                <span class="status status-draft"><span class="status-dot" aria-hidden="true"></span>Draft</span>
-                                            @else
-                                                <span class="status status-archived"><span class="status-dot" aria-hidden="true"></span>Arsip</span>
-                                            @endif
-                                        </td>
-                                        <td class="py-3 px-4 text-right whitespace-nowrap">
-                                            <div class="inline-flex items-center gap-1.5">
-                                                <a href="{{ route('courses.show', $course) }}" class="text-[11px] font-semibold text-slate-700 hover:text-slate-950 px-2 py-1 bg-slate-50 hover:bg-slate-100 rounded border border-slate-200 transition-colors">
-                                                    Kelola Kelas
-                                                </a>
-                                                <a href="{{ route('courses.edit', $course) }}" class="text-[11px] font-semibold text-slate-600 hover:text-slate-900 px-2 py-1 hover:bg-slate-100 rounded transition-colors">
-                                                    Edit
-                                                </a>
-                                            </div>
-                                        </td>
+                    @if ($allCourses->isNotEmpty())
+                        <div class="overflow-x-auto max-h-[460px] overflow-y-auto">
+                            <table class="w-full text-left border-collapse text-xs">
+                                <thead>
+                                    <tr class="bg-slate-50/80 border-b border-slate-200/80 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+                                        <th class="py-3 px-4">Mata Kuliah</th>
+                                        <th class="py-3 px-4">Dosen Pengampu</th>
+                                        <th class="py-3 px-4 text-center">Enrollment</th>
+                                        <th class="py-3 px-4 text-center">Konten</th>
+                                        <th class="py-3 px-4 text-center">Status</th>
+                                        <th class="py-3 px-4 text-right">Aksi</th>
                                     </tr>
-                                @empty
-                                    <tr>
-                                        <td colspan="6" class="py-8 text-center text-slate-500">
-                                            Belum ada mata kuliah yang terdaftar di sistem.
-                                        </td>
-                                    </tr>
-                                @endforelse
-                            </tbody>
-                        </table>
-                    </div>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100">
+                                    @foreach ($allCourses as $course)
+                                        <tr class="hover:bg-slate-50/70 transition-colors">
+                                            <td class="py-3 px-4">
+                                                <div class="flex items-center gap-2 min-w-[200px] max-w-[260px] sm:max-w-xs">
+                                                    <span class="font-mono text-[11px] font-bold text-slate-800 bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200/90 shrink-0">
+                                                        {{ $course->code }}
+                                                    </span>
+                                                    <a href="{{ route('courses.show', $course) }}" title="{{ $course->name }}" class="font-bold text-slate-900 hover:text-slate-700 truncate min-w-0 flex-1">
+                                                        {{ $course->name }}
+                                                    </a>
+                                                    <span class="text-[11px] font-mono text-slate-400 shrink-0">({{ $course->sks }} SKS)</span>
+                                                </div>
+                                            </td>
+                                            <td class="py-3 px-4 text-slate-700 max-w-[180px] truncate" title="{{ $course->lecturer->name ?? 'Belum ditugaskan' }}">
+                                                {{ $course->lecturer->name ?? 'Belum ditugaskan' }}
+                                            </td>
+                                            <td class="py-3 px-4 text-center whitespace-nowrap">
+                                                <span class="font-mono font-semibold text-slate-800">{{ $course->students_count }}</span>
+                                                <span class="text-slate-500">mhs</span>
+                                            </td>
+                                            <td class="py-3 px-4 text-center font-mono text-[11px] text-slate-600 whitespace-nowrap">
+                                                {{ $course->materials_count }} materi · {{ $course->assignments_count }} tugas
+                                            </td>
+                                            <td class="py-3 px-4 text-center whitespace-nowrap">
+                                                <x-course-status :status="$course->status" archived-label="Arsip" />
+                                            </td>
+                                            <td class="py-3 px-4 text-right whitespace-nowrap">
+                                                <div class="inline-flex items-center gap-1.5">
+                                                    <a href="{{ route('courses.show', $course) }}" class="text-[11px] font-semibold text-slate-700 hover:text-slate-950 px-2 py-1 bg-slate-50 hover:bg-slate-100 rounded border border-slate-200 transition-colors">
+                                                        Kelola Kelas
+                                                    </a>
+                                                    <a href="{{ route('courses.edit', $course) }}" class="text-[11px] font-semibold text-slate-600 hover:text-slate-900 px-2 py-1 hover:bg-slate-100 rounded transition-colors">
+                                                        Edit
+                                                    </a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                    @else
+                        <div class="py-10 px-6 text-center text-slate-500">
+                            <p class="text-sm font-bold text-slate-800 mb-1">Belum ada mata kuliah terdaftar</p>
+                            <p class="text-xs text-slate-600 mb-4 max-w-sm mx-auto">Kurikulum semester ini masih kosong. Tambahkan mata kuliah baru untuk mulai mengelola kelas.</p>
+                            @can('create', \App\Models\Course::class)
+                                <a href="{{ route('courses.create') }}" class="btn-primary text-xs">
+                                    Tambah Mata Kuliah
+                                </a>
+                            @endcan
+                        </div>
+                    @endif
                 </div>
             @else
                 {{-- SECTION: Mata Kuliah (Dosen & Mahasiswa) --}}
@@ -331,18 +331,18 @@
                                 @endphp
 
                                 {{-- Clean Two-Tone Swiss Index Card (Zero Left-Spine) --}}
-                                <a href="{{ route('courses.show', $course) }}" class="two-tone-card group block" aria-label="Mata kuliah {{ $course->name }}, {{ $course->code }}">
-                                    <div class="two-tone-body">
-                                        <div class="flex items-center justify-between gap-2 mb-2.5">
-                                            <span class="font-mono text-[11px] font-bold text-slate-800 bg-slate-100 px-2 py-0.5 rounded border border-slate-200/90">
+                                <a href="{{ route('courses.show', $course) }}" class="two-tone-card group min-w-0" aria-label="Mata kuliah {{ $course->name }}, {{ $course->code }}">
+                                    <div class="two-tone-body min-w-0">
+                                        <div class="flex items-center justify-between gap-2 mb-2.5 min-w-0">
+                                            <span class="font-mono text-[11px] font-bold text-slate-800 bg-slate-100 px-2 py-0.5 rounded border border-slate-200/90 truncate min-w-0">
                                                 {{ $course->code }}
                                             </span>
-                                            <span class="font-mono text-xs text-slate-500 font-semibold">
+                                            <span class="font-mono text-xs text-slate-500 font-semibold shrink-0">
                                                 {{ $course->sks }} SKS
                                             </span>
                                         </div>
 
-                                        <h3 class="font-bold text-sm text-slate-900 group-hover:text-slate-700 transition-colors line-clamp-1 mb-1">
+                                        <h3 class="font-bold text-sm text-slate-900 group-hover:text-slate-700 transition-colors line-clamp-1 [overflow-wrap:anywhere] mb-1">
                                             {{ $course->name }}
                                         </h3>
 
@@ -353,17 +353,11 @@
 
                                     {{-- Two-Tone Footer: Jumlah materi & tugas + status + panah interaktif --}}
                                     <div class="two-tone-footer">
-                                        <span class="text-slate-600 font-mono text-[11px]">
+                                        <span class="text-slate-600 font-mono text-[11px] min-w-0 truncate">
                                             {{ $materialCount }} materi <span aria-hidden="true">·</span> {{ $assignmentCount }} tugas
                                         </span>
-                                        <div class="flex items-center gap-2">
-                                            @if ($course->status === 'active')
-                                                <span class="status status-active"><span class="status-dot" aria-hidden="true"></span>Aktif</span>
-                                            @elseif ($course->status === 'draft')
-                                                <span class="status status-draft"><span class="status-dot" aria-hidden="true"></span>Draft</span>
-                                            @else
-                                                <span class="status status-archived"><span class="status-dot" aria-hidden="true"></span>Diarsipkan</span>
-                                            @endif
+                                        <div class="flex items-center gap-2 shrink-0">
+                                            <x-course-status :status="$course->status" />
                                             <svg class="w-3.5 h-3.5 text-slate-400 group-hover:translate-x-0.5 group-hover:text-[#FE774C] transition-all" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
                                             </svg>
@@ -374,12 +368,24 @@
                         </div>
                     @else
                         <div class="lms-card p-8 text-center">
-                            <p class="text-xs text-slate-600 mb-3">Belum ada mata kuliah aktif yang terdaftar.</p>
-                            @if ($activeRole !== 'mahasiswa')
-                                <a href="{{ route('courses.create') }}" class="btn-primary text-xs">
-                                    Tambah Mata Kuliah
+                            <p class="text-sm font-bold text-slate-900 mb-1">Belum ada mata kuliah aktif</p>
+                            <p class="text-xs text-slate-600 mb-4 max-w-md mx-auto">
+                                @if ($activeRole === 'dosen')
+                                    Anda belum ditugaskan pada mata kuliah aktif semester ini.
+                                @else
+                                    Anda belum terdaftar pada mata kuliah aktif semester ini. Periksa daftar kelas atau hubungi dosen pengampu.
+                                @endif
+                            </p>
+                            <div class="flex flex-wrap items-center justify-center gap-2">
+                                @can('create', \App\Models\Course::class)
+                                    <a href="{{ route('courses.create') }}" class="btn-primary text-xs">
+                                        Tambah Mata Kuliah
+                                    </a>
+                                @endcan
+                                <a href="{{ route('courses.index') }}" class="btn-outline text-xs">
+                                    Lihat Semua Mata Kuliah
                                 </a>
-                            @endif
+                            </div>
                         </div>
                     @endif
                 </div>
@@ -391,11 +397,11 @@
                     <div class="lms-card p-5">
                         @if ($activeRole === 'dosen')
                             {{-- DOSEN: Antrean Pemeriksaan & Penilaian Tugas Mahasiswa --}}
-                            <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-100">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2 border-b border-slate-100">
                                 <div>
                                     <h2 class="section-title">Antrean penilaian tugas</h2>
                                 </div>
-                                <a href="{{ route('dosen.submissions.index') }}" class="text-xs font-semibold text-slate-700 hover:text-slate-950 flex items-center gap-1">
+                                <a href="{{ route('dosen.submissions.index') }}" class="text-xs font-semibold text-slate-700 hover:text-slate-950 flex items-center gap-1 shrink-0">
                                     Semua submission →
                                 </a>
                             </div>
@@ -405,9 +411,9 @@
                                     @php
                                         $isGraded = (bool) $sub->grade;
                                     @endphp
-                                    <div class="py-2.5 flex items-center justify-between gap-3 group">
-                                        <div class="flex-1 min-w-0">
-                                            <div class="flex items-center gap-2">
+                                    <div class="py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 group">
+                                        <div class="flex-1 min-w-0 w-full">
+                                            <div class="flex items-center gap-2 min-w-0">
                                                 <h3 class="text-xs font-bold text-slate-900 group-hover:text-slate-700 transition-colors truncate">
                                                     {{ $sub->student->name ?? 'Mahasiswa' }}
                                                 </h3>
@@ -424,11 +430,11 @@
 
                                         <div class="flex items-center gap-2 flex-shrink-0">
                                             @if($isGraded)
-                                                <span class="status status-ontime">
+                                                <span class="status status-ontime whitespace-nowrap">
                                                     <span class="status-dot" aria-hidden="true"></span>Nilai: {{ number_format($sub->grade->score, 0) }}
                                                 </span>
                                             @else
-                                                <span class="status status-draft">
+                                                <span class="status status-draft whitespace-nowrap">
                                                     <span class="status-dot" aria-hidden="true"></span>Perlu dinilai
                                                 </span>
                                             @endif
@@ -439,22 +445,25 @@
                                     </div>
                                 @empty
                                     <div class="py-6 text-center text-slate-500 text-xs">
-                                        <svg class="w-8 h-8 mx-auto text-slate-300 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <svg class="w-8 h-8 mx-auto text-slate-300 mb-2" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                                         </svg>
-                                        Belum ada pengumpulan tugas baru yang menunggu penilaian.
+                                        <p class="mb-2">Belum ada pengumpulan tugas baru yang menunggu penilaian.</p>
+                                        <a href="{{ route('dosen.submissions.index') }}" class="text-xs font-semibold text-slate-700 hover:text-slate-950 hover:underline">
+                                            Buka Daftar Submission →
+                                        </a>
                                     </div>
                                 @endforelse
                             </div>
 
                         @else
                             {{-- MAHASISWA: Status Pengumpulan Tugas Mandiri (Action-Oriented) --}}
-                            <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-100">
-                                <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2 border-b border-slate-100">
+                                <div class="min-w-0">
                                     <h2 class="section-title">Status pengerjaan tugas saya</h2>
                                     <p class="text-[11px] text-slate-500 mt-0.5">Pantau status submit dan nilai setiap tugas</p>
                                 </div>
-                                <a href="{{ route('mahasiswa.submissions.index') }}" class="text-xs font-semibold text-slate-700 hover:text-slate-950 flex items-center gap-1">
+                                <a href="{{ route('mahasiswa.submissions.index') }}" class="text-xs font-semibold text-slate-700 hover:text-slate-950 flex items-center gap-1 shrink-0">
                                     Riwayat saya →
                                 </a>
                             </div>
@@ -467,8 +476,8 @@
                                         $hasGrade = $isSubmitted && !is_null($userSub->grade);
                                         $isDuePassed = $hw->due_at && \Carbon\Carbon::parse($hw->due_at)->isPast();
                                     @endphp
-                                    <div class="py-2.5 flex items-center justify-between gap-3 group">
-                                        <div class="flex-1 min-w-0">
+                                    <div class="py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 group">
+                                        <div class="flex-1 min-w-0 w-full">
                                             <h3 class="text-xs font-bold text-slate-900 group-hover:text-slate-700 transition-colors truncate">
                                                 {{ $hw->title }}
                                             </h3>
@@ -481,19 +490,19 @@
 
                                         <div class="flex items-center gap-2 flex-shrink-0">
                                             @if($hasGrade)
-                                                <span class="status status-ontime">
+                                                <span class="status status-ontime whitespace-nowrap">
                                                     <span class="status-dot" aria-hidden="true"></span>Nilai: {{ number_format($userSub->grade->score, 0) }}
                                                 </span>
                                             @elseif($isSubmitted)
-                                                <span class="status status-ontime">
+                                                <span class="status status-ontime whitespace-nowrap">
                                                     <span class="status-dot" aria-hidden="true"></span>Dikumpulkan
                                                 </span>
                                             @elseif($isDuePassed)
-                                                <span class="status status-late">
+                                                <span class="status status-late whitespace-nowrap">
                                                     <span class="status-dot" aria-hidden="true"></span>Lewat tenggat
                                                 </span>
                                             @else
-                                                <span class="status status-draft">
+                                                <span class="status status-draft whitespace-nowrap">
                                                     <span class="status-dot" aria-hidden="true"></span>Belum kirim
                                                 </span>
                                             @endif
@@ -511,7 +520,10 @@
                                     </div>
                                 @empty
                                     <div class="py-6 text-center text-slate-500 text-xs">
-                                        Tidak ada penugasan aktif yang perlu dikerjakan saat ini.
+                                        <p class="mb-2">Tidak ada penugasan aktif yang perlu dikerjakan saat ini.</p>
+                                        <a href="{{ route('courses.index') }}" class="text-xs font-semibold text-slate-700 hover:text-slate-950 hover:underline">
+                                            Jelajahi Mata Kuliah →
+                                        </a>
                                     </div>
                                 @endforelse
                             </div>
@@ -521,12 +533,12 @@
                     {{-- Modul 2: Progres Pengumpulan Kelas untuk Dosen --}}
                     @if ($activeRole === 'dosen')
                         <div class="lms-card p-5">
-                            <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-100">
-                                <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2 border-b border-slate-100">
+                                <div class="min-w-0">
                                     <h2 class="section-title">Progres pengumpulan tugas</h2>
                                     <p class="text-xs text-slate-500 mt-0.5">Tingkat partisipasi pengumpulan per tugas kelas</p>
                                 </div>
-                                <span class="text-xs font-mono text-slate-600 font-medium">{{ $lecturerAssignmentsProgress->count() }} Tugas</span>
+                                <span class="text-xs font-mono text-slate-600 font-medium shrink-0">{{ $lecturerAssignmentsProgress->count() }} Tugas</span>
                             </div>
 
                             <div class="divide-y divide-slate-100 text-xs">
@@ -535,16 +547,16 @@
                                         $enrolledCount = $taskItem->course?->students_count ?? 0;
                                         $submittedCount = $taskItem->submissions_count ?? 0;
                                     @endphp
-                                    <div class="py-2.5 flex items-center justify-between gap-3">
-                                        <div class="flex-1 min-w-0">
+                                    <div class="py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3">
+                                        <div class="flex-1 min-w-0 w-full">
                                             <a href="{{ route('assignments.show', $taskItem->id) }}" class="font-semibold text-slate-900 hover:text-slate-700 block truncate transition-colors">
                                                 {{ $taskItem->title }}
                                             </a>
                                             <span class="text-[11px] text-slate-500 block truncate">
-                                                <span class="font-medium text-slate-600">{{ $taskItem->course->name ?? 'Mata Kuliah' }}</span> · <span class="font-mono">Tenggat {{ \Carbon\Carbon::parse($taskItem->due_at)->format('d M') }}</span>
+                                                <span class="font-medium text-slate-600">{{ $taskItem->course->name ?? 'Mata Kuliah' }}</span> · <span class="font-mono">{{ $taskItem->due_at ? 'Tenggat ' . \Carbon\Carbon::parse($taskItem->due_at)->format('d M') : 'Tenggat Fleksibel' }}</span>
                                             </span>
                                         </div>
-                                        <div class="text-right flex-shrink-0">
+                                        <div class="text-left sm:text-right flex-shrink-0">
                                             <a href="{{ route('assignments.show', $taskItem->id) }}" class="inline-flex items-center gap-1.5 font-mono font-bold text-slate-900 bg-slate-100 hover:bg-slate-200/80 border border-slate-200 px-2 py-1 rounded transition-colors">
                                                 <span>{{ $submittedCount }} / {{ $enrolledCount }}</span>
                                                 <span class="text-[10px] font-sans font-normal text-slate-600">kumpul</span>
@@ -552,8 +564,11 @@
                                         </div>
                                     </div>
                                 @empty
-                                    <div class="py-4 text-center text-slate-600 text-xs">
-                                        Belum ada penugasan pada kelas yang diampu.
+                                    <div class="py-6 text-center text-slate-600 text-xs">
+                                        <p class="mb-2">Belum ada penugasan pada kelas yang diampu.</p>
+                                        <a href="{{ route('courses.index') }}" class="text-xs font-semibold text-slate-700 hover:text-slate-950 hover:underline">
+                                            Kelola Mata Kuliah Diampu →
+                                        </a>
                                     </div>
                                 @endforelse
                             </div>
@@ -603,8 +618,11 @@
                                 </div>
                             </div>
                         @empty
-                            <div class="py-4 text-center text-slate-600 text-xs">
-                                Belum ada data pengguna.
+                            <div class="py-6 text-center text-slate-600 text-xs">
+                                <p class="mb-2">Belum ada data pengguna terdaftar.</p>
+                                <a href="{{ route('users.create') }}" class="btn-primary text-xs">
+                                    Tambah Pengguna
+                                </a>
                             </div>
                         @endforelse
                     </div>

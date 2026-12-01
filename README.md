@@ -186,6 +186,7 @@ Panduan lengkap arsitektur server, variabel produksi, prosedur deploy ulang, pem
 - [Catatan Praktikum Minggu 14 — Nova Reskianti](docs/minggu-14-Nova-Reskianti.md)
 - [Catatan Praktikum Minggu 14 — Muhammad Yuspa Ardiansyah](docs/minggu-14-Muhammad-Yuspa-Ardiansyah.md)
 - [Catatan Praktikum Minggu 15 — Nova Reskianti](docs/minggu-15-Nova-Reskianti.md)
+- [Catatan Praktikum Minggu 15 — Muhammad Yuspa Ardiansyah](docs/minggu-15-Muhammad-Yuspa-Ardiansyah.md)
 - [Catatan Praktikum Minggu 15 — Muhammad Rifa Al Rizqul Aulia](docs/minggu-15-Muhammad-Rifa-Al-Rizqul-Aulia.md)
 
 ---

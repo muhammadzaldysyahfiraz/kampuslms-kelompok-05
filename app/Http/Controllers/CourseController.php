@@ -96,6 +96,14 @@ class CourseController extends Controller // Membuat controller untuk mengelola 
                 $user->role === 'mahasiswa',
                 fn ($query) => $query->where('status', 'published')
             )->with('course'), // Eager load course pada assignments untuk AssignmentPolicy
+            'learningResources' => fn ($query) => $query
+                ->with([
+                    'course',
+                    'creator',
+                    'reads' => fn ($readQuery) => $readQuery->where('user_id', $user->id),
+                ])
+                ->withCount('reads')
+                ->latest(),
         ]); // Mahasiswa hanya menerima tugas terbit di payload halaman.
         $course->loadCount('students'); // Menghitung jumlah mahasiswa yang terdaftar pada course.
 

@@ -7,6 +7,7 @@ use App\Http\Controllers\UserController; // Mengimpor UserController.
 use App\Http\Controllers\SubmissionController; // Mengimpor SubmissionController untuk route submission.
 use App\Http\Controllers\EnrollmentController;
 use App\Http\Controllers\GradeController;
+use App\Http\Controllers\LearningResourceController;
 use App\Http\Controllers\NotificationController;
 
 Route::get('/', function () { // Membuat route halaman utama.
@@ -317,6 +318,17 @@ Route::middleware('auth')->group(function () {
         ->name('courses.enrollments.store');
     Route::delete('courses/{course}/enrollments/{student}', [EnrollmentController::class, 'destroy'])
         ->name('courses.enrollments.destroy');
+
+    // Fitur Diferensiasi #17: Kurasi Sumber Belajar Tambahan & Penanda "Sudah Dibaca"
+    Route::middleware('role:admin,dosen')->group(function () {
+        Route::post('courses/{course}/resources', [LearningResourceController::class, 'store'])
+            ->name('courses.resources.store');
+        Route::delete('resources/{learningResource}', [LearningResourceController::class, 'destroy'])
+            ->name('resources.destroy');
+    });
+    Route::post('resources/{learningResource}/toggle-read', [LearningResourceController::class, 'toggleRead'])
+        ->middleware('role:mahasiswa')
+        ->name('resources.toggle-read');
 
     // CRUD metadata untuk halaman Blade. Gate di controller tetap memeriksa
     // bahwa dosen hanya mengelola materi/tugas course yang ia ampu.

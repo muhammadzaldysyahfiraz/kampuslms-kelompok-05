@@ -40,10 +40,13 @@ Tabel di bawah mencerminkan pembagian tanggung jawab nyata dan selaras dengan ri
 9. **Rekap Nilai (*Gradebook*):** Matriks nilai kelas untuk dosen (termasuk rata-rata per tugas & rata-rata kelas tanpa *division by zero*) serta transkrip nilai pribadi untuk mahasiswa.
 10. **Notifikasi Asinkron & Dashboard Multi-Peran:** Event `AssignmentPublished` dan `GradeReleased` diproses via Queue Database (`ShouldQueue`) menjadi notifikasi in-app tanpa menyimpan nilai sensitif pada payload notifikasi; dashboard menyesuaikan ringkasan data per peran.
 
-### Diferensiasi
+### Diferensiasi: Kurasi Sumber Belajar Tambahan & Penanda "Sudah Dibaca" (#17)
 
-- **REST API v1 Terautentikasi (`/api/v1/*`):** Endpoint JSON berbasis **Laravel Sanctum** untuk autentikasi token, mata kuliah, materi, tugas, pengumpulan, penilaian, dan notifikasi dengan *rate limiting* (`throttle:60,1`), API Resources, serta dokumentasi kontrak lengkap di [`docs/api.md`](docs/api.md).
-- **Ketahanan UI & Halaman Error Kustom Lengkap:** Desain minimalis responsif (desktop & HP) berbasis Blade + Tailwind CSS v4 dengan sistem komponen reusable (`<x-layout>`, `<x-flash-messages>`, `<x-form-errors>`, `<x-course-status>`), *empty state* terarah di seluruh halaman daftar, penanganan teks/nama berkas panjang, serta halaman error kustom `403`, `404`, `419`, dan `500` (halaman `500` bersifat *standalone* tanpa ketergantungan database/session).
+- **Kurasi Sumber Belajar per Mata Kuliah (`learning_resources` & `learning_resource_reads`):**
+  - Menambahkan 2 tabel baru di luar skema inti (`learning_resources` dan `learning_resource_reads` dengan constraint unik `(learning_resource_id, user_id)`), tanpa mengubah tabel atau kolom skema inti.
+  - Admin dan dosen pengampu dapat mengkurasi referensi tambahan (kategori *Artikel*, *Video*, *Dokumentasi*, *Buku / E-Book*, *Lainnya*) pada halaman detail mata kuliah dengan validasi skema URL `http`/`https` (anti-XSS) serta melihat jumlah mahasiswa yang telah membacanya.
+  - Mahasiswa terdaftar dapat menandai/membatalkan status **"Sudah Dibaca"** per sumber belajar lengkap dengan indikator progres baca (`X/Y Dibaca`), dilindungi otorisasi sisi server anti-IDOR (`LearningResourcePolicy`).
+- **Pendukung Tambahan:** REST API v1 berbasis Laravel Sanctum (`/api/v1/*`, dokumentasi di [`docs/api.md`](docs/api.md)) serta halaman error kustom lengkap (`403`, `404`, `419`, `500` *standalone*).
 
 ---
 

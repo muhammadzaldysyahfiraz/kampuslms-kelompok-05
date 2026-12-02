@@ -531,17 +531,40 @@
                             </h4>
 
                             @if ($availableStudents->isNotEmpty())
-                                <form action="{{ route('courses.enrollments.store', $course) }}" method="POST" class="space-y-3">
+                                <form action="{{ route('courses.enrollments.store', $course) }}" method="POST" class="space-y-2.5">
                                     @csrf
+                                    <div class="relative">
+                                        <label for="enroll-student-search" class="sr-only">Cari mahasiswa berdasarkan nama, NIM, atau email</label>
+                                        <svg class="w-3.5 h-3.5 text-slate-400 pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+                                        </svg>
+                                        <input
+                                            type="search"
+                                            id="enroll-student-search"
+                                            placeholder="Cari nama, NIM, atau email..."
+                                            autocomplete="off"
+                                            class="w-full max-w-full text-xs py-1.5 pl-8 pr-2.5 rounded-lg border border-slate-200 bg-slate-50/70 text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:border-slate-900 transition-colors"
+                                        />
+                                    </div>
                                     <div>
-                                        <select name="student_id" required class="w-full max-w-full text-xs py-1.5 px-2.5 rounded-lg border border-slate-200 bg-white text-slate-800 focus:outline-none focus:border-slate-900">
+                                        <select
+                                            id="enroll-student-select"
+                                            name="student_id"
+                                            required
+                                            aria-label="Pilih mahasiswa untuk didaftarkan"
+                                            class="w-full max-w-full text-xs py-1.5 px-2.5 rounded-lg border border-slate-200 bg-white text-slate-800 focus:outline-none focus:border-slate-900"
+                                        >
                                             <option value="">-- Pilih Mahasiswa --</option>
                                             @foreach ($availableStudents as $mhs)
-                                                <option value="{{ $mhs->id }}">
+                                                <option
+                                                    value="{{ $mhs->id }}"
+                                                    data-search="{{ strtolower($mhs->name . ' ' . ($mhs->nim_nip ?? '') . ' ' . ($mhs->email ?? '')) }}"
+                                                >
                                                     {{ $mhs->name }} ({{ $mhs->nim_nip ?? 'MHS' }})
                                                 </option>
                                             @endforeach
                                         </select>
+                                        <p id="enroll-student-search-status" class="hidden mt-1 text-[10px] text-slate-500 font-mono" aria-live="polite"></p>
                                     </div>
                                     <button type="submit" class="w-full btn-primary text-xs py-1.5 flex items-center justify-center gap-1.5 cursor-pointer">
                                         <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
@@ -550,6 +573,65 @@
                                         <span>Daftarkan ke Kelas</span>
                                     </button>
                                 </form>
+
+                                <script>
+                                    (() => {
+                                        const searchInput = document.getElementById('enroll-student-search');
+                                        const selectEl = document.getElementById('enroll-student-select');
+                                        const statusEl = document.getElementById('enroll-student-search-status');
+                                        if (!searchInput || !selectEl) return;
+
+                                        const allOptions = Array.from(selectEl.options)
+                                            .slice(1)
+                                            .map((opt) => ({
+                                                value: opt.value,
+                                                text: opt.textContent,
+                                                search: opt.dataset.search || opt.textContent.toLowerCase(),
+                                            }));
+
+                                        searchInput.addEventListener('input', () => {
+                                            const query = searchInput.value.trim().toLowerCase();
+                                            const prevValue = selectEl.value;
+                                            const matches = query === ''
+                                                ? allOptions
+                                                : allOptions.filter((item) => item.search.includes(query));
+
+                                            selectEl.innerHTML = '';
+                                            const placeholder = document.createElement('option');
+                                            placeholder.value = '';
+                                            placeholder.textContent = matches.length > 0
+                                                ? '-- Pilih Mahasiswa --'
+                                                : '-- Tidak ada mahasiswa yang cocok --';
+                                            selectEl.appendChild(placeholder);
+
+                                            matches.forEach((item) => {
+                                                const opt = document.createElement('option');
+                                                opt.value = item.value;
+                                                opt.textContent = item.text;
+                                                selectEl.appendChild(opt);
+                                            });
+
+                                            if (matches.length === 1 && query !== '') {
+                                                selectEl.value = matches[0].value;
+                                            } else if (matches.some((item) => item.value === prevValue)) {
+                                                selectEl.value = prevValue;
+                                            } else {
+                                                selectEl.value = '';
+                                            }
+
+                                            if (statusEl) {
+                                                if (query === '') {
+                                                    statusEl.classList.add('hidden');
+                                                } else {
+                                                    statusEl.textContent = matches.length > 0
+                                                        ? `Menampilkan ${matches.length} dari ${allOptions.length} mahasiswa`
+                                                        : 'Tidak ditemukan mahasiswa dengan kata kunci tersebut.';
+                                                    statusEl.classList.remove('hidden');
+                                                }
+                                            }
+                                        });
+                                    })();
+                                </script>
                             @else
                                 <p class="text-[11px] text-slate-500 italic py-1 text-center">
                                     Semua mahasiswa telah terdaftar pada mata kuliah ini.

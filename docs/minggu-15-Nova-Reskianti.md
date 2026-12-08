@@ -85,3 +85,26 @@ Alasan pemilihan fitur ini: Fitur ini memadukan hampir seluruh lapisan keamanan 
    - Pada rute `POST /submissions/{submission}/grade` di `routes/web.php`, middleware ditulis `role:dosen,admin`, padahal `GradePolicy::create()` hanya mengizinkan `dosen` pengampu (bukan `admin`). Apakah `admin` memang sengaja dilarang menilai dan cukup ditulis `role:dosen`, atau memang sengaja dibiarkan ditangani Policy?
 4. **Penanganan Dosen Nonaktif (`SoftDeletes`) & `restrictOnDelete()` pada `grades.graded_by`:**
    - Karena `User` memakai `SoftDeletes`, bila suatu saat akun dosen di-soft-delete oleh admin, bagaimana tampilan nama penilai (`$grade->grader->name`) pada halaman `grades/mine` atau `grades/course`—apakah relasi `grader()` di `Grade.php` perlu `withTrashed()` agar nama dosen penilai tetap muncul di arsip nilai lama?
+
+---
+
+## 5. Jawaban Singkat atas Pertanyaan Lanjutan (Hasil Audit Kode)
+
+1. **Perbedaan Aturan Web vs API (`SubmissionController::store` vs `StoreSubmissionRequest`):**  
+   - **Jawaban:** Sengaja dibedakan sesuai klien. Jalur Web mengizinkan mahasiswa mengumpulkan ulang berkas (`pdf, doc, docx`, maks `5 MB`) sebelum batas waktu, sedangkan jalur API mengikuti kontrak ketat REST v1 (`pdf, doc, docx, zip`, maks `10 MB`, wajib `published`, dan menolak pengumpulan ulang dengan `409 Conflict`).
+   - **File:** `app/Http/Controllers/SubmissionController.php` (L85–L138), `app/Http/Requests/StoreSubmissionRequest.php` (L9–L27), `app/Http/Controllers/Api/SubmissionController.php` (L35–L73).
+
+2. **Validasi Inline Web vs FormRequest API:**  
+   - **Jawaban:** Jalur Web memvalidasi langsung lewat `$request->validate(...)` di controller, sedangkan API memakai class `FormRequest` terpisah. Keduanya aman karena berjalan di server setelah cek `Gate::authorize()`, dan bisa disatukan ke `FormRequest` jika nanti dirapikan.
+   - **File:** `app/Http/Controllers/SubmissionController.php` (L86–L94), `app/Http/Controllers/GradeController.php` (L202–L205).
+
+3. **Middleware `role:dosen,admin` vs `GradePolicy::create`:**  
+   - **Jawaban:** Dipakai sebagai **pertahanan berlapis**. Middleware `role:dosen,admin` menyaring akses awal di route, lalu `GradePolicy::create()` memperketat bahwa hanya **dosen pengampu kelas tersebut** (`isTaughtBy`) yang boleh menilai—jadi Admin pun ditolak `403`.
+   - **File:** `routes/web.php` (L469–L472), `app/Policies/GradePolicy.php` (L34–L37).
+
+4. **Relasi `Grade::grader()` dan `SoftDeletes`:**  
+   - **Jawaban:** Di `app/Models/Grade.php` (L31–L34), relasi `grader()` belum memakai `->withTrashed()`. Jika akun dosen suatu saat di-soft-delete, `$grade->grader` akan bernilai `null`, sehingga penambahan `->withTrashed()` disarankan bila arsip nama penilai harus tetap tampil.
+
+---
+
+

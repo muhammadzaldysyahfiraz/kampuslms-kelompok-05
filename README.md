@@ -192,17 +192,22 @@ Panduan lengkap arsitektur server, variabel produksi, prosedur deploy ulang, pem
 - [`docs/debugging.md`](docs/debugging.md) — Catatan bug nyata yang ditemui selama pengembangan, proses diagnosis, perbaikan, dan test regresi.
 - [`docs/jalur-frontend.md`](docs/jalur-frontend.md) — Keputusan pemilihan jalur frontend (Blade + Tailwind CSS v4 + Vite) beserta alasannya.
 - [`docs/integrasi.md`](docs/integrasi.md) — Hasil uji alur penuh 20 mahasiswa, uji ketahanan BREAK #1–#8, kejanggalan integrasi produksi, dan perbaikannya.
+- [`docs/laporan-akhir.md`](docs/laporan-akhir.md) — Laporan Akhir Proyek Kelompok 05 (Bab 1–10 lengkap beserta lampiran screenshot di `docs/img/`).
 
 ### Catatan Praktikum Minggu 13–15
 
 - [Laporan Praktikum Minggu 13 — Muhammad Rifa Al Rizqul Aulia](docs/minggu-13-Muhammad-Rifa-Al-Rizqul-Aulia.md)
 - [Laporan Praktikum Minggu 13 — Nova Reskianti](docs/minggu-13-Nova-Reskianti.md)
 - [Laporan Praktikum Minggu 13 — Muhammad Yuspa Ardiansyah](docs/minggu-13-Muhammad-Yuspa-Ardiansyah.md)
+- [Laporan Praktikum Minggu 13 — Muhammad Farin Murtadho Syafiq](docs/minggu-13-Muhammad-Farin-Murtadho-Syafiq.md)
+- [Catatan Praktikum Minggu 14 — Muhammad Rifa Al Rizqul Aulia](docs/minggu-14-Muhammad-Rifa-Al-Rizqul-Aulia.md)
 - [Catatan Praktikum Minggu 14 — Nova Reskianti](docs/minggu-14-Nova-Reskianti.md)
 - [Catatan Praktikum Minggu 14 — Muhammad Yuspa Ardiansyah](docs/minggu-14-Muhammad-Yuspa-Ardiansyah.md)
+- [Catatan Praktikum Minggu 14 — Muhammad Farin Murtadho Syafiq](docs/minggu-14-Muhammad-Farin-Murtadho-Syafiq.md)
 - [Catatan Praktikum Minggu 15 — Nova Reskianti](docs/minggu-15-Nova-Reskianti.md)
 - [Catatan Praktikum Minggu 15 — Muhammad Yuspa Ardiansyah](docs/minggu-15-Muhammad-Yuspa-Ardiansyah.md)
 - [Catatan Praktikum Minggu 15 — Muhammad Rifa Al Rizqul Aulia](docs/minggu-15-Muhammad-Rifa-Al-Rizqul-Aulia.md)
+- [Catatan Praktikum Minggu 15 — Muhammad Farin Murtadho Syafiq](docs/minggu-15-Muhammad-Farin-Murtadho-Syafiq.md)
 
 ---
 

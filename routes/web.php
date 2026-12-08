@@ -321,12 +321,12 @@ Route::middleware('auth')->group(function () {
 
     // Fitur Diferensiasi #17: Kurasi Sumber Belajar Tambahan & Penanda "Sudah Dibaca"
     Route::middleware('role:admin,dosen')->group(function () {
-        Route::post('courses/{course}/resources', [LearningResourceController::class, 'store'])
+        Route::post('courses/{course}/learning-resources', [LearningResourceController::class, 'store'])
             ->name('courses.resources.store');
-        Route::delete('resources/{learningResource}', [LearningResourceController::class, 'destroy'])
+        Route::delete('learning-resources/{learningResource}', [LearningResourceController::class, 'destroy'])
             ->name('resources.destroy');
     });
-    Route::post('resources/{learningResource}/toggle-read', [LearningResourceController::class, 'toggleRead'])
+    Route::post('learning-resources/{learningResource}/toggle-read', [LearningResourceController::class, 'toggleRead'])
         ->middleware('role:mahasiswa')
         ->name('resources.toggle-read');
 

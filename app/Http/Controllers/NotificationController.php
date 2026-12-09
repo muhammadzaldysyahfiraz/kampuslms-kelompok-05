@@ -44,11 +44,14 @@ class NotificationController extends Controller
             return response()->json(['notification' => $notification]);
         }
 
-        $url = $notification->data['url'] ?? match ($notification->type) {
+        $fallbackUrl = match ($notification->type) {
             NewAssignmentNotification::class => isset($notification->data['assignment_id']) ? route('assignments.show', $notification->data['assignment_id']) : route('notifications.index'),
             GradeReleasedNotification::class => route('mahasiswa.grades.index'),
             default => route('notifications.index'),
         };
+
+        $rawUrl = $notification->data['url'] ?? null;
+        $url = $this->isSafeRedirectUrl($rawUrl) ? $rawUrl : $fallbackUrl;
 
         return redirect($url);
     }
@@ -99,5 +102,25 @@ class NotificationController extends Controller
             $user->notifications()->whereKey($notification->getKey())->exists(),
             404
         );
+    }
+
+    private function isSafeRedirectUrl(?string $url): bool
+    {
+        if (! is_string($url) || $url === '') {
+            return false;
+        }
+
+        // Izinkan path relatif internal (dimulai '/' tunggal, bukan '//')
+        if (str_starts_with($url, '/') && ! str_starts_with($url, '//')) {
+            return true;
+        }
+
+        $appHost = parse_url((string) config('app.url'), PHP_URL_HOST);
+        $targetHost = parse_url($url, PHP_URL_HOST);
+        $targetScheme = parse_url($url, PHP_URL_SCHEME);
+
+        return in_array($targetScheme, ['http', 'https'], true)
+            && $appHost !== null
+            && strcasecmp((string) $targetHost, (string) $appHost) === 0;
     }
 }

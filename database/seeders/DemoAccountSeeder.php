@@ -4,6 +4,8 @@ namespace Database\Seeders;
 
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use RuntimeException;
 
 class DemoAccountSeeder extends Seeder
@@ -11,9 +13,9 @@ class DemoAccountSeeder extends Seeder
     /**
      * Jalankan seeder akun demo produksi.
      *
-     * Seeder ini bertanggung jawab menginisialisasi atau memperbarui kata sandi
-     * ketiga akun demo wajib pada lingkungan produksi dengan kata sandi kuat
-     * yang dibaca dari variabel konfigurasi config('demo.*').
+     * Selain menyetel kata sandi kuat untuk 3 akun demo dari config('demo.*'),
+     * seeder ini juga merotasi akun non-demo di produksi yang masih memakai
+     * kata sandi default 'password'.
      */
     public function run(): void
     {
@@ -46,6 +48,8 @@ class DemoAccountSeeder extends Seeder
             ],
         ];
 
+        $demoEmails = array_column($accounts, 'email');
+
         foreach ($accounts as $acc) {
             $password = config($acc['config_key']);
 
@@ -69,7 +73,7 @@ class DemoAccountSeeder extends Seeder
                 }
             } else {
                 // Di lokal/testing, gunakan fallback 'password' jika env belum disetel
-                $password = !empty($password) ? $password : 'password';
+                $password = ! empty($password) ? $password : 'password';
             }
 
             $user = User::withTrashed()->firstOrNew(['email' => $acc['email']]);
@@ -78,7 +82,7 @@ class DemoAccountSeeder extends Seeder
                 $user->restore();
             }
 
-            if (!$user->exists) {
+            if (! $user->exists) {
                 $user->name = $acc['name'];
                 $user->nim_nip = $acc['nim_nip'];
                 $user->email_verified_at = now();
@@ -90,6 +94,19 @@ class DemoAccountSeeder extends Seeder
             $user->password = $password;
 
             $user->save();
+        }
+
+        if ($isProduction) {
+            User::query()
+                ->whereNotIn('email', $demoEmails)
+                ->chunkById(50, function ($users) {
+                    foreach ($users as $user) {
+                        if (Hash::check('password', $user->password)) {
+                            $user->password = Str::password(24);
+                            $user->save();
+                        }
+                    }
+                });
         }
     }
 }

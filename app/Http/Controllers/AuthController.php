@@ -50,7 +50,7 @@ class AuthController extends Controller
         $user = Auth::user();
 
         return redirect()->intended(route('dashboard'))
-            ->with('success', 'Selamat datang kembali, ' . $user->name . '!');
+            ->with('success', 'Selamat datang kembali, '.$user->name.'!');
     }
 
     /**

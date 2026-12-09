@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Http\Controllers\Controller;
 use App\Events\AssignmentPublished;
+use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreAssignmentRequest;
 use App\Http\Requests\UpdateAssignmentRequest;
 use App\Http\Resources\AssignmentResource;
@@ -46,9 +46,9 @@ class AssignmentController extends Controller
             'instructions',
             'due_at',
             'max_score',
-            'allow_late',
         ]));
 
+        $assignment->allow_late = (bool) ($request->validated('allow_late') ?? true);
         $assignment->course_id = $course->id;
         $assignment->created_by = $user->id;
         $assignment->status = $request->validated('status') ?? 'draft';
@@ -69,9 +69,13 @@ class AssignmentController extends Controller
         Gate::authorize('update', $assignment);
 
         $wasPublished = $assignment->status === 'published';
-        $assignment->fill(collect($data)->except('status')->all());
+        $assignment->fill(collect($data)->except(['status', 'allow_late'])->all());
 
-        if (array_key_exists('status', $data)) {
+        if (array_key_exists('allow_late', $data) && $data['allow_late'] !== null) {
+            $assignment->allow_late = (bool) $data['allow_late'];
+        }
+
+        if (array_key_exists('status', $data) && $data['status'] !== null) {
             $assignment->status = $data['status'];
         }
 

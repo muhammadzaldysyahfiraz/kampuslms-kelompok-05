@@ -17,7 +17,7 @@
                 @endif
             </h1>
             <p class="text-xs text-slate-600 mt-0.5">
-                Pantau penerbitan tugas baru, penilaian pengumpulan tugas, dan pembaruan materi kelas secara asinkron.
+                Pantau penerbitan tugas baru, penilaian pengumpulan tugas, dan pembaruan materi kelas secara langsung.
             </p>
         </div>
 
@@ -36,20 +36,22 @@
 
     {{-- Filter Bar & Tab Status --}}
     <div class="lms-card p-3 mb-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Filter status notifikasi">
-            <a href="{{ route('notifications.index', ['filter' => 'all']) }}" 
+        <nav class="flex flex-wrap items-center gap-1.5" aria-label="Filter status notifikasi">
+            <a href="{{ route('notifications.index', ['filter' => 'all']) }}"
+               aria-current="{{ ($filter ?? 'all') === 'all' ? 'page' : 'false' }}"
                class="px-3 py-1.5 rounded-md text-xs font-semibold transition-all {{ ($filter ?? 'all') === 'all' ? 'bg-[#111111] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">
-                Semua Pemberitahuan ({{ $totalCount }})
+                Semua Notifikasi ({{ $totalCount }})
             </a>
-            <a href="{{ route('notifications.index', ['filter' => 'unread']) }}" 
+            <a href="{{ route('notifications.index', ['filter' => 'unread']) }}"
+               aria-current="{{ ($filter ?? '') === 'unread' ? 'page' : 'false' }}"
                class="px-3 py-1.5 rounded-md text-xs font-semibold transition-all {{ ($filter ?? '') === 'unread' ? 'bg-[#111111] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">
                 Belum Dibaca ({{ $unreadCount }})
             </a>
-        </div>
+        </nav>
 
         <div class="text-[11px] text-slate-500 font-mono flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-[#10B981] inline-block animate-pulse"></span>
-            <span>Sinkronisasi otomatis (polling aktif)</span>
+            <span class="w-2 h-2 rounded-full bg-[#10B981] inline-block animate-pulse" aria-hidden="true"></span>
+            <span>Diperbarui otomatis</span>
         </div>
     </div>
 
@@ -132,7 +134,7 @@
                                 <div class="flex items-center gap-3 mt-2 text-[11px] text-slate-400 font-mono">
                                     <span>{{ $notification->created_at->diffForHumans() }}</span>
                                     <span>&bull;</span>
-                                    <span>{{ $notification->created_at->format('d M Y, H:i') }}</span>
+                                    <span>{{ $notification->created_at->translatedFormat('d M Y, H:i') }}</span>
                                 </div>
                             </div>
                         </div>
@@ -161,7 +163,7 @@
                                 </form>
                             @endif
 
-                            <form action="{{ route('notifications.destroy', $notification) }}" method="POST" class="inline" onsubmit="return confirm('Hapus notifikasi ini?')">
+                            <form action="{{ route('notifications.destroy', $notification) }}" method="POST" class="inline" data-confirm="Hapus notifikasi ini?" data-confirm-title="Konfirmasi Penghapusan">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" title="Hapus notifikasi" class="p-1.5 rounded-lg border border-rose-200 bg-rose-50/70 text-rose-700 hover:text-rose-900 hover:bg-rose-100 transition-colors cursor-pointer" aria-label="Hapus notifikasi">

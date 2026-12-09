@@ -9,6 +9,7 @@ class UpdateAssignmentRequest extends FormRequest
     public function authorize(): bool
     {
         $assignment = $this->route('assignment');
+
         return $assignment && ($this->user()?->can('update', $assignment) ?? false);
     }
 
@@ -20,12 +21,12 @@ class UpdateAssignmentRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'title'        => ['sometimes', 'required', 'string', 'max:255'],
+            'title' => ['sometimes', 'required', 'string', 'max:255'],
             'instructions' => ['sometimes', 'required', 'string'],
-            'due_at'       => ['sometimes', 'required', 'date'],
-            'max_score'    => ['sometimes', 'required', 'integer', 'between:1,100'],
-            'allow_late'   => ['sometimes', 'boolean'],
-            'status'       => ['sometimes', 'in:draft,published'],
+            'due_at' => ['sometimes', 'required', 'date'],
+            'max_score' => ['sometimes', 'required', 'integer', 'between:1,100'],
+            'allow_late' => ['sometimes', 'boolean'],
+            'status' => ['sometimes', 'in:draft,published'],
         ];
     }
 
@@ -33,7 +34,7 @@ class UpdateAssignmentRequest extends FormRequest
     {
         return [
             'max_score.between' => 'Nilai maksimum harus antara 1 sampai 100.',
-            'due_at.date'       => 'Tenggat harus berupa tanggal yang valid.',
+            'due_at.date' => 'Tenggat harus berupa tanggal yang valid.',
         ];
     }
 }

@@ -11,7 +11,5 @@ class GradeReleased
 {
     use Dispatchable, InteractsWithSockets, SerializesModels;
 
-    public function __construct(public Grade $grade)
-    {
-    }
+    public function __construct(public Grade $grade) {}
 }

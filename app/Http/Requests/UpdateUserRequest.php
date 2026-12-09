@@ -14,13 +14,15 @@ class UpdateUserRequest extends FormRequest
 
     public function rules(): array
     {
+        $targetUser = $this->route('user');
+
         return [
             'name' => ['required', 'string', 'max:255'],
             'email' => [
                 'required',
                 'email',
                 'max:255',
-                Rule::unique('users', 'email')->ignore($this->user),
+                Rule::unique('users', 'email')->ignore($targetUser),
             ],
             'password' => [
                 'nullable',
@@ -35,7 +37,7 @@ class UpdateUserRequest extends FormRequest
                 'nullable',
                 'string',
                 'max:255',
-                Rule::unique('users', 'nim_nip')->ignore($this->user),
+                Rule::unique('users', 'nim_nip')->ignore($targetUser),
             ],
         ];
     }
@@ -54,7 +56,7 @@ class UpdateUserRequest extends FormRequest
 
             'password.min' => 'Password minimal terdiri dari 8 karakter jika diubah.',
 
-            'role.required' => 'Peran (role) pengguna wajib dipilih.',
+            'role.required' => 'Peran pengguna wajib dipilih.',
             'role.in' => 'Peran pengguna harus salah satu dari: admin, dosen, atau mahasiswa.',
 
             'nim_nip.unique' => 'NIM atau NIP ini sudah digunakan oleh pengguna lain.',

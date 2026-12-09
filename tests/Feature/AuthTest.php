@@ -64,6 +64,7 @@ class AuthTest extends TestCase
 
         $response1->assertRedirect('/login');
         $response1->assertSessionHasErrors('email');
+        $msg1 = session('errors')->get('email')[0];
         $this->assertGuest();
 
         // Uji email tidak terdaftar
@@ -74,10 +75,11 @@ class AuthTest extends TestCase
 
         $response2->assertRedirect('/login');
         $response2->assertSessionHasErrors('email');
+        $msg2 = session('errors')->get('email')[0];
 
         // Pastikan kedua pesan error identik (mencegah user enumeration)
-        $msg1 = session('errors')->get('email')[0];
-        $this->assertEquals('Email atau kata sandi yang Anda masukkan salah.', $msg1);
+        $this->assertSame('Email atau kata sandi yang Anda masukkan salah.', $msg1);
+        $this->assertSame($msg1, $msg2);
     }
 
     public function test_user_can_logout_and_session_is_invalidated(): void

@@ -186,6 +186,8 @@ HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" -X POST "${API_URL}/assignmen
 # Jika course 999 tidak ada maka 422/404, jika milik dosen lain maka 403.
 if [ "$HTTP_CODE" -eq 403 ] || [ "$HTTP_CODE" -eq 422 ] || [ "$HTTP_CODE" -eq 404 ]; then
     assert_status "Dosen memanipulasi course_id asing pada POST /assignments" "$HTTP_CODE" "$HTTP_CODE"
+else
+    assert_status "Dosen memanipulasi course_id asing pada POST /assignments" 403 "$HTTP_CODE"
 fi
 
 # Mahasiswa mencoba membuka detail mata kuliah yang tidak diikutinya
@@ -195,6 +197,8 @@ HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" -X GET "${API_URL}/courses/99
 # Ditolak 403 (atau 404 jika course 999 tidak ada)
 if [ "$HTTP_CODE" -eq 403 ] || [ "$HTTP_CODE" -eq 404 ]; then
     assert_status "Mahasiswa membuka course yang tidak diikutinya" "$HTTP_CODE" "$HTTP_CODE"
+else
+    assert_status "Mahasiswa membuka course yang tidak diikutinya" 403 "$HTTP_CODE"
 fi
 
 # ==============================================================================

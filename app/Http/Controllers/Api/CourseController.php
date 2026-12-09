@@ -16,10 +16,10 @@ class CourseController extends Controller
         Gate::authorize('viewAny', Course::class);
 
         $courses = (match ($user->role) {
-            'admin'     => Course::query(),
-            'dosen'     => $user->taughtCourses(),
+            'admin' => Course::query(),
+            'dosen' => $user->taughtCourses(),
             'mahasiswa' => $user->courses(),
-            default     => abort(403, 'Anda tidak memiliki akses ke sumber daya ini.'),
+            default => abort(403, 'Anda tidak memiliki akses ke sumber daya ini.'),
         })
             ->with('lecturer')
             ->withCount(['materials', 'assignments'])
@@ -29,15 +29,12 @@ class CourseController extends Controller
         return CourseResource::collection($courses);
     }
 
-    public function show(Request $request, int $id)
+    public function show(Request $request, Course $course)
     {
-        $course = Course::findOrFail($id);
-
         Gate::authorize('view', $course);
 
         $course->load('lecturer')->loadCount(['materials', 'assignments']);
 
         return new CourseResource($course);
     }
-
 }

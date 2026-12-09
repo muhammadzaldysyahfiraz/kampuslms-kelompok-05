@@ -17,17 +17,17 @@ class SubmissionPolicy
     public function view(User $user, Submission $submission): bool
     {
         return match ($user->role) {
-            'admin'     => true,
-            'dosen'     => $submission->assignment->course->isTaughtBy($user),
+            'admin' => true,
+            'dosen' => $submission->assignment->course->isTaughtBy($user),
             'mahasiswa' => $submission->user_id === $user->id,
-            default     => false,
+            default => false,
         };
     }
 
     public function create(User $user, ?Assignment $assignment = null): bool
     {
         return $user->role === 'mahasiswa'
-            && (! $assignment || $assignment->course->hasStudent($user));
+            && (! $assignment || ($assignment->status === 'published' && $assignment->course->hasStudent($user)));
     }
 
     public function viewSubmissions(User $user, Assignment $assignment): bool

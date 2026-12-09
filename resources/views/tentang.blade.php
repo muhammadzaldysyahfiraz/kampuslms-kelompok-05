@@ -51,7 +51,7 @@
                     'name' => 'Muhammad Rifa Al Rizqul Aulia',
                     'role' => 'Frontend Developer',
                     'nim' => '10241050',
-                    'github' => 'rifarizqul',
+                    'github' => 'rifarizqul-itk',
                     'badge' => 'badge-sky'
                 ],
                 [
@@ -91,7 +91,7 @@
                     <div class="two-tone-body">
                         <div class="flex items-center gap-3.5">
                             <div class="w-10 h-10 rounded-lg bg-slate-100 border border-slate-200 text-slate-900 flex items-center justify-center font-bold text-xs flex-shrink-0" aria-hidden="true">
-                                {{ strtoupper(substr($m['name'], 0, 2)) }}
+                                {{ mb_strtoupper(mb_substr($m['name'], 0, 2)) }}
                             </div>
                             <div class="min-w-0">
                                 <h3 class="text-sm font-bold text-slate-900 group-hover:text-slate-950 transition-colors truncate">

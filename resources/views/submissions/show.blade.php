@@ -2,11 +2,11 @@
     @can('view', $submission)
     <div class="max-w-4xl mx-auto space-y-6">
         <div class="flex items-center justify-between">
-            <a href="{{ url()->previous() ?: route('dashboard') }}" class="btn-outline text-xs py-2 inline-flex items-center gap-2">
-                <svg class="w-4 h-4 text-slate-600" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <a href="{{ route('assignments.show', $submission->assignment_id) }}" class="btn-outline text-xs py-2 inline-flex items-center gap-2">
+                <svg class="w-4 h-4 text-slate-600" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
                 </svg>
-                <span>Kembali</span>
+                <span>Kembali ke Tugas</span>
             </a>
         </div>
 
@@ -30,7 +30,7 @@
                 </div>
                 <div>
                     <span class="text-slate-500 text-xs block">Waktu Pengumpulan</span>
-                    <strong class="text-slate-900">{{ $submission->submitted_at?->format('d M Y, H:i') ?? '-' }}</strong>
+                    <strong class="text-slate-900">{{ $submission->submitted_at?->translatedFormat('d M Y, H:i') ?? '-' }}</strong>
                     @if ($submission->is_late)
                         <span class="status status-late ml-1"><span class="status-dot" aria-hidden="true"></span>Terlambat</span>
                     @else

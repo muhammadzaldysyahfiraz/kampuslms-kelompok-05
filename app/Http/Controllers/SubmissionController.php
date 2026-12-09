@@ -1,11 +1,13 @@
-<?php // Menandai awal file PHP.
+<?php
+
+// Menandai awal file PHP.
 
 namespace App\Http\Controllers; // Menentukan namespace controller.
 
 use App\Models\Assignment;
 use App\Models\Submission; // Mengimpor model Submission agar data submission bisa diambil.
 use Illuminate\Http\Request; // Mengimpor Request untuk membaca request yang masuk.
-use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -25,8 +27,7 @@ class SubmissionController extends Controller // Membuat controller untuk menang
         if ($user->role === 'mahasiswa') {
             $query->where('user_id', $user->id);
         } elseif ($user->role === 'dosen') {
-            $query->whereHas('assignment.course', fn ($courseQuery) =>
-                $courseQuery->where('lecturer_id', $user->id)
+            $query->whereHas('assignment.course', fn ($courseQuery) => $courseQuery->where('lecturer_id', $user->id)
             );
         } elseif ($user->role !== 'admin') {
             abort(403);
@@ -52,6 +53,7 @@ class SubmissionController extends Controller // Membuat controller untuk menang
         $submission->load(['assignment.course', 'student', 'grade']); // Memuat data tugas, course, mahasiswa, dan nilai yang berhubungan.
 
         $activeRole = $user->role; // Mengambil role asli dari akun yang terautentikasi.
+
         return view('submissions.show', compact('submission', 'activeRole')); // Mengirim data ke halaman detail.
     }
 
@@ -82,6 +84,25 @@ class SubmissionController extends Controller // Membuat controller untuk menang
             ])->withInput();
         }
 
+        // Cegah pengumpulan ulang jika submission sebelumnya sudah dinilai dosen.
+        $existingCheck = Submission::where('assignment_id', $assignment->id)
+            ->where('user_id', $user->id)
+            ->with('grade')
+            ->first();
+
+        if ($existingCheck?->grade !== null) {
+            $gradedMessage = 'Tugas ini sudah dinilai oleh dosen sehingga berkas pengumpulan tidak dapat diubah lagi.';
+
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'message' => $gradedMessage,
+                    'errors' => ['file' => [$gradedMessage]],
+                ], 422);
+            }
+
+            return back()->withErrors(['file' => $gradedMessage])->withInput();
+        }
+
         // Validasi berkas: mimes memeriksa magic bytes berkas, max dalam satuan KB (5120 = 5 MB).
         $validated = $request->validate([
             'file' => ['required', 'file', 'mimes:pdf,doc,docx', 'max:5120'],
@@ -99,23 +120,31 @@ class SubmissionController extends Controller // Membuat controller untuk menang
         $storedPath = $file->store("submissions/{$assignment->id}", 'local');
         abort_if($storedPath === false, 500, 'Berkas gagal disimpan ke penyimpanan privat server.');
 
-        // Ambil submission lama jika mahasiswa mengumpulkan ulang
-        $existing = Submission::where('assignment_id', $assignment->id)
-            ->where('user_id', $user->id)
-            ->first();
-        $oldPath = $existing?->file_path;
+        $safeOriginalName = $this->sanitizeFilename($file->getClientOriginalName(), 'submission.pdf');
+        $oldPath = null;
 
         try {
-            $submission = $existing ?? new Submission();
-            $submission->assignment_id = $assignment->id;
-            $submission->user_id = $user->id;
-            $submission->file_path = $storedPath;
-            $submission->original_name = Str::limit($file->getClientOriginalName(), 255, '');
-            $submission->file_size = $file->getSize();
-            $submission->note = $validated['note'] ?? null;
-            $submission->submitted_at = now();
-            $submission->is_late = $isLate;
-            $submission->save();
+            $submission = DB::transaction(function () use ($assignment, $user, $storedPath, $safeOriginalName, $file, $validated, $isLate, &$oldPath) {
+                $existing = Submission::where('assignment_id', $assignment->id)
+                    ->where('user_id', $user->id)
+                    ->lockForUpdate()
+                    ->first();
+
+                $oldPath = $existing?->file_path;
+
+                $record = $existing ?? new Submission;
+                $record->assignment_id = $assignment->id;
+                $record->user_id = $user->id;
+                $record->file_path = $storedPath;
+                $record->original_name = $safeOriginalName;
+                $record->file_size = $file->getSize();
+                $record->note = $validated['note'] ?? null;
+                $record->submitted_at = now();
+                $record->is_late = $isLate;
+                $record->save();
+
+                return $record;
+            });
         } catch (Throwable $e) {
             // Rollback berkas fisik jika penyimpanan basis data gagal
             Storage::disk('local')->delete($storedPath);
@@ -149,10 +178,14 @@ class SubmissionController extends Controller // Membuat controller untuk menang
         $disk = Storage::disk('local');
         abort_unless($disk->exists($submission->file_path), 404, 'Berkas fisik tidak ditemukan di penyimpanan server.');
 
-        return $disk->download(
-            $submission->file_path,
-            $submission->original_name ?: 'submission-' . $submission->id . '.pdf'
+        $downloadName = $this->sanitizeFilename(
+            $submission->original_name ?: 'submission-'.$submission->id.'.pdf',
+            'submission-'.$submission->id.'.pdf'
         );
+
+        return $disk->download($submission->file_path, $downloadName, [
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
     }
 
     /**
@@ -162,17 +195,26 @@ class SubmissionController extends Controller // Membuat controller untuk menang
     {
         Gate::authorize('delete', $submission);
 
-        $filePath = $submission->file_path;
         $submission->delete();
-
-        if ($filePath) {
-            Storage::disk('local')->delete($filePath);
-        }
 
         if (request()->expectsJson()) {
             return response()->json(['message' => 'Pengumpulan tugas berhasil dihapus.']);
         }
 
         return back()->with('success', 'Pengumpulan tugas berhasil dihapus.');
+    }
+
+    private function sanitizeFilename(string $rawName, string $fallback): string
+    {
+        $clean = basename(str_replace(['\\', '/'], '/', $rawName));
+        $clean = Str::ascii($clean);
+        $clean = preg_replace('/[^\w.\- ]+/', '_', $clean) ?? '';
+        $clean = trim($clean, " .\t\n\r\0\x0B");
+
+        if ($clean === '' || $clean === '.' || $clean === '..') {
+            return $fallback;
+        }
+
+        return Str::limit($clean, 255, '');
     }
 }

@@ -7,6 +7,7 @@ use App\Models\LearningResource;
 use App\Models\LearningResourceRead;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 
@@ -57,20 +58,26 @@ class LearningResourceController extends Controller
         Gate::authorize('toggleRead', $learningResource);
 
         $user = $request->user();
-        $existing = LearningResourceRead::where('learning_resource_id', $learningResource->id)
-            ->where('user_id', $user->id)
-            ->first();
 
-        if ($existing) {
-            $existing->delete();
-            $message = 'Penanda "sudah dibaca" dibatalkan.';
-        } else {
+        $message = DB::transaction(function () use ($learningResource, $user) {
+            $existing = LearningResourceRead::where('learning_resource_id', $learningResource->id)
+                ->where('user_id', $user->id)
+                ->lockForUpdate()
+                ->first();
+
+            if ($existing) {
+                $existing->delete();
+
+                return 'Penanda "sudah dibaca" dibatalkan.';
+            }
+
             $read = new LearningResourceRead(['read_at' => now()]);
             $read->learning_resource_id = $learningResource->id;
             $read->user_id = $user->id;
             $read->save();
-            $message = 'Sumber belajar ditandai sudah dibaca.';
-        }
+
+            return 'Sumber belajar ditandai sudah dibaca.';
+        });
 
         return redirect()
             ->route('courses.show', $learningResource->course)

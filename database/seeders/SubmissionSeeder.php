@@ -8,6 +8,7 @@ use App\Models\Grade;
 use App\Models\Submission;
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class SubmissionSeeder extends Seeder
@@ -15,11 +16,8 @@ class SubmissionSeeder extends Seeder
     /**
      * Jalankan seeder pengumpulan tugas (submission) dan penilaian (grade).
      *
-     * Refaktor M13 (Optimasi Hash Map Lookup & Modularisasi):
-     * 1. Mengganti pencarian linier O(N) contains() dengan Hash Map asosiatif O(1)
-     *    isset($submissionMap["{$assignId}_{$studentId}"]) untuk eliminasi overhead CPU.
-     * 2. Menjaga kontrak data spesifikasi: Tepat 125 submission, submission 1 milik demo,
-     *    isolasi MK 3-5 untuk uji IDOR submissions/79 pada test-authz.sh, dan >= 70 grade.
+     * Hanya membuat submission pada tugas berstatus 'published' agar tidak ada
+     * mahasiswa yang memiliki submission/nilai pada tugas berstatus draft.
      */
     public function run(): void
     {
@@ -27,7 +25,7 @@ class SubmissionSeeder extends Seeder
         $mahasiswaDemo = User::where('email', 'mahasiswa@kampuslms.test')->firstOrFail();
 
         $courses = Course::orderBy('id')->get();
-        $assignments = Assignment::orderBy('id')->get();
+        $assignments = Assignment::where('status', 'published')->orderBy('id')->get();
 
         // Peta assignment_id => lecturer_id untuk grading bebas lazy-loading
         $assignmentLecturerMap = [];
@@ -38,32 +36,38 @@ class SubmissionSeeder extends Seeder
         }
 
         $submissions = collect();
-
-        // Optimasi M13: Hash Map Lookup O(1) untuk mencegah duplikasi unique(['assignment_id', 'user_id'])
         $submissionMap = [];
+        $stubPdf = "%PDF-1.4\n1 0 obj<< /Type /Catalog /Pages 2 0 R >>endobj\n2 0 obj<< /Type /Pages /Kids [3 0 R] /Count 1 >>endobj\n3 0 obj<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R >>endobj\n4 0 obj<< /Length 46 >>stream\nBT /F1 12 Tf 72 720 Td (KampusLMS Submission) Tj ET\nendstream endobj\nxref\n0 5\n0000000000 65535 f \n0000000009 00000 n \n0000000058 00000 n \n0000000115 00000 n \n0000000202 00000 n \ntrailer<< /Size 5 /Root 1 0 R >>\nstartxref\n298\n%%EOF\n";
+        $writeFiles = ! app()->runningUnitTests();
 
         /*
         |--------------------------------------------------------------------------
-        | SUBMISSION 1: Wajib milik $mahasiswaDemo pada MK 1 Tugas 1
+        | SUBMISSION 1: Wajib milik $mahasiswaDemo pada MK 1 Tugas 1 (published)
         |--------------------------------------------------------------------------
         */
-        $submDemo = new Submission();
-        $submDemo->assignment_id = $assignments[0]->id;
+        $firstAssignment = $assignments->first();
+        $demoFilePath = 'submissions/demo-mahasiswa-tugas-1-'.Str::uuid().'.pdf';
+        if ($writeFiles) {
+            Storage::disk('local')->put($demoFilePath, $stubPdf);
+        }
+
+        $submDemo = new Submission;
+        $submDemo->assignment_id = $firstAssignment->id;
         $submDemo->user_id = $mahasiswaDemo->id;
-        $submDemo->file_path = "submissions/demo-mahasiswa-tugas-1-" . Str::uuid() . ".pdf";
-        $submDemo->original_name = "Laporan_Tugas1_Web_10241000.pdf";
-        $submDemo->file_size = 1048576;
+        $submDemo->file_path = $demoFilePath;
+        $submDemo->original_name = 'Laporan_Tugas1_Web_10241000.pdf';
+        $submDemo->file_size = strlen($stubPdf);
         $submDemo->submitted_at = now()->subDays(11);
         $submDemo->is_late = false;
         $submDemo->note = 'Tugas 1 Pemrograman Web telah selesai diimplementasikan sesuai seluruh kriteria.';
         $submDemo->save();
 
         $submissions->push($submDemo);
-        $submissionMap["{$assignments[0]->id}_{$mahasiswaDemo->id}"] = true;
+        $submissionMap["{$firstAssignment->id}_{$mahasiswaDemo->id}"] = true;
 
         /*
         |--------------------------------------------------------------------------
-        | GENERASI SISA 124 SUBMISSION (TOTAL 125 SUBMISSION)
+        | GENERASI SISA 124 SUBMISSION (TOTAL 125 SUBMISSION PADA TUGAS PUBLISHED)
         |--------------------------------------------------------------------------
         */
         $sampleNotes = [
@@ -79,39 +83,43 @@ class SubmissionSeeder extends Seeder
             $targetCount = ($courseIndex === 0) ? 24 : 25;
 
             $enrolledStudents = $course->students()->get();
+            // Pada MK 3, 4, dan 5 ($courseIndex >= 2), kecualikan $mahasiswaDemo
+            // agar Submission ID 79 dipastikan bukan milik $mahasiswaDemo (untuk uji IDOR).
+            $candidateStudents = $courseIndex >= 2
+                ? $enrolledStudents->where('id', '!=', $mahasiswaDemo->id)->values()
+                : $enrolledStudents;
 
-            $createdForCourse = 0;
-            while ($createdForCourse < $targetCount) {
-                $assignment = $courseAssignments[array_rand($courseAssignments->all())];
-
-                // PENTING UNTUK UJI IDOR (submissions/79):
-                // Pada MK 3, 4, dan 5 ($courseIndex >= 2), kecualikan $mahasiswaDemo
-                // agar Submission ID 79 dipastikan bukan milik $mahasiswaDemo!
-                if ($courseIndex >= 2) {
-                    $candidateStudents = $enrolledStudents->where('id', '!=', $mahasiswaDemo->id)->values();
-                } else {
-                    $candidateStudents = $enrolledStudents;
+            $candidatePairs = [];
+            foreach ($courseAssignments as $assignment) {
+                foreach ($candidateStudents as $student) {
+                    $mapKey = "{$assignment->id}_{$student->id}";
+                    if (! isset($submissionMap[$mapKey])) {
+                        $candidatePairs[] = [$assignment, $student];
+                    }
                 }
+            }
 
-                $student = $candidateStudents[array_rand($candidateStudents->all())];
+            shuffle($candidatePairs);
+            $selectedPairs = array_slice($candidatePairs, 0, $targetCount);
 
-                // Pengecekan O(1) instan via Hash Map
+            foreach ($selectedPairs as [$assignment, $student]) {
                 $mapKey = "{$assignment->id}_{$student->id}";
-                if (isset($submissionMap[$mapKey])) {
-                    continue;
-                }
-
-                $isLate = (random_int(1, 100) <= 20); // 20% kemungkinan terlambat
+                $isLate = (random_int(1, 100) <= 20);
                 $submittedAt = $isLate
                     ? (clone $assignment->due_at)->addHours(random_int(2, 48))
                     : (clone $assignment->due_at)->subHours(random_int(2, 72));
 
-                $subm = new Submission();
+                $filePath = 'submissions/'.Str::uuid().'.pdf';
+                if ($writeFiles) {
+                    Storage::disk('local')->put($filePath, $stubPdf);
+                }
+
+                $subm = new Submission;
                 $subm->assignment_id = $assignment->id;
                 $subm->user_id = $student->id;
-                $subm->file_path = "submissions/" . Str::uuid() . ".pdf";
+                $subm->file_path = $filePath;
                 $subm->original_name = "Tugas_{$assignment->id}_{$student->nim_nip}.pdf";
-                $subm->file_size = random_int(450000, 2500000);
+                $subm->file_size = strlen($stubPdf);
                 $subm->submitted_at = $submittedAt;
                 $subm->is_late = $isLate;
                 $subm->note = $sampleNotes[array_rand($sampleNotes)];
@@ -119,7 +127,6 @@ class SubmissionSeeder extends Seeder
 
                 $submissions->push($subm);
                 $submissionMap[$mapKey] = true;
-                $createdForCourse++;
             }
         }
 
@@ -136,18 +143,17 @@ class SubmissionSeeder extends Seeder
             'Secara umum bagus, perhatikan kembali optimasi query pada relasi bersarang.',
         ];
 
-        $numberOfGrades = (int) floor($submissions->count() * 0.60); // 75 grade
+        $numberOfGrades = (int) floor($submissions->count() * 0.60);
         $submissionsToGrade = $submissions->shuffle()->take($numberOfGrades);
 
-        // Pastikan Submission 1 milik demo pasti mendapat nilai
-        if (!$submissionsToGrade->contains('id', $submDemo->id)) {
+        if (! $submissionsToGrade->contains('id', $submDemo->id)) {
             $submissionsToGrade->push($submDemo);
         }
 
         foreach ($submissionsToGrade as $submission) {
             $graderId = $assignmentLecturerMap[$submission->assignment_id] ?? $dosenDemo->id;
 
-            $grade = new Grade();
+            $grade = new Grade;
             $grade->submission_id = $submission->id;
             $grade->graded_by = $graderId;
             $grade->score = random_int(80, 100);

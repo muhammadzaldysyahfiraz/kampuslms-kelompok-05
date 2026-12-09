@@ -1,4 +1,5 @@
 <?php
+
 error_reporting(E_ALL & ~E_NOTICE & ~E_DEPRECATED);
 use Illuminate\Foundation\Application;
 use Illuminate\Http\Request;

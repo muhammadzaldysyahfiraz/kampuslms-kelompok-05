@@ -36,6 +36,7 @@
 
             <input
                 type="text"
+                id="course-search-input"
                 name="q"
                 value="{{ request('q') }}"
                 placeholder="Cari kode atau nama mata kuliah..."
@@ -239,7 +240,7 @@
 
                                                 @can('delete', $course)
                                                     <span class="text-slate-300" aria-hidden="true">•</span> {{-- Menampilkan pemisah aksi. --}}
-                                                    <form action="{{ route('courses.destroy', $course) }}" method="POST" onsubmit="return confirm({{ \Illuminate\Support\Js::from('Apakah Anda yakin ingin menghapus mata kuliah ' . $course->name . '?') }})" class="inline"> {{-- Membuat form DELETE untuk menghapus course. --}}
+                                                    <form action="{{ route('courses.destroy', $course) }}" method="POST" data-confirm="{{ 'Apakah Anda yakin ingin menghapus mata kuliah ' . $course->name . '?' }}" data-confirm-title="Konfirmasi Penghapusan" class="inline"> {{-- Membuat form DELETE untuk menghapus course. --}}
                                                         @csrf {{-- Menambahkan token CSRF untuk melindungi form. --}}
                                                         @method('DELETE') {{-- Mengubah method POST HTML menjadi DELETE untuk resource route Laravel. --}}
                                                         <button type="submit" class="px-2 py-1 rounded text-xs font-medium text-rose-700 hover:text-rose-900 hover:bg-rose-50 transition-colors cursor-pointer" aria-label="Hapus mata kuliah {{ $course->name }}">Hapus</button> {{-- Menjalankan penghapusan setelah konfirmasi. --}}

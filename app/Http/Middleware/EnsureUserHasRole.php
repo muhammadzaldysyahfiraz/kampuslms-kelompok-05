@@ -17,12 +17,12 @@ class EnsureUserHasRole
         $user = $request->user();
 
         // Tolak jika pengguna belum login.
-        if (!$user) {
+        if (! $user) {
             abort(401);
         }
 
         // Tolak jika role pengguna tidak diizinkan.
-        if (!in_array($user->role, $roles, true)) {
+        if (! in_array($user->role, $roles, true)) {
             abort(403);
         }
 

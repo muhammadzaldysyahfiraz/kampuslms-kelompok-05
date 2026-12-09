@@ -26,7 +26,7 @@ return new class extends Migration
             $table->enum('status', [
                 'draft',
                 'active',
-                'archived'
+                'archived',
             ])->default('draft');
 
             $table->timestamps();

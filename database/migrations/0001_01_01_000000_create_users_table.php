@@ -20,7 +20,7 @@ return new class extends Migration
             $table->enum('role', [
                 'admin',
                 'dosen',
-                'mahasiswa'
+                'mahasiswa',
             ])->default('mahasiswa')->index();
 
             $table->string('nim_nip')->nullable()->unique();

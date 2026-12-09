@@ -41,7 +41,7 @@ Seluruh alur perkuliahan diuji menyatu dari kondisi awal tanpa celah (terotomasi
 
 1. **Kredit Trial Railway Habis (Service `REMOVED`):**
    - **Temuan:** Kedua service di Railway (`kampuslms` dan `MySQL`) berstatus `REMOVED` karena kuota trial habis setelah deployment Minggu 12.
-   - **Perbaikan:** Melakukan migrasi produksi ke **Hostinger Unlimited Web Hosting** (`https://digital-lightsalmon-kangaroo-15.hostingersite.com`) dengan PHP 8.4, MySQL 8 (`u227429118_kampuslms`), `DemoAccountSeeder` ber-password kuat, dan Cron Job Queue Worker (`* * * * *`).
+   - **Perbaikan:** Melakukan migrasi produksi ke **Hostinger Unlimited Web Hosting** (`https://digital-lightsalmon-kangaroo-15.hostingersite.com`) dengan PHP 8.4, MySQL 8 (`<db_user_kampuslms>`), `DemoAccountSeeder` ber-password kuat, dan Cron Job Queue Worker (`* * * * *`).
 2. **Aset CSS/JS Vite Mengembalikan `404 Not Found` di LiteSpeed Shared Hosting:**
    - **Temuan:** Halaman `/login` termuat (`200 OK`) tetapi tanpa styling Tailwind karena permintaan `/build/assets/app-*.css` diarahkan ulang oleh root `.htaccess` ke `public/index.php` (Laravel 404), padahal file fisik berada di `/public/build/assets/`.
    - **Perbaikan:** Membuat symlink aset statis (`build`, `images`, `favicon.ico` → `public/...`) dan menambahkan `RewriteCond %{REQUEST_FILENAME} !-f` pada root `.htaccess` sehingga aset statis disajikan langsung oleh LiteSpeed (`200 OK`) sementara `/.env` tetap `403 Forbidden` dan `/composer.json` serta `/storage/*` tetap `404 Not Found`.

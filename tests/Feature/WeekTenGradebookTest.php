@@ -233,12 +233,11 @@ class WeekTenGradebookTest extends TestCase
         $responseLecturer = $this->actingAs($lecturer)->get(route('courses.show', $course));
         $responseLecturer->assertOk();
         $responseLecturer->assertSee('Rekap Nilai Kelas');
-        $responseLecturer->assertSee(route('dosen.courses.grades.index', $course));
+        $responseLecturer->assertSee(route('courses.grades.index', $course));
 
         // Mahasiswa cannot see the lecturer gradebook button on course show
         $responseStudent = $this->actingAs($student)->get(route('courses.show', $course));
         $responseStudent->assertOk();
-        $responseStudent->assertDontSee(route('dosen.courses.grades.index', $course));
+        $responseStudent->assertDontSee(route('courses.grades.index', $course));
     }
 }
-

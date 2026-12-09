@@ -475,3 +475,40 @@ p {
         scroll-behavior: auto !important;
     }
 }
+
+
+/* ============================================================================
+   CAMPUS BACKDROP STACKING CONTEXT (Dipindah dari inline <style> Blade)
+   ============================================================================ */
+html,
+body {
+    background-color: #FAF8F5;
+}
+
+#notion-campus-backdrop {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+    user-select: none;
+}
+
+body > *:not(#notion-campus-backdrop):not(script):not(style) {
+    position: relative;
+    z-index: 10;
+}
+
+header[role="banner"] {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background-color: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(8px);
+}
+
+footer[role="contentinfo"] {
+    position: relative;
+    z-index: 20;
+    background-color: #ffffff;
+}

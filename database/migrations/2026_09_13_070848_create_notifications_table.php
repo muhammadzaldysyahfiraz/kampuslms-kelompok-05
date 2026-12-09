@@ -21,7 +21,7 @@ return new class extends Migration
 
             $table->index([
                 'notifiable_type',
-                'notifiable_id'
+                'notifiable_id',
             ]);
         });
     }

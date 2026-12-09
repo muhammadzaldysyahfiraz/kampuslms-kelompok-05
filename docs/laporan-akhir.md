@@ -424,7 +424,7 @@ Audit keamanan dilakukan menyeluruh dan didokumentasikan pada [`docs/keamanan.md
 Pada Minggu 12, aplikasi pertama kali dideploy ke Railway menggunakan multi-stage `Dockerfile` (`node:20-alpine` untuk `npm run build` + `php:8.4-apache` dengan Supervisor untuk 2 proses `queue:work`). Namun pada Minggu 15, kredit trial Railway habis sehingga kedua service (`kampuslms` dan `MySQL`) berstatus `REMOVED`.
 
 Untuk menjaga aplikasi tetap *live* dan dapat diakses saat evaluasi UAS, kelompok memigrasikan lingkungan produksi ke Hostinger Unlimited Web Hosting (`https://digital-lightsalmon-kangaroo-15.hostingersite.com`) dengan arsitektur:
-- **Runtime & Web Server:** PHP 8.4 + LiteSpeed Web Server + MySQL 8 (`u227429118_kampuslms`).
+- **Runtime & Web Server:** PHP 8.4 + LiteSpeed Web Server + MySQL 8 (`<db_user_kampuslms>`).
 - **Worker Antrean:** Cron Job terjadwal (`* * * * *`) menjalankan `php artisan queue:work --stop-when-empty` agar notifikasi pada tabel `jobs` tetap diproses secara berkala.
 - **Keamanan Produksi:** `APP_ENV=production`, `APP_DEBUG=false`, `APP_TIMEZONE=Asia/Jakarta`, serta kata sandi akun demo diatur melalui `DEMO_*_PASSWORD`.
 

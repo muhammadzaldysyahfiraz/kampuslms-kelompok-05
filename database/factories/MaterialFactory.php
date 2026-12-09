@@ -3,11 +3,12 @@
 namespace Database\Factories;
 
 use App\Models\Course;
+use App\Models\Material;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Material>
+ * @extends Factory<Material>
  */
 class MaterialFactory extends Factory
 {
@@ -36,7 +37,7 @@ class MaterialFactory extends Factory
             'title' => $selected['title'],
             'description' => $selected['description'],
             'type' => 'file',
-            'file_path' => 'materials/' . fake()->uuid() . '.pdf',
+            'file_path' => 'materials/'.fake()->uuid().'.pdf',
             'original_name' => 'materi-kuliah.pdf',
             'file_size' => fake()->numberBetween(150000, 2500000),
             'mime_type' => 'application/pdf',

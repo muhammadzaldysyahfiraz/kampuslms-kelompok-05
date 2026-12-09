@@ -3,9 +3,9 @@
 > **Mata Kuliah:** Pemrograman Web (SI2514024) — Semester Ganjil 2026/2027  
 > **Kelompok:** 05 — Aplikasi LMS Kampus (*KampusLMS*)  
 > **Anggota Tim Pengembang:**  
-> 1. Muhammad Zaldy Syahfiraz (10241052)  
-> 2. Muhammad Yuspa Ardiansyah (10241054)  
-> 3. Muhammad Rifa Al-Rizqul (10241050)  
+> 1. Muhammad Zaldy Syah Firaz (10241054)  
+> 2. Muhammad Yuspa Ardiansyah (10241052)  
+> 3. Muhammad Rifa Al Rizqul Aulia (10241050)  
 > 4. Nova Reskianti (10241058)  
 > 5. Muhammad Farin Murtadho Syafiq (10241046)  
 >

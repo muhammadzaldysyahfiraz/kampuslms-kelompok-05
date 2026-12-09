@@ -2,11 +2,13 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 class Course extends Model
 {
@@ -30,20 +32,22 @@ class Course extends Model
 
     protected static function booted(): void
     {
-        // Hapus berkas fisik materi dan submission sebelum cascadeOnDelete di level database menghapus baris anak (Minggu 9).
+        // Kumpulkan jalur berkas sebelum cascadeOnDelete, lalu hapus fisik setelah transaksi DB commit.
         static::deleting(function (Course $course) {
-            foreach ($course->materials()->get() as $material) {
-                if ($material->file_path) {
-                    \Illuminate\Support\Facades\Storage::disk('local')->delete($material->file_path);
-                }
-            }
+            $paths = $course->materials()->whereNotNull('file_path')->pluck('file_path')->all();
 
-            foreach ($course->assignments()->with('submissions')->get() as $assignment) {
-                foreach ($assignment->submissions as $submission) {
-                    if ($submission->file_path) {
-                        \Illuminate\Support\Facades\Storage::disk('local')->delete($submission->file_path);
-                    }
-                }
+            $submissionPaths = Submission::query()
+                ->whereHas('assignment', fn ($q) => $q->where('course_id', $course->id))
+                ->whereNotNull('file_path')
+                ->pluck('file_path')
+                ->all();
+
+            $allPaths = array_values(array_unique(array_merge($paths, $submissionPaths)));
+
+            if (! empty($allPaths)) {
+                DB::afterCommit(function () use ($allPaths) {
+                    Storage::disk('local')->delete($allPaths);
+                });
             }
         });
     }
@@ -86,5 +90,4 @@ class Course extends Model
     {
         return $this->students()->whereKey($user->id)->exists();
     }
-
 }

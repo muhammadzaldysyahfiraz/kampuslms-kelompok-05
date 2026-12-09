@@ -10,9 +10,7 @@ class GradeReleasedNotification extends Notification
 {
     use Queueable;
 
-    public function __construct(public Grade $grade)
-    {
-    }
+    public function __construct(public Grade $grade) {}
 
     public function via(object $notifiable): array
     {

@@ -19,23 +19,23 @@
                         Dashboard Perkuliahan
                     </h1>
                     <p class="text-xs text-slate-600 mt-0.5">
-                        Semester Ganjil 2026/2027
+                        {{ config('app.academic_term', 'Semester Ganjil 2026/2027') }}
                     </p>
                 </div>
 
                 {{-- Search Bar Utilitarian --}}
-                <div class="relative w-full sm:w-72">
+                <form action="{{ route('courses.index') }}" method="GET" class="relative w-full sm:w-72" role="search">
                     <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-500" aria-hidden="true">
                         <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
                         </svg>
                     </div>
-                    <input 
-                        type="text" 
+                    <input
+                        type="search"
+                        name="q"
                         id="dashboard-search-input"
-                        aria-label="Cari mata kuliah atau tugas"
-                        onkeydown="if(event.key === 'Enter'){ window.location.href = '{{ route('courses.index') }}'; }"
-                        placeholder="Cari mata kuliah atau tugas..." 
+                        aria-label="Cari kode atau nama mata kuliah"
+                        placeholder="Cari kode atau nama mata kuliah..."
                         class="w-full pl-8.5 pr-12 py-1.5 bg-white rounded-lg border border-slate-300 text-xs text-slate-900 placeholder:text-slate-500 focus:outline-none focus:border-slate-900 transition-colors"
                     >
                     <div class="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none" aria-hidden="true">
@@ -43,7 +43,7 @@
                             ⌘K
                         </kbd>
                     </div>
-                </div>
+                </form>
             </div>
 
             {{-- Editorial Greeting & Swiss KPI Ledger (Role Tailored) --}}

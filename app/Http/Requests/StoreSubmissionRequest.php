@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Submission;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreSubmissionRequest extends FormRequest
@@ -9,7 +10,8 @@ class StoreSubmissionRequest extends FormRequest
     public function authorize(): bool
     {
         $assignment = $this->route('assignment');
-        return $assignment && ($this->user()?->can('create', [\App\Models\Submission::class, $assignment]) ?? false)
+
+        return $assignment && ($this->user()?->can('create', [Submission::class, $assignment]) ?? false)
             && $assignment->status === 'published';
     }
 
@@ -30,8 +32,8 @@ class StoreSubmissionRequest extends FormRequest
     {
         return [
             'file.required' => 'Berkas wajib diunggah.',
-            'file.mimes'    => 'Berkas harus berformat PDF, DOC, DOCX, atau ZIP.',
-            'file.max'      => 'Ukuran berkas maksimal 10 MB.',
+            'file.mimes' => 'Berkas harus berformat PDF, DOC, DOCX, atau ZIP.',
+            'file.max' => 'Ukuran berkas maksimal 10 MB.',
         ];
     }
 }

@@ -1,2 +1,12 @@
 User-agent: *
-Disallow:
+Disallow: /admin
+Disallow: /dosen
+Disallow: /mahasiswa
+Disallow: /dashboard
+Disallow: /users
+Disallow: /courses
+Disallow: /materials
+Disallow: /assignments
+Disallow: /submissions
+Disallow: /notifications
+Disallow: /api

@@ -123,7 +123,7 @@
 
                                 {{-- Kolom Tanggal Dibuat --}}
                                 <td class="px-5 py-3 text-slate-600 font-mono text-[11px] whitespace-nowrap">
-                                    {{ $user->created_at->format('d M Y') }}
+                                    {{ $user->created_at->translatedFormat('d M Y') }}
                                 </td>
 
                                 {{-- Kolom Aksi --}}
@@ -136,14 +136,16 @@
                                         <a href="{{ route('users.edit', $user) }}" class="px-2 py-1 rounded text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors" aria-label="Edit akun {{ $user->name }}">
                                             Edit
                                         </a>
-                                        <span class="text-slate-300" aria-hidden="true">•</span>
-                                        <form action="{{ route('users.destroy', $user) }}" method="POST" onsubmit="return confirm({{ \Illuminate\Support\Js::from('Apakah Anda yakin ingin menghapus pengguna ' . $user->name . '?') }})" class="inline">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="px-2 py-1 rounded text-xs font-medium text-rose-700 hover:text-rose-900 hover:bg-rose-50 transition-colors cursor-pointer" aria-label="Hapus akun {{ $user->name }}">
-                                                Hapus
-                                            </button>
-                                        </form>
+                                        @if ($user->id !== auth()->id())
+                                            <span class="text-slate-300" aria-hidden="true">•</span>
+                                            <form action="{{ route('users.destroy', $user) }}" method="POST" data-confirm="Apakah Anda yakin ingin menghapus pengguna {{ $user->name }}?" data-confirm-title="Hapus Pengguna" class="inline">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="px-2 py-1 rounded text-xs font-medium text-rose-700 hover:text-rose-900 hover:bg-rose-50 transition-colors cursor-pointer" aria-label="Hapus akun {{ $user->name }}">
+                                                    Hapus
+                                                </button>
+                                            </form>
+                                        @endif
                                     </div>
                                 </td>
 

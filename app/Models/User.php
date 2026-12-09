@@ -3,11 +3,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Support\Facades\Cache;
 use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
@@ -33,11 +34,11 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
-    
-        protected static function booted(): void
+
+    protected static function booted(): void
     {
         // Akun berubah, jadi statistik global dashboard harus dihitung ulang.
-        $forget = fn () => \Illuminate\Support\Facades\Cache::forget('dashboard.global_counts');
+        $forget = fn () => Cache::forget('dashboard.global_counts');
         static::saved($forget);
         static::deleted($forget);
         static::restored($forget);

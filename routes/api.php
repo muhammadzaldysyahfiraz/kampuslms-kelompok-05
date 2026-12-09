@@ -10,14 +10,14 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
     Route::post('/auth/login', [AuthController::class, 'login'])
-        ->middleware('throttle:5,1');
+        ->middleware('throttle:login');
 
     Route::middleware(['auth:sanctum', 'throttle:60,1'])->group(function () {
         Route::get('/me', [AuthController::class, 'me']);
         Route::post('/auth/logout', [AuthController::class, 'logout']);
 
         Route::get('/courses', [CourseController::class, 'index']);
-        Route::get('/courses/{id}', [CourseController::class, 'show']);
+        Route::get('/courses/{course}', [CourseController::class, 'show'])->whereNumber('course');
         Route::get('/courses/{course}/materials', [MaterialController::class, 'index']);
         Route::get('/courses/{course}/assignments', [AssignmentController::class, 'index']);
 

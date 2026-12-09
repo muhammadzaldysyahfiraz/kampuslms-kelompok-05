@@ -8,6 +8,7 @@ use App\Models\Grade;
 use App\Models\Submission;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 
 class GradeController extends Controller
@@ -20,6 +21,7 @@ class GradeController extends Controller
     public function indexAdmin(Request $request): JsonResponse
     {
         Gate::authorize('viewAny', Grade::class);
+
         return response()->json([
             'grades' => Grade::with(['submission.assignment.course', 'submission.student', 'grader'])->latest()->paginate(20),
         ]);
@@ -164,7 +166,7 @@ class GradeController extends Controller
         }
 
         // Tangani jika ada submission yang mata kuliahnya belum ada di courseGroups (misal un-enroll atau relasi lepas)
-        $orphanSubs = $submissions->filter(fn ($s) => $s->assignment && !$courseGroups->has($s->assignment->course_id));
+        $orphanSubs = $submissions->filter(fn ($s) => $s->assignment && ! $courseGroups->has($s->assignment->course_id));
         if ($orphanSubs->isNotEmpty()) {
             foreach ($orphanSubs->groupBy(fn ($s) => $s->assignment->course_id) as $cId => $subs) {
                 $firstCourse = $subs->first()->assignment->course;
@@ -193,6 +195,7 @@ class GradeController extends Controller
     public function show(Request $request, Grade $grade): JsonResponse
     {
         Gate::authorize('view', $grade);
+
         return response()->json(['grade' => $grade->load(['submission.assignment.course', 'submission.student', 'grader'])]);
     }
 
@@ -201,25 +204,41 @@ class GradeController extends Controller
         $this->ensureGrader($request, $submission);
         $data = $request->validate([
             'score' => ['required', 'numeric', 'min:0', 'max:'.$submission->assignment->max_score],
-            'feedback' => ['nullable', 'string'],
+            'feedback' => ['nullable', 'string', 'max:2000'],
+        ], [
+            'score.required' => 'Nilai wajib diisi.',
+            'score.numeric' => 'Nilai harus berupa angka.',
+            'score.min' => 'Nilai minimal adalah 0.',
+            'score.max' => 'Nilai maksimal adalah '.$submission->assignment->max_score.'.',
+            'feedback.max' => 'Umpan balik maksimal 2000 karakter.',
         ]);
 
-        $grade = $submission->grade()->first();
-        $isNew = $grade === null;
-        $grade ??= new Grade();
-        $grade->submission_id = $submission->id;
-        $grade->graded_by = $request->user()->id;
-        $grade->score = $data['score'];
-        $grade->feedback = $data['feedback'] ?? null;
-        $grade->graded_at = now();
-        $grade->save();
+        $shouldNotify = false;
+        $wasCreated = false;
 
-        if ($isNew || $grade->wasChanged(['score', 'feedback'])) {
+        $grade = DB::transaction(function () use ($request, $submission, $data, &$shouldNotify, &$wasCreated) {
+            $grade = Grade::where('submission_id', $submission->id)->lockForUpdate()->first();
+            $isNew = $grade === null;
+            $grade ??= new Grade;
+            $grade->submission_id = $submission->id;
+            $grade->graded_by = $request->user()->id;
+            $grade->score = $data['score'];
+            $grade->feedback = $data['feedback'] ?? null;
+            $grade->graded_at = now();
+            $grade->save();
+
+            $wasCreated = $grade->wasRecentlyCreated;
+            $shouldNotify = $isNew || $grade->wasChanged(['score', 'feedback']);
+
+            return $grade;
+        });
+
+        if ($shouldNotify) {
             GradeReleased::dispatch($grade);
         }
 
         if ($request->wantsJson()) {
-            return response()->json(['grade' => $grade], 201);
+            return response()->json(['grade' => $grade], $wasCreated ? 201 : 200);
         }
 
         return redirect()->back()->with('success', 'Nilai dan umpan balik tugas berhasil disimpan.');
@@ -230,11 +249,21 @@ class GradeController extends Controller
         Gate::authorize('update', $grade);
         $data = $request->validate([
             'score' => ['sometimes', 'required', 'numeric', 'min:0', 'max:'.$grade->submission->assignment->max_score],
-            'feedback' => ['sometimes', 'nullable', 'string'],
+            'feedback' => ['sometimes', 'nullable', 'string', 'max:2000'],
+        ], [
+            'score.required' => 'Nilai wajib diisi.',
+            'score.numeric' => 'Nilai harus berupa angka.',
+            'score.min' => 'Nilai minimal adalah 0.',
+            'score.max' => 'Nilai maksimal adalah '.$grade->submission->assignment->max_score.'.',
+            'feedback.max' => 'Umpan balik maksimal 2000 karakter.',
         ]);
 
-        if (array_key_exists('score', $data)) $grade->score = $data['score'];
-        if (array_key_exists('feedback', $data)) $grade->feedback = $data['feedback'];
+        if (array_key_exists('score', $data)) {
+            $grade->score = $data['score'];
+        }
+        if (array_key_exists('feedback', $data)) {
+            $grade->feedback = $data['feedback'];
+        }
         $grade->graded_by = $request->user()->id;
         $grade->graded_at = now();
         $grade->save();

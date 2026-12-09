@@ -11,8 +11,8 @@
 
         <div class="flex items-center gap-2 text-xs text-slate-500 font-mono">
             <span>Peran:</span>
-            <span class="status status-dosen font-bold">
-                <span class="status-dot" aria-hidden="true"></span>Dosen Pengampu
+            <span class="status {{ auth()->user()?->role === 'admin' ? 'status-admin' : 'status-dosen' }} font-bold">
+                <span class="status-dot" aria-hidden="true"></span>{{ auth()->user()?->role === 'admin' ? 'Administrator' : 'Dosen Pengampu' }}
             </span>
         </div>
     </div>
@@ -35,13 +35,13 @@
                     Rekap Nilai Kelas: {{ $course->name }}
                 </h1>
                 <p class="text-slate-600 text-xs sm:text-sm mt-1 max-w-3xl leading-relaxed">
-                    Matriks ledger evaluasi mahasiswa, transparansi akumulasi skor tugas, dan pemantauan pengumpulan penugasan secara terpadu.
+                    Matriks rekapitulasi evaluasi mahasiswa, transparansi akumulasi skor tugas, dan pemantauan pengumpulan penugasan secara terpadu.
                 </p>
             </div>
 
             <div class="flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 shrink-0 self-start sm:self-auto">
                 <div class="w-10 h-10 rounded-lg bg-slate-900 text-white flex items-center justify-center font-bold text-xs font-mono">
-                    {{ strtoupper(substr($course->lecturer->name ?? 'D', 0, 2)) }}
+                    {{ mb_strtoupper(mb_substr($course->lecturer->name ?? 'D', 0, 2)) }}
                 </div>
                 <div class="text-xs">
                     <p class="font-bold text-slate-900 leading-tight">{{ $course->lecturer->name ?? 'Dosen Pengampu' }}</p>
@@ -107,7 +107,7 @@
                     <span class="text-xs font-bold uppercase tracking-wider font-mono">Progres Penilaian</span>
                     <div class="w-7 h-7 rounded-md bg-amber-50 text-amber-700 flex items-center justify-center">
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
                         </svg>
                     </div>
                 </div>

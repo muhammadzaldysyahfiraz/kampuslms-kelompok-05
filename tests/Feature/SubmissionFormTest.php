@@ -16,8 +16,11 @@ class SubmissionFormTest extends TestCase
     use RefreshDatabase;
 
     private User $student;
+
     private User $lecturer;
+
     private Course $course;
+
     private Assignment $assignment;
 
     protected function setUp(): void

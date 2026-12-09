@@ -4,8 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\Course;
 use App\Models\User;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 
 class EnrollmentController extends Controller
 {
@@ -39,7 +41,7 @@ class EnrollmentController extends Controller
             'student_id' => [
                 'required',
                 'integer',
-                \Illuminate\Validation\Rule::exists('users', 'id')->where('role', 'mahasiswa'),
+                Rule::exists('users', 'id')->where('role', 'mahasiswa'),
             ],
         ], [
             'student_id.required' => 'Pilih mahasiswa yang ingin didaftarkan.',
@@ -47,12 +49,18 @@ class EnrollmentController extends Controller
         ]);
         $studentId = (int) $validated['student_id'];
 
-        $alreadyEnrolled = $course->students()->whereKey($studentId)->exists();
-        if (!$alreadyEnrolled) {
-            $course->students()->attach($studentId, ['enrolled_at' => now()]);
-            // Jumlah pendaftaran berubah, jadi statistik global dashboard harus dihitung ulang.
-            \Illuminate\Support\Facades\Cache::forget('dashboard.global_counts');
-        }
+        $alreadyEnrolled = DB::transaction(function () use ($course, $studentId) {
+            $result = $course->students()->syncWithoutDetaching([
+                $studentId => ['enrolled_at' => now()],
+            ]);
+
+            $wasAttached = ! empty($result['attached']);
+            if ($wasAttached) {
+                Cache::forget('dashboard.global_counts');
+            }
+
+            return ! $wasAttached;
+        });
 
         if ($request->wantsJson()) {
             return response()->json([
@@ -73,8 +81,7 @@ class EnrollmentController extends Controller
 
         $detached = $course->students()->detach($student->id);
         abort_unless($detached > 0, 404);
-        // Jumlah pendaftaran berubah, jadi statistik global dashboard harus dihitung ulang.
-        \Illuminate\Support\Facades\Cache::forget('dashboard.global_counts');
+        Cache::forget('dashboard.global_counts');
 
         if ($request->wantsJson()) {
             return response()->noContent();

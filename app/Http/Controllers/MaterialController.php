@@ -63,9 +63,18 @@ class MaterialController extends Controller
             'title' => ['required', 'string', 'max:255'],
             'description' => ['required', 'string'],
             'type' => ['required', 'in:file,link'],
-            'external_url' => ['nullable', 'url', 'max:2048', 'required_if:type,link'],
+            'external_url' => ['nullable', 'url:http,https', 'max:2048', 'required_if:type,link'],
             // mimes memeriksa isi berkas, bukan cuma ekstensi. max dalam KB (20480 = 20 MB).
             'file' => ['nullable', 'required_if:type,file', 'file', 'mimes:pdf,pptx,docx', 'max:20480'],
+        ], [
+            'title.required' => 'Judul materi wajib diisi.',
+            'description.required' => 'Deskripsi materi wajib diisi.',
+            'type.required' => 'Tipe materi wajib dipilih.',
+            'external_url.url' => 'Tautan eksternal harus berupa URL http:// atau https:// yang valid.',
+            'external_url.required_if' => 'Tautan eksternal wajib diisi untuk materi bertipe tautan.',
+            'file.required_if' => 'Berkas materi wajib diunggah untuk materi bertipe berkas.',
+            'file.mimes' => 'Format berkas materi harus PDF, PPTX, atau DOCX.',
+            'file.max' => 'Ukuran berkas materi maksimal 20 MB.',
         ]);
 
         $material = new Material([
@@ -84,7 +93,7 @@ class MaterialController extends Controller
             $file = $request->file('file');
 
             // Metadata diambil dari server, bukan dari klaim klien.
-            $material->original_name = Str::limit($file->getClientOriginalName(), 255, '');
+            $material->original_name = $this->sanitizeFilename($file->getClientOriginalName(), 'materi.pdf');
             $material->file_size = $file->getSize();
             $material->mime_type = $file->getMimeType();
 
@@ -150,7 +159,7 @@ class MaterialController extends Controller
             'title' => ['sometimes', 'required', 'string', 'max:255'],
             'description' => ['sometimes', 'required', 'string'],
             'type' => ['sometimes', 'required', 'in:file,link'],
-            'external_url' => ['nullable', 'url', 'max:2048', 'required_if:type,link'],
+            'external_url' => ['nullable', 'url:http,https', 'max:2048', 'required_if:type,link'],
             // File wajib hanya kalau tipe akhirnya 'file' dan belum punya file tersimpan.
             'file' => [
                 'nullable',
@@ -159,6 +168,14 @@ class MaterialController extends Controller
                 'max:20480',
                 Rule::requiredIf(fn () => $request->input('type') === 'file' && ! $material->file_path),
             ],
+        ], [
+            'title.required' => 'Judul materi wajib diisi.',
+            'description.required' => 'Deskripsi materi wajib diisi.',
+            'external_url.url' => 'Tautan eksternal harus berupa URL http:// atau https:// yang valid.',
+            'external_url.required_if' => 'Tautan eksternal wajib diisi untuk materi bertipe tautan.',
+            'file.required' => 'Berkas materi wajib diunggah untuk materi bertipe berkas.',
+            'file.mimes' => 'Format berkas materi harus PDF, PPTX, atau DOCX.',
+            'file.max' => 'Ukuran berkas materi maksimal 20 MB.',
         ]);
 
         $oldPath = $material->file_path;
@@ -188,7 +205,7 @@ class MaterialController extends Controller
             if ($request->hasFile('file')) {
                 $file = $request->file('file');
 
-                $material->original_name = Str::limit($file->getClientOriginalName(), 255, '');
+                $material->original_name = $this->sanitizeFilename($file->getClientOriginalName(), 'materi.pdf');
                 $material->file_size = $file->getSize();
                 $material->mime_type = $file->getMimeType();
 
@@ -228,15 +245,9 @@ class MaterialController extends Controller
         $this->ensureMaterialManager($material, 'delete');
 
         $course = $material->course;
-        $filePath = $material->file_path;
 
-        // Hapus baris DB dulu. Kalau ini gagal, file masih utuh dan bisa dicoba ulang.
+        // Hapus baris DB; berkas fisik dibersihkan oleh model event setelah transaksi commit.
         $material->delete();
-
-        // Setelah DB sukses, baru hapus file fisik.
-        if ($filePath) {
-            Storage::disk('local')->delete($filePath);
-        }
 
         if ($request->expectsJson()) {
             return response()->json(['message' => 'Materi berhasil dihapus.']);
@@ -257,6 +268,7 @@ class MaterialController extends Controller
         }
 
         $material->load(['course', 'uploader']);
+
         return view('materials.show', compact('course', 'material'));
     }
 
@@ -270,7 +282,28 @@ class MaterialController extends Controller
         $disk = Storage::disk('local');
         abort_unless($disk->exists($material->file_path), 404);
 
-        return $disk->download($material->file_path, $material->original_name);
+        $downloadName = $this->sanitizeFilename(
+            $material->original_name ?: 'materi-'.$material->id.'.pdf',
+            'materi-'.$material->id.'.pdf'
+        );
+
+        return $disk->download($material->file_path, $downloadName, [
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
+    }
+
+    private function sanitizeFilename(string $rawName, string $fallback): string
+    {
+        $clean = basename(str_replace(['\\', '/'], '/', $rawName));
+        $clean = Str::ascii($clean);
+        $clean = preg_replace('/[^\w.\- ]+/', '_', $clean) ?? '';
+        $clean = trim($clean, " .\t\n\r\0\x0B");
+
+        if ($clean === '' || $clean === '.' || $clean === '..') {
+            return $fallback;
+        }
+
+        return Str::limit($clean, 255, '');
     }
 
     private function materialResponse(Course $course, Material $material): JsonResponse

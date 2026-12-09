@@ -11,7 +11,7 @@
 
         <div class="flex flex-wrap items-center gap-2">
             @can('viewCourseGrades', $course)
-                <a href="{{ route('dosen.courses.grades.index', $course) }}" class="btn-primary text-xs py-2 inline-flex items-center gap-2 shadow-xs">
+                <a href="{{ route('courses.grades.index', $course) }}" class="btn-primary text-xs py-2 inline-flex items-center gap-2 shadow-xs">
                     <svg class="w-4 h-4 text-white" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5m-7.5 0-1 3m8.5-3 1 3m0 0 .5 1.5m-.5-1.5h-9.5m0 0-.5 1.5m.75-9 3-3 2.148 2.148A12.061 12.061 0 0 1 16.5 7.605" />
                     </svg>
@@ -29,7 +29,7 @@
                     </a>
 
                     @can('delete', $course)
-                    <form action="{{ route('courses.destroy', $course) }}" method="POST" onsubmit="return confirm({{ \Illuminate\Support\Js::from('Apakah Anda yakin ingin menghapus mata kuliah ' . $course->name . '?') }})" class="inline">
+                    <form action="{{ route('courses.destroy', $course) }}" method="POST" data-confirm="{{ 'Apakah Anda yakin ingin menghapus mata kuliah ' . $course->name . '?' }}" data-confirm-title="Konfirmasi Penghapusan" class="inline">
                         @csrf
                         @method('DELETE')
                         <button type="submit" class="btn-danger-soft text-xs py-2 px-3" aria-label="Hapus mata kuliah {{ $course->name }}">
@@ -231,7 +231,7 @@
                                         @endcan
                                     </div>
                                     <p class="text-xs text-slate-600 mt-1 font-normal">
-                                        Tenggat: <strong class="text-slate-800 font-mono">{{ $assignment->due_at ? $assignment->due_at->format('d M Y, H:i') : 'Fleksibel' }}</strong>
+                                        Tenggat: <strong class="text-slate-800 font-mono">{{ $assignment->due_at ? $assignment->due_at->translatedFormat('d M Y, H:i') : 'Fleksibel' }}</strong>
                                         &bull; Skor Maksimal: <span class="font-mono font-bold text-slate-900">{{ $assignment->max_score }} poin</span>
                                     </p>
                                 </div>
@@ -450,7 +450,7 @@
                                         <form
                                             action="{{ route('resources.destroy', $resource) }}"
                                             method="POST"
-                                            onsubmit="return confirm({{ \Illuminate\Support\Js::from('Hapus sumber belajar ' . $resource->title . '?') }})"
+                                            data-confirm="{{ 'Hapus sumber belajar ' . $resource->title . '?' }}" data-confirm-title="Konfirmasi Penghapusan"
                                         >
                                             @csrf
                                             @method('DELETE')
@@ -659,7 +659,7 @@
                                                 </div>
                                             </div>
 
-                                            <form action="{{ route('courses.enrollments.destroy', [$course, $student]) }}" method="POST" onsubmit="return confirm({{ \Illuminate\Support\Js::from('Keluarkan ' . $student->name . ' dari mata kuliah ini?') }})" class="flex-shrink-0">
+                                            <form action="{{ route('courses.enrollments.destroy', [$course, $student]) }}" method="POST" data-confirm="{{ 'Keluarkan ' . $student->name . ' dari mata kuliah ini?' }}" data-confirm-title="Konfirmasi Penghapusan" class="flex-shrink-0">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" title="Keluarkan mahasiswa" class="p-1.5 rounded border border-rose-200 bg-rose-50/70 text-rose-700 hover:text-rose-900 hover:bg-rose-100 transition-colors cursor-pointer" aria-label="Keluarkan {{ $student->name }}">

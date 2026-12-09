@@ -11,6 +11,7 @@ use App\Models\User;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
 
 /**
@@ -28,7 +29,7 @@ class WeekFourteenDatabaseTest extends TestCase
     {
         parent::setUp();
 
-        \Illuminate\Support\Facades\Schema::enableForeignKeyConstraints();
+        Schema::enableForeignKeyConstraints();
     }
 
     /**
@@ -185,7 +186,7 @@ class WeekFourteenDatabaseTest extends TestCase
         $this->assertLessThanOrEqual(
             2,
             count($queries),
-            'Terjadi masalah N+1 Query! Ditemukan ' . count($queries) . ' kueri yang dieksekusi.'
+            'Terjadi masalah N+1 Query! Ditemukan '.count($queries).' kueri yang dieksekusi.'
         );
     }
 }

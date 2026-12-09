@@ -2,10 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\User;
 use App\Http\Requests\StoreUserRequest;
 use App\Http\Requests\UpdateUserRequest;
+use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class UserController extends Controller
 {
@@ -14,16 +15,26 @@ class UserController extends Controller
      */
     public function index(Request $request)
     {
+        Gate::authorize('viewAny', User::class);
+
+        $filters = $request->validate([
+            'q' => ['nullable', 'string', 'max:100'],
+            'role' => ['nullable', 'in:admin,dosen,mahasiswa'],
+        ]);
+
+        $search = $filters['q'] ?? null;
+        $role = $filters['role'] ?? null;
+
         $users = User::query()
-            ->when($request->filled('q'), function ($query) use ($request) {
-                $query->where(function ($q) use ($request) {
-                    $q->where('name', 'like', '%' . $request->q . '%')
-                      ->orWhere('email', 'like', '%' . $request->q . '%')
-                      ->orWhere('nim_nip', 'like', '%' . $request->q . '%');
+            ->when($search !== null && $search !== '', function ($query) use ($search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('name', 'like', '%'.$search.'%')
+                        ->orWhere('email', 'like', '%'.$search.'%')
+                        ->orWhere('nim_nip', 'like', '%'.$search.'%');
                 });
             })
-            ->when($request->filled('role'), function ($query) use ($request) {
-                $query->where('role', $request->role);
+            ->when($role !== null && $role !== '', function ($query) use ($role) {
+                $query->where('role', $role);
             })
             ->latest()
             ->paginate(10)
@@ -37,6 +48,8 @@ class UserController extends Controller
      */
     public function create()
     {
+        Gate::authorize('create', User::class);
+
         return view('users.create');
     }
 
@@ -45,9 +58,11 @@ class UserController extends Controller
      */
     public function store(StoreUserRequest $request)
     {
+        Gate::authorize('create', User::class);
+
         $validated = $request->validated();
 
-        $user = new User();
+        $user = new User;
         $user->name = $validated['name'];
         $user->email = $validated['email'];
         $user->password = $validated['password'];
@@ -67,6 +82,8 @@ class UserController extends Controller
      */
     public function show(User $user)
     {
+        Gate::authorize('view', $user);
+
         return view('users.show', compact('user'));
     }
 
@@ -75,6 +92,8 @@ class UserController extends Controller
      */
     public function edit(User $user)
     {
+        Gate::authorize('update', $user);
+
         return view('users.edit', compact('user'));
     }
 
@@ -83,7 +102,15 @@ class UserController extends Controller
      */
     public function update(UpdateUserRequest $request, User $user)
     {
+        Gate::authorize('update', $user);
+
         $validated = $request->validated();
+
+        if ($request->user()->id === $user->id && $validated['role'] !== 'admin') {
+            return back()
+                ->withErrors(['role' => 'Anda tidak dapat menurunkan peran akun admin Anda sendiri.'])
+                ->withInput();
+        }
 
         $user->name = $validated['name'];
         $user->email = $validated['email'];
@@ -93,7 +120,7 @@ class UserController extends Controller
         $user->role = $validated['role'];
 
         // Password hanya diubah jika pengguna mengisi password baru.
-        if (!empty($validated['password'])) {
+        if (! empty($validated['password'])) {
             $user->password = $validated['password'];
         }
 
@@ -112,6 +139,8 @@ class UserController extends Controller
      */
     public function destroy(User $user)
     {
+        Gate::authorize('delete', $user);
+
         $user->delete();
 
         return redirect()

@@ -31,7 +31,7 @@ class WeekThirteenPeerReviewFixTest extends TestCase
         $this->assertFalse(Gate::forUser($student)->allows('viewCourseGrades', $course));
         $this->assertTrue(Gate::forUser($lecturer)->allows('viewCourseGrades', $course));
 
-        $request = Request::create('/dosen/courses/' . $course->id . '/grades', 'GET');
+        $request = Request::create('/dosen/courses/'.$course->id.'/grades', 'GET');
         $request->setUserResolver(fn () => $student);
         $this->actingAs($student);
 

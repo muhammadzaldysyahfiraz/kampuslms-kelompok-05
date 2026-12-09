@@ -1,11 +1,13 @@
-<?php // Menandai awal file PHP.
+<?php
+
+// Menandai awal file PHP.
 
 namespace App\Http\Controllers; // Menentukan namespace controller.
 
-use App\Models\Course; // Mengimpor model Course untuk mengakses tabel courses.
-use App\Models\User; // Mengimpor model User untuk mengambil data dosen.
-use App\Http\Requests\StoreCourseRequest; // Mengimpor Form Request untuk validasi saat menambah course.
-use App\Http\Requests\UpdateCourseRequest; // Mengimpor Form Request untuk validasi saat mengedit course.
+use App\Http\Requests\StoreCourseRequest; // Mengimpor model Course untuk mengakses tabel courses.
+use App\Http\Requests\UpdateCourseRequest; // Mengimpor model User untuk mengambil data dosen.
+use App\Models\Course; // Mengimpor Form Request untuk validasi saat menambah course.
+use App\Models\User; // Mengimpor Form Request untuk validasi saat mengedit course.
 use Illuminate\Http\Request; // Mengimpor Request untuk membaca query string dan user yang sedang login.
 use Illuminate\Support\Facades\Gate;
 
@@ -44,7 +46,7 @@ class CourseController extends Controller // Membuat controller untuk mengelola 
 
         $query = (clone $scope)->with('lecturer')->latest('courses.id');
 
-        if (!empty($keyword)) { // Memeriksa apakah pengguna benar-benar memasukkan kata pencarian.
+        if (! empty($keyword)) { // Memeriksa apakah pengguna benar-benar memasukkan kata pencarian.
             $query->where(function ($query) use ($keyword) { // Membuat kelompok pencarian untuk code atau name.
                 $query->where('code', 'like', "%{$keyword}%") // Mencari kata kunci pada kolom code menggunakan query builder Laravel.
                     ->orWhere('name', 'like', "%{$keyword}%"); // Mencari kata kunci pada kolom name menggunakan query builder Laravel.
@@ -117,6 +119,7 @@ class CourseController extends Controller // Membuat controller untuk mengelola 
         }
 
         $activeRole = auth()->user()->role; // Menggunakan role akun terautentikasi, bukan session switch-role.
+
         return view('courses.show', compact('course', 'activeRole', 'availableStudents')); // Mengirim data course dan role ke halaman detail.
     } // Menutup method show.
 

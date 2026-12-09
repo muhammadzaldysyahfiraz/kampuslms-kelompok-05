@@ -3,11 +3,12 @@
 namespace Database\Factories;
 
 use App\Models\Assignment;
+use App\Models\Submission;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Submission>
+ * @extends Factory<Submission>
  */
 class SubmissionFactory extends Factory
 {
@@ -22,11 +23,9 @@ class SubmissionFactory extends Factory
         ];
 
         return [
-            'assignment_id' => fn () => Assignment::inRandomOrder()->value('id') ?? Assignment::factory(),
-            'user_id' => fn () => User::where('role', 'mahasiswa')
-                ->inRandomOrder()
-                ->value('id') ?? User::factory()->create(['role' => 'mahasiswa'])->id,
-            'file_path' => 'submissions/' . fake()->uuid() . '.pdf',
+            'assignment_id' => Assignment::factory(),
+            'user_id' => User::factory()->state(['role' => 'mahasiswa']),
+            'file_path' => 'submissions/'.fake()->uuid().'.pdf',
             'original_name' => 'tugas-praktikum.pdf',
             'file_size' => fake()->numberBetween(120000, 3500000),
             'note' => fake()->randomElement($notes),

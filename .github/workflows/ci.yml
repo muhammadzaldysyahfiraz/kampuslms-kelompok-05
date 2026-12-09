@@ -2,7 +2,7 @@ name: CI KampusLMS
 
 on:
   push:
-    branches: [ main, dev, feat/* ]
+    branches: [ main, dev, feat/*, fix/*, refactor/* ]
   pull_request:
     branches: [ main ]
 
@@ -60,6 +60,9 @@ jobs:
 
       - name: Verify Reversible Migrations (migrate:refresh)
         run: php artisan migrate:refresh --force
+
+      - name: Check Code Formatting (Laravel Pint)
+        run: ./vendor/bin/pint --test
 
       - name: Run Tests
         run: php artisan test

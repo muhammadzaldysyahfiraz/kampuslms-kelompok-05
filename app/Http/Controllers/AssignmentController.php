@@ -97,6 +97,9 @@ class AssignmentController extends Controller
         $mySubmission = $request->user()->role === 'mahasiswa'
             ? $assignment->submissions()->where('user_id', $request->user()->id)->with('grade')->first()
             : null;
+        $isEnrolled = $request->user()->role === 'mahasiswa'
+            ? $assignment->course->hasStudent($request->user())
+            : false;
         $submittedCount = $assignment->submissions_count;
 
         $submissions = collect();
@@ -115,6 +118,7 @@ class AssignmentController extends Controller
             'assignment' => $assignment,
             'course' => $assignment->course,
             'mySubmission' => $mySubmission,
+            'isEnrolled' => $isEnrolled,
             'submittedCount' => $submittedCount,
             'submissions' => $submissions,
             'enrolledStudents' => $enrolledStudents,
@@ -188,7 +192,7 @@ class AssignmentController extends Controller
         $user = $request->user();
         abort_unless($user, 401);
         abort_unless((int) $assignment->course_id === (int) $course->id, 404);
-        abort_unless($user->role !== 'dosen' || (int) $course->lecturer_id === (int) $user->id, 403);
+        Gate::authorize('view', $assignment);
         abort_if($user->role === 'mahasiswa' && $assignment->status !== 'published', 404);
 
         if ($request->expectsJson()) {
@@ -198,6 +202,9 @@ class AssignmentController extends Controller
         $mySubmission = $user->role === 'mahasiswa'
             ? $assignment->submissions()->where('user_id', $user->id)->with('grade')->first()
             : null;
+        $isEnrolled = $user->role === 'mahasiswa'
+            ? $course->hasStudent($user)
+            : false;
         $submittedCount = $assignment->submissions()->count();
         $course->loadCount('students');
 
@@ -217,6 +224,7 @@ class AssignmentController extends Controller
             'assignment' => $assignment,
             'course' => $course,
             'mySubmission' => $mySubmission,
+            'isEnrolled' => $isEnrolled,
             'submittedCount' => $submittedCount,
             'submissions' => $submissions,
             'enrolledStudents' => $enrolledStudents,

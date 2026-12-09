@@ -2,9 +2,11 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 class Material extends Model
 {
@@ -31,9 +33,12 @@ class Material extends Model
 
     protected static function booted(): void
     {
-        static::deleting(function (Material $material) {
+        static::deleted(function (Material $material) {
             if ($material->file_path) {
-                \Illuminate\Support\Facades\Storage::disk('local')->delete($material->file_path);
+                $path = $material->file_path;
+                DB::afterCommit(function () use ($path) {
+                    Storage::disk('local')->delete($path);
+                });
             }
         });
     }

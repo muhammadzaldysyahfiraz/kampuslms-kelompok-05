@@ -11,7 +11,7 @@ Platform Learning Management System (LMS) berbasis web untuk mendukung alur perk
 
 ## Anggota & Pembagian Kerja
 
-Tabel di bawah mencerminkan pembagian tanggung jawab nyata dan selaras dengan riwayat commit pada repositori (`main` per commit `5307b79`):
+Tabel di bawah mencerminkan pembagian tanggung jawab nyata dan selaras dengan riwayat commit pada repositori (`main` per commit `7a78a09`):
 
 | No | Nama Anggota | NIM | Peran | Bagian yang Dikerjakan | Akun GitHub |
 |:--:|:---|:---:|:---|:---|:---|
@@ -27,13 +27,13 @@ Hasil verifikasi langsung dari `git shortlog -sne --no-merges HEAD` dan `git sho
 
 | Nama Anggota | Identitas / Alias di `git shortlog` | Commit Non-Merge | Total Commit (termasuk Merge) |
 |:---|:---|:---:|:---:|
-| **Muhammad Rifa Al Rizqul Aulia** (`10241050`) | `rifarizqul-itk` (44 + 21), `Muhammad Rifa Al Rizqul Aulia` (merge PR) | **65** | **102** |
-| **Muhammad Yuspa Ardiansyah** (`10241052`) | `ardiansyah24` (28), `Muhammad Yuspa Ardiansyah` (merge PR) | **28** | **53** |
-| **Nova Reskianti** (`10241058`) | `NovaRes06` (20), `NOVA RESKIANTI` (merge PR) | **20** | **37** |
-| **Muhammad Zaldy Syah Firaz** (`10241054`) | `Muhammad Zaldy Syah Firaz` (19), `unknown <10241054@student.itk.ac.id>` (1) | **20** | **35** |
-| **Muhammad Farin Murtadho Syafiq** (`10241046`) | `muhammadfarin18` (5), `BerserkerGats <farin.raihan@gmail.com>` (3), `Muhammad Farin Murtadho Syafiq` (merge PR) | **8** | **19** |
+| **Muhammad Rifa Al Rizqul Aulia** (`10241050`) | `rifarizqul-itk`, `Muhammad Rifa Al Rizqul Aulia` (merge PR) | **69** | **106** |
+| **Muhammad Yuspa Ardiansyah** (`10241052`) | `ardiansyah24`, `Muhammad Yuspa Ardiansyah` (merge PR) | **28** | **56** |
+| **Nova Reskianti** (`10241058`) | `NovaRes06`, `NOVA RESKIANTI` (merge PR) | **22** | **39** |
+| **Muhammad Zaldy Syah Firaz** (`10241054`) | `Muhammad Zaldy Syah Firaz`, `unknown <10241054@student.itk.ac.id>` | **20** | **36** |
+| **Muhammad Farin Murtadho Syafiq** (`10241046`) | `muhammadfarin18`, `BerserkerGats <farin.raihan@gmail.com>`, `Muhammad Farin Murtadho Syafiq` (merge PR) | **20** | **32** |
 | *Otomatis (Bot GitHub)* | `copilot-swe-agent[bot]` (1) | **1** | **1** |
-| **Total Repositori** | | **142** | **247** |
+| **Total Repositori** | | **160** | **270** |
 
 ---
 
@@ -58,7 +58,7 @@ Hasil verifikasi langsung dari `git shortlog -sne --no-merges HEAD` dan `git sho
   - Menambahkan 2 tabel baru di luar skema inti (`learning_resources` dan `learning_resource_reads` dengan constraint unik `(learning_resource_id, user_id)`), tanpa mengubah tabel atau kolom skema inti.
   - Admin dan dosen pengampu dapat mengkurasi referensi tambahan (kategori *Artikel*, *Video*, *Dokumentasi*, *Buku / E-Book*, *Lainnya*) pada halaman detail mata kuliah dengan validasi skema URL `http`/`https` (anti-XSS) serta melihat jumlah mahasiswa yang telah membacanya.
   - Mahasiswa terdaftar dapat menandai/membatalkan status **"Sudah Dibaca"** per sumber belajar lengkap dengan indikator progres baca (`X/Y Dibaca`), dilindungi otorisasi sisi server anti-IDOR (`LearningResourcePolicy`).
-- **Pendukung Tambahan:** REST API v1 berbasis Laravel Sanctum (`/api/v1/*`, dokumentasi di [`docs/api.md`](docs/api.md)) serta halaman error kustom lengkap (`403`, `404`, `419`, `500` *standalone*).
+- **Pendukung Tambahan:** REST API v1 berbasis Laravel Sanctum (`/api/v1/*`, dokumentasi di [`docs/api.md`](docs/api.md)) serta halaman error kustom lengkap (`403`, `404`, `419`, `500`, `503` *standalone*).
 
 ---
 
@@ -67,10 +67,10 @@ Hasil verifikasi langsung dari `git shortlog -sne --no-merges HEAD` dan `git sho
 | Lapisan | Teknologi |
 |:---|:---|
 | **Backend** | PHP `^8.4.1`, Laravel 12, Laravel Sanctum |
-| **Database** | MySQL 8.x (lokal & produksi Railway), SQLite `:memory:` (test & CI) |
+| **Database** | MySQL 8.x / MariaDB (lokal & produksi Hostinger), SQLite `:memory:` (test & CI) |
 | **Frontend** | Blade Components (`<x-layout>`), Tailwind CSS v4, Vite |
-| **Asinkron & Antrean** | Laravel Queue (`QUEUE_CONNECTION=database`), Supervisor (2 worker produksi) |
-| **Deployment & CI** | Docker multi-stage (Node 20 + PHP 8.4 Apache), Railway (HTTPS), GitHub Actions |
+| **Asinkron & Antrean** | Laravel Queue (`QUEUE_CONNECTION=database`), Cron/Supervisor worker produksi |
+| **Deployment & CI** | Hostinger Unlimited Web Hosting (HTTPS aktif), Docker multi-stage (portabel), GitHub Actions |
 | **Kualitas Kode** | PHPUnit (`php artisan test`), Laravel Pint (`./vendor/bin/pint`) |
 
 ---

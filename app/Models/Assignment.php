@@ -2,11 +2,13 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 class Assignment extends Model
 {
@@ -32,12 +34,14 @@ class Assignment extends Model
 
     protected static function booted(): void
     {
-        // Hapus berkas fisik seluruh submission sebelum cascadeOnDelete di database menghapus barisnya (Minggu 9).
+        // Kumpulkan jalur berkas submission sebelum cascadeOnDelete, lalu hapus fisik setelah DB commit.
         static::deleting(function (Assignment $assignment) {
-            foreach ($assignment->submissions()->get() as $submission) {
-                if ($submission->file_path) {
-                    \Illuminate\Support\Facades\Storage::disk('local')->delete($submission->file_path);
-                }
+            $paths = $assignment->submissions()->whereNotNull('file_path')->pluck('file_path')->all();
+
+            if (! empty($paths)) {
+                DB::afterCommit(function () use ($paths) {
+                    Storage::disk('local')->delete($paths);
+                });
             }
         });
     }

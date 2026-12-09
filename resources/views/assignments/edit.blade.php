@@ -138,13 +138,14 @@
                 {{-- Instruksi --}}
                 <div>
                     <label for="instructions" class="block text-sm font-semibold text-slate-800 mb-1.5">
-                        Instruksi Tugas
+                        Instruksi Tugas <span class="text-rose-600">*</span>
                     </label>
                     <textarea
                         id="instructions"
                         name="instructions"
                         rows="6"
-                        class="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 ring-focus transition-shadow focus:border-sky-600 focus:ring-sky-600 resize-y"
+                        required
+                        class="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 transition-shadow focus:border-sky-600 focus:ring-sky-600 resize-y"
                     >{{ old('instructions', $assignment->instructions) }}</textarea>
                     @error('instructions')
                         <p class="mt-1.5 text-xs text-rose-700 font-medium flex items-center gap-1">
@@ -169,7 +170,7 @@
                     class="btn-primary text-xs w-full sm:w-auto inline-flex items-center justify-center gap-2"
                 >
                     <svg class="w-4 h-4" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487 1.682 19.07a1.75 1.75 0 0 0 1.588 3.07h14.768a1.75 1.75 0 0 0 1.588-3.07l-5.015-13.52A1.75 1.75 0 0 0 6.92 4.487H5a1.75 1.75 0 0 0-1-.43M15 11.25h3m-3 0-3 3m3-3 3 3" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
                     </svg>
                     Simpan Perubahan
                 </button>

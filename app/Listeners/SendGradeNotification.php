@@ -13,6 +13,8 @@ class SendGradeNotification implements ShouldQueue
 {
     use InteractsWithQueue;
 
+    public bool $deleteWhenMissingModels = true;
+
     public int $tries = 3;
 
     public int $backoff = 10;

@@ -49,7 +49,7 @@
                         {{ $material->type === 'file' ? 'Berkas Unduhan' : 'Tautan Eksternal' }}
                     </span>
                     <span class="text-xs text-slate-500 font-mono">
-                        {{ $material->created_at->format('d M Y, H:i') }}
+                        {{ $material->created_at->translatedFormat('d M Y, H:i') }}
                     </span>
                 </div>
 
@@ -148,7 +148,7 @@
                     </div>
                     <div class="flex justify-between gap-2">
                         <dt class="text-slate-500 font-normal">Waktu Terbit</dt>
-                        <dd class="text-slate-900 font-mono text-right">{{ $material->created_at->format('d M Y, H:i') }}</dd>
+                        <dd class="text-slate-900 font-mono text-right">{{ $material->created_at->translatedFormat('d M Y, H:i') }}</dd>
                     </div>
                 </dl>
             </div>

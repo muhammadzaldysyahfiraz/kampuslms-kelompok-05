@@ -2,10 +2,12 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 class Submission extends Model
 {
@@ -30,9 +32,12 @@ class Submission extends Model
 
     protected static function booted(): void
     {
-        static::deleting(function (Submission $submission) {
+        static::deleted(function (Submission $submission) {
             if ($submission->file_path) {
-                \Illuminate\Support\Facades\Storage::disk('local')->delete($submission->file_path);
+                $path = $submission->file_path;
+                DB::afterCommit(function () use ($path) {
+                    Storage::disk('local')->delete($path);
+                });
             }
         });
     }

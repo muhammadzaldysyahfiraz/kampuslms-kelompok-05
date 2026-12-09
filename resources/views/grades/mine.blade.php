@@ -122,7 +122,7 @@
                     <span class="text-xs font-bold uppercase tracking-wider font-mono">Tugas Dinilai</span>
                     <div class="w-7 h-7 rounded-md bg-amber-50 text-amber-700 flex items-center justify-center">
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
                         </svg>
                     </div>
                 </div>
@@ -199,7 +199,7 @@
 
                     <div class="flex items-center gap-3 sm:gap-4 shrink-0">
                         <div class="text-right">
-                            <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 block">Rata-rata Kelas Ini</span>
+                            <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 block">Rata-rata Nilai Anda</span>
                             @if ($group->average_score !== null)
                                 <span class="tabular-nums font-mono text-xl font-bold text-slate-900">
                                     {{ number_format($group->average_score, 1) }}
@@ -242,11 +242,11 @@
 
                                         <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1 text-xs text-slate-500 font-mono">
                                             <span>
-                                                Batas Waktu: <strong class="text-slate-700 font-semibold">{{ $assignment->due_at?->format('d M Y, H:i') ?? '-' }}</strong>
+                                                Batas Waktu: <strong class="text-slate-700 font-semibold">{{ $assignment->due_at?->translatedFormat('d M Y, H:i') ?? '-' }}</strong>
                                             </span>
                                             <span class="text-slate-300">·</span>
                                             <span>
-                                                Dikumpulkan: <strong class="text-slate-700 font-semibold">{{ $sub->submitted_at?->format('d M Y, H:i') ?? '-' }}</strong>
+                                                Dikumpulkan: <strong class="text-slate-700 font-semibold">{{ $sub->submitted_at?->translatedFormat('d M Y, H:i') ?? '-' }}</strong>
                                             </span>
                                         </div>
                                     </div>
@@ -287,7 +287,7 @@
                                                 <span>Umpan Balik Dosen ({{ $grade->grader->name ?? 'Dosen Pengampu' }}):</span>
                                             </div>
                                             @if ($grade->graded_at)
-                                                <span>{{ $grade->graded_at->format('d M Y, H:i') }}</span>
+                                                <span>{{ $grade->graded_at->translatedFormat('d M Y, H:i') }}</span>
                                             @endif
                                         </div>
                                         <p class="text-slate-800 leading-relaxed font-normal whitespace-pre-line pl-5 italic break-words [overflow-wrap:anywhere]">

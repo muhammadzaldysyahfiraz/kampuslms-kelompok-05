@@ -24,10 +24,10 @@ class GradePolicy
         // Catatan kelompok: tidak ada kolom "dipublikasikan" di tabel grades,
         // jadi nilai yang sudah ada dapat dilihat mahasiswa pemiliknya.
         return match ($user->role) {
-            'admin'     => true,
-            'dosen'     => $grade->submission->assignment->course->isTaughtBy($user),
+            'admin' => true,
+            'dosen' => $grade->submission->assignment->course->isTaughtBy($user),
             'mahasiswa' => $grade->submission->user_id === $user->id,
-            default     => false,
+            default => false,
         };
     }
 

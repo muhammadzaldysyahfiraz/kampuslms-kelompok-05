@@ -21,10 +21,10 @@ return new class extends Migration
 
             $table->string('title');
             $table->text('description')->nullable();
-            
+
             $table->enum('type', [
                 'file',
-                'link'
+                'link',
             ]);
 
             $table->string('file_path')->nullable();

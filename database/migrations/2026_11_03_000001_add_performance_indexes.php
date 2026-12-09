@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-     /**
+    /**
      * Menambahkan indeks B-Tree pada beberapa kolom yang sering digunakan
      * dalam proses pencarian dan penyaringan data di aplikasi KampusLMS.
      * Indeks ini membantu database menemukan data dengan lebih cepat
@@ -29,7 +29,7 @@ return new class extends Migration
         // 3. Mempercepat pencarian pengumpulan tugas milik mahasiswa
         // Indeks ini membantu ketika sistem menampilkan riwayat pengumpulan
         // tugas berdasarkan ID pengguna.
-        // 
+        //
         // Catatan:
         // Tabel submissions sudah memiliki indeks gabungan dari kolom
         // assignment_id dan user_id. Namun, karena assignment_id berada

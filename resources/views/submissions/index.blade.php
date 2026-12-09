@@ -69,7 +69,7 @@
                             </td>
 
                             <td class="px-5 py-3.5 font-mono text-[11px] text-slate-600">
-                                {{ $sub->submitted_at?->format('d M Y, H:i') ?? $sub->created_at->format('d M Y, H:i') }}
+                                {{ $sub->submitted_at?->translatedFormat('d M Y, H:i') ?? $sub->created_at->translatedFormat('d M Y, H:i') }}
                                 @if ($sub->is_late)
                                     <span class="block text-[10px] text-rose-700 font-semibold mt-0.5">Terlambat</span>
                                 @endif
@@ -130,7 +130,7 @@
     </div>
 
     @if ($submissions->hasPages())
-        <div class="mt-6 flex justify-center">
+        <div class="mt-6">
             {{ $submissions->links() }}
         </div>
     @endif

@@ -4,30 +4,31 @@ namespace Database\Seeders;
 
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
 
 class UserSeeder extends Seeder
 {
     /**
      * Jalankan seeder pengguna (Admin, Dosen, Mahasiswa).
      *
-     * Refaktor M13 (Modularisasi & Bebas Faker):
-     * Memisahkan inisialisasi akun dari DatabaseSeeder utama agar sesuai prinsip
-     * Single Responsibility. Data statis menjaga kompatibilitas dengan test-authz.sh
-     * dan lingkungan produksi (--no-dev).
+     * Di lingkungan produksi, akun non-demo otomatis diberi kata sandi acak kuat
+     * agar tidak ada akun selain akun demo yang memakai kata sandi default.
      */
     public function run(): void
     {
+        $isProduction = app()->isProduction();
+
         /*
         |--------------------------------------------------------------------------
         | 1. ADMIN (1 PENGGUNA)
         |--------------------------------------------------------------------------
         */
-        $admin = new User();
+        $admin = new User;
         $admin->name = 'Admin KampusLMS';
         $admin->email = 'admin@kampuslms.test';
         $admin->nim_nip = 'ADM001';
         $admin->role = 'admin';
-        $admin->password = 'password';
+        $admin->password = $isProduction ? Str::password(24) : 'password';
         $admin->email_verified_at = now();
         $admin->save();
 
@@ -43,12 +44,12 @@ class UserSeeder extends Seeder
         ];
 
         foreach ($dosenNames as $dosenData) {
-            $d = new User();
+            $d = new User;
             $d->name = $dosenData['name'];
             $d->email = $dosenData['email'];
             $d->nim_nip = $dosenData['nim_nip'];
             $d->role = 'dosen';
-            $d->password = 'password';
+            $d->password = $isProduction ? Str::password(24) : 'password';
             $d->email_verified_at = now();
             $d->save();
         }
@@ -92,12 +93,12 @@ class UserSeeder extends Seeder
         ];
 
         foreach ($mahasiswaNames as $mhsData) {
-            $m = new User();
+            $m = new User;
             $m->name = $mhsData['name'];
             $m->email = $mhsData['email'];
             $m->nim_nip = $mhsData['nim_nip'];
             $m->role = 'mahasiswa';
-            $m->password = 'password';
+            $m->password = $isProduction ? Str::password(24) : 'password';
             $m->email_verified_at = now();
             $m->save();
         }

@@ -37,7 +37,7 @@
                     Edit Tugas
                 </a>
                 @can('delete', $assignment)
-                    <form action="{{ route('assignments.destroy', $assignment) }}" method="POST" onsubmit="return confirm({{ \Illuminate\Support\Js::from('Apakah Anda yakin ingin menghapus tugas ' . $assignment->title . '?') }})">
+                    <form action="{{ route('assignments.destroy', $assignment) }}" method="POST" data-confirm="{{ 'Apakah Anda yakin ingin menghapus tugas ' . $assignment->title . '?' }}" data-confirm-title="Konfirmasi Penghapusan">
                         @csrf
                         @method('DELETE')
                         <button type="submit" class="btn-danger-soft text-xs py-2 px-3">Hapus Tugas</button>
@@ -71,7 +71,7 @@
                             <svg class="w-3.5 h-3.5 text-slate-600" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                             </svg>
-                            Tenggat: {{ $assignment->due_at->format('d M Y, H:i') }}
+                            Tenggat: {{ $assignment->due_at->translatedFormat('d M Y, H:i') }}
                         </span>
                         <span class="inline-flex items-center gap-1.5 text-xs font-semibold rounded-md border border-slate-200 bg-slate-100 text-slate-900 px-2.5 py-1.5 font-mono">
                             <svg class="w-3.5 h-3.5 text-slate-600" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
@@ -105,11 +105,11 @@
             @auth
                 @if (auth()->user()->role === 'mahasiswa')
                     @php
-                        $user = auth()->user();
-                        $isEnrolled = $isEnrolled ?? ($assignment->course->relationLoaded('students') ? $assignment->course->students->contains('id', $user->id) : $assignment->course->hasStudent($user));
-                        $submission = $mySubmission ?? ($assignment->relationLoaded('submissions') ? $assignment->submissions->firstWhere('user_id', $user->id) : $assignment->submissions()->where('user_id', $user->id)->first());
+                        $isEnrolled = $isEnrolled ?? false;
+                        $submission = $mySubmission ?? null;
                         $isPastDue = now()->gt($assignment->due_at);
-                        $canSubmit = $isEnrolled && (! $isPastDue || $assignment->allow_late);
+                        $isGraded = $submission?->grade !== null;
+                        $canSubmit = $isEnrolled && ! $isGraded && (! $isPastDue || $assignment->allow_late);
                     @endphp
 
                     <div class="lms-card p-6 space-y-6">
@@ -148,7 +148,7 @@
                                             <p class="text-sm font-bold text-slate-900 break-all mt-0.5" title="{{ $submission->original_name }}">{{ $submission->original_name }}</p>
                                             <p class="text-[11px] text-slate-600 font-mono mt-0.5">
                                                 {{ $submission->file_size ? \Illuminate\Support\Number::fileSize($submission->file_size) : '-' }} ·
-                                                Diserahkan {{ $submission->submitted_at?->format('d M Y, H:i') ?? $submission->created_at->format('d M Y, H:i') }}
+                                                Diserahkan {{ $submission->submitted_at?->translatedFormat('d M Y, H:i') ?? $submission->created_at->translatedFormat('d M Y, H:i') }}
                                             </p>
                                         </div>
                                     </div>
@@ -197,12 +197,19 @@
                             <div class="p-4 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-800">
                                 Anda tidak terdaftar sebagai peserta pada mata kuliah ini, sehingga tidak dapat mengumpulkan tugas.
                             </div>
-                        @elseif ($isPastDue && ! $assignment->allow_late && ! $submission)
+                        @elseif ($isGraded)
+                            <div class="p-4 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-700 flex items-center gap-2">
+                                <svg class="w-4 h-4 text-emerald-700 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                                </svg>
+                                <span>Tugas ini telah dinilai oleh dosen pengampu, sehingga berkas pengumpulan dikunci dan tidak dapat diubah lagi.</span>
+                            </div>
+                        @elseif (! $canSubmit)
                             <div class="p-4 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-800 flex items-center gap-2">
-                                <svg class="w-4 h-4 text-rose-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <svg class="w-4 h-4 text-rose-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                                 </svg>
-                                <span>Batas waktu pengumpulan tugas ini telah berakhir pada <strong>{{ $assignment->due_at->format('d M Y, H:i') }}</strong> dan pengajar tidak mengizinkan pengumpulan terlambat.</span>
+                                <span>Batas waktu pengumpulan tugas ini telah berakhir pada <strong>{{ $assignment->due_at->translatedFormat('d M Y, H:i') }}</strong> dan pengajar tidak mengizinkan pengumpulan terlambat.</span>
                             </div>
                         @else
                             <div class="border-t border-slate-100 pt-5">
@@ -469,11 +476,11 @@
                 <div class="mt-5 pt-4 border-t border-slate-100 text-[11px] text-slate-500 space-y-1.5">
                     <div class="flex justify-between">
                         <span>Diterbitkan</span>
-                        <span class="font-mono text-slate-700">{{ $assignment->created_at->format('d M Y, H:i') }}</span>
+                        <span class="font-mono text-slate-700">{{ $assignment->created_at->translatedFormat('d M Y, H:i') }}</span>
                     </div>
                     <div class="flex justify-between">
                         <span>Terakhir diubah</span>
-                        <span class="font-mono text-slate-700">{{ $assignment->updated_at->format('d M Y, H:i') }}</span>
+                        <span class="font-mono text-slate-700">{{ $assignment->updated_at->translatedFormat('d M Y, H:i') }}</span>
                     </div>
                 </div>
             </div>

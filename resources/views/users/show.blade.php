@@ -17,7 +17,7 @@
                 <span>Edit Profil</span>
             </a>
 
-            <form action="{{ route('users.destroy', $user) }}" method="POST" onsubmit="return confirm({{ \Illuminate\Support\Js::from('Apakah Anda yakin ingin menghapus pengguna ' . $user->name . '?') }})" class="inline">
+            <form action="{{ route('users.destroy', $user) }}" method="POST" data-confirm="{{ 'Apakah Anda yakin ingin menghapus pengguna ' . $user->name . '?' }}" data-confirm-title="Konfirmasi Penghapusan" class="inline">
                 @csrf
                 @method('DELETE')
                 <button type="submit" class="btn-danger-soft text-xs py-2 px-3" aria-label="Hapus akun pengguna {{ $user->name }}">
@@ -64,14 +64,14 @@
                 <div>
                     <dt class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Status Verifikasi Email</dt>
                     <dd class="text-sm font-semibold text-slate-900">
-                        {{ $user->email_verified_at ? 'Terverifikasi (' . $user->email_verified_at->format('d M Y') . ')' : 'Belum Diverifikasi' }}
+                        {{ $user->email_verified_at ? 'Terverifikasi (' . $user->email_verified_at->translatedFormat('d M Y') . ')' : 'Belum Diverifikasi' }}
                     </dd>
                 </div>
 
                 <div>
                     <dt class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Terdaftar Sejak</dt>
                     <dd class="text-sm font-mono text-slate-900">
-                        {{ $user->created_at->format('d F Y, H:i') }}
+                        {{ $user->created_at->translatedFormat('d F Y, H:i') }}
                     </dd>
                 </div>
             </dl>

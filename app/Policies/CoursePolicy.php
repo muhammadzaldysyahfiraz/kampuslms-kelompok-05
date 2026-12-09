@@ -17,10 +17,10 @@ class CoursePolicy
     public function view(User $user, Course $course): Response
     {
         $allowed = match ($user->role) {
-            'admin'     => true,
-            'dosen'     => $course->isTaughtBy($user),
+            'admin' => true,
+            'dosen' => $course->isTaughtBy($user),
             'mahasiswa' => $course->hasStudent($user),
-            default     => false,
+            default => false,
         };
 
         return $allowed

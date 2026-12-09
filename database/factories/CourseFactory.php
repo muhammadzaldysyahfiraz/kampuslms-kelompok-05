@@ -2,11 +2,12 @@
 
 namespace Database\Factories;
 
+use App\Models\Course;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Course>
+ * @extends Factory<Course>
  */
 class CourseFactory extends Factory
 {
@@ -38,7 +39,7 @@ class CourseFactory extends Factory
         $selected = fake()->randomElement($courses);
 
         return [
-            'code' => 'SI' . fake()->unique()->numerify('#######'),
+            'code' => 'SI'.fake()->unique()->numerify('#######'),
             'name' => $selected['name'],
             'description' => $selected['description'],
             'sks' => fake()->numberBetween(2, 4),

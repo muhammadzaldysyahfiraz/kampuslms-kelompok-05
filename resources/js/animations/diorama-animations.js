@@ -294,6 +294,8 @@ function initTactileFeedback() {
  * Targets: #email, #password, and backdrop heroes (.hero-diorama .hero-art)
  */
 function initFocusLeanIn() {
+  if (!document.querySelector('#notion-campus-backdrop[data-scene="auth"]')) return;
+
   const inputs = document.querySelectorAll('#email, #password');
   const authHeroes = document.querySelectorAll('.hero-diorama .hero-art');
 

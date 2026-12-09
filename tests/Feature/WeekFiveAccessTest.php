@@ -191,13 +191,19 @@ class WeekFiveAccessTest extends TestCase
     {
         $lecturer = $this->userWithRole('dosen');
         $student = $this->userWithRole('mahasiswa');
+        $unenrolledStudent = $this->userWithRole('mahasiswa');
         $courseA = $this->courseFor($lecturer);
         $courseB = $this->courseFor($lecturer);
+        $courseB->students()->attach($student->id, ['enrolled_at' => now()]);
         $assignmentB = $this->assignmentFor($courseB, $lecturer);
 
         $this->actingAs($student)
             ->getJson("/courses/{$courseA->id}/assignments/{$assignmentB->id}")
             ->assertNotFound();
+
+        $this->actingAs($unenrolledStudent)
+            ->getJson("/courses/{$courseB->id}/assignments/{$assignmentB->id}")
+            ->assertForbidden();
 
         $this->actingAs($student)
             ->getJson("/courses/{$courseB->id}/assignments/{$assignmentB->id}")

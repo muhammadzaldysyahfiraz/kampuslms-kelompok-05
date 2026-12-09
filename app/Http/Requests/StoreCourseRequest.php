@@ -1,15 +1,18 @@
-<?php // Menandai bahwa file ini menggunakan PHP.
+<?php
+
+// Menandai bahwa file ini menggunakan PHP.
 
 namespace App\Http\Requests; // Menentukan namespace tempat class request ini berada.
 
-use Illuminate\Foundation\Http\FormRequest; // Mengimpor class FormRequest Laravel untuk membuat validasi terpisah.
+use App\Models\Course; // Mengimpor class FormRequest Laravel untuk membuat validasi terpisah.
+use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
 class StoreCourseRequest extends FormRequest // Membuat request khusus untuk proses STORE/tambah mata kuliah.
 {
     public function authorize(): bool // Menentukan apakah request ini diizinkan masuk ke proses validasi.
     {
-        return $this->user()?->can('create', \App\Models\Course::class) ?? false;
+        return $this->user()?->can('create', Course::class) ?? false;
     }
 
     public function rules(): array // Menentukan aturan validasi untuk data yang dikirim.

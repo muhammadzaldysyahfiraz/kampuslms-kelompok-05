@@ -2,10 +2,10 @@
 
 namespace Database\Seeders;
 
-use App\Models\Assignment;
 use App\Models\Course;
 use App\Models\Material;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Storage;
 
 class AssignmentSeeder extends Seeder
 {
@@ -235,15 +235,22 @@ class AssignmentSeeder extends Seeder
 
         foreach ($courses as $index => $course) {
             foreach ($materialsBlueprint[$index] as $mIndex => $mData) {
-                $material = new Material();
+                $filePath = 'materials/pertemuan-'.($mIndex + 1)."-{$course->code}.pdf";
+                $pdfContent = "%PDF-1.4\n1 0 obj<< /Type /Catalog /Pages 2 0 R >>endobj\n2 0 obj<< /Type /Pages /Kids [3 0 R] /Count 1 >>endobj\n3 0 obj<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R >>endobj\n4 0 obj<< /Length 44 >>stream\nBT /F1 12 Tf 72 720 Td (KampusLMS Material) Tj ET\nendstream endobj\nxref\n0 5\n0000000000 65535 f \n0000000009 00000 n \n0000000058 00000 n \n0000000115 00000 n \n0000000202 00000 n \ntrailer<< /Size 5 /Root 1 0 R >>\nstartxref\n296\n%%EOF\n";
+
+                if (! app()->runningUnitTests()) {
+                    Storage::disk('local')->put($filePath, $pdfContent);
+                }
+
+                $material = new Material;
                 $material->course_id = $course->id;
                 $material->uploaded_by = $course->lecturer_id;
                 $material->title = $mData['title'];
                 $material->description = $mData['description'];
                 $material->type = 'file';
-                $material->file_path = "materials/pertemuan-" . ($mIndex + 1) . "-{$course->code}.pdf";
-                $material->original_name = "pertemuan-" . ($mIndex + 1) . "-{$course->code}.pdf";
-                $material->file_size = random_int(350000, 1850000);
+                $material->file_path = $filePath;
+                $material->original_name = 'pertemuan-'.($mIndex + 1)."-{$course->code}.pdf";
+                $material->file_size = strlen($pdfContent);
                 $material->mime_type = 'application/pdf';
                 $material->external_url = null;
                 $material->save();

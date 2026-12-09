@@ -30,7 +30,7 @@ return new class extends Migration
 
             $table->enum('status', [
                 'draft',
-                'published'
+                'published',
             ])->default('draft');
 
             $table->timestamps();

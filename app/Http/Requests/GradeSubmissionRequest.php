@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Grade;
 use Illuminate\Foundation\Http\FormRequest;
 
 class GradeSubmissionRequest extends FormRequest
@@ -9,7 +10,8 @@ class GradeSubmissionRequest extends FormRequest
     public function authorize(): bool
     {
         $submission = $this->route('submission');
-        return $submission && ($this->user()?->can('create', [\App\Models\Grade::class, $submission]) ?? false);
+
+        return $submission && ($this->user()?->can('create', [Grade::class, $submission]) ?? false);
     }
 
     protected function failedAuthorization(): void
@@ -22,7 +24,7 @@ class GradeSubmissionRequest extends FormRequest
         $maxScore = $this->route('submission')->assignment->max_score;
 
         return [
-            'score'    => ['required', 'numeric', 'min:0', "max:{$maxScore}"],
+            'score' => ['required', 'numeric', 'min:0', "max:{$maxScore}"],
             'feedback' => ['nullable', 'string', 'max:2000'],
         ];
     }

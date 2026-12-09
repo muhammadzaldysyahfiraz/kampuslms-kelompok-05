@@ -11,7 +11,7 @@ Platform Learning Management System (LMS) berbasis web untuk mendukung alur perk
 
 ## Anggota & Pembagian Kerja
 
-Tabel di bawah mencerminkan pembagian tanggung jawab nyata dan selaras dengan riwayat commit pada repositori (`main` per commit `7a78a09`):
+Tabel di bawah mencerminkan pembagian tanggung jawab nyata dan selaras dengan riwayat commit pada repositori (`main` per commit `22aed0a`):
 
 | No | Nama Anggota | NIM | Peran | Bagian yang Dikerjakan | Akun GitHub |
 |:--:|:---|:---:|:---|:---|:---|
@@ -27,13 +27,13 @@ Hasil verifikasi langsung dari `git shortlog -sne --no-merges HEAD` dan `git sho
 
 | Nama Anggota | Identitas / Alias di `git shortlog` | Commit Non-Merge | Total Commit (termasuk Merge) |
 |:---|:---|:---:|:---:|
-| **Muhammad Rifa Al Rizqul Aulia** (`10241050`) | `rifarizqul-itk`, `Muhammad Rifa Al Rizqul Aulia` (merge PR) | **69** | **106** |
-| **Muhammad Yuspa Ardiansyah** (`10241052`) | `ardiansyah24`, `Muhammad Yuspa Ardiansyah` (merge PR) | **28** | **56** |
-| **Nova Reskianti** (`10241058`) | `NovaRes06`, `NOVA RESKIANTI` (merge PR) | **22** | **39** |
-| **Muhammad Zaldy Syah Firaz** (`10241054`) | `Muhammad Zaldy Syah Firaz`, `unknown <10241054@student.itk.ac.id>` | **20** | **36** |
-| **Muhammad Farin Murtadho Syafiq** (`10241046`) | `muhammadfarin18`, `BerserkerGats <farin.raihan@gmail.com>`, `Muhammad Farin Murtadho Syafiq` (merge PR) | **20** | **32** |
+| **Muhammad Rifa Al Rizqul Aulia** (`10241050`) | `rifarizqul-itk` (50 + 21), `Muhammad Rifa Al Rizqul Aulia` (merge PR) | **71** | **108** |
+| **Muhammad Yuspa Ardiansyah** (`10241052`) | `ardiansyah24` (28), `Muhammad Yuspa Ardiansyah` (merge PR) | **28** | **56** |
+| **Nova Reskianti** (`10241058`) | `NovaRes06` (22), `NOVA RESKIANTI` (merge PR) | **22** | **39** |
+| **Muhammad Zaldy Syah Firaz** (`10241054`) | `Muhammad Zaldy Syah Firaz` (19), `unknown <10241054@student.itk.ac.id>` (1) | **20** | **38** |
+| **Muhammad Farin Murtadho Syafiq** (`10241046`) | `muhammadfarin18` (17), `BerserkerGats <farin.raihan@gmail.com>` (3), `Muhammad Farin Murtadho Syafiq` (merge PR) | **20** | **32** |
 | *Otomatis (Bot GitHub)* | `copilot-swe-agent[bot]` (1) | **1** | **1** |
-| **Total Repositori** | | **160** | **270** |
+| **Total Repositori** | | **162** | **274** |
 
 ---
 
@@ -219,77 +219,83 @@ Proyek ini dikembangkan untuk kebutuhan akademik mata kuliah Pemrograman Web (SI
 
 ## Riwayat Detail Commit per Anggota (`git shortlog --no-merges`)
 
-Daftar lengkap seluruh commit non-merge pada branch `main` (per commit `5307b79`), dikelompokkan berdasarkan anggota kelompok:
+Daftar lengkap seluruh commit non-merge pada branch `main` (per commit `22aed0a`), dikelompokkan berdasarkan anggota kelompok:
 
-### Muhammad Rifa Al Rizqul Aulia (10241050) — 65 commit
+### Muhammad Rifa Al Rizqul Aulia (10241050) — 71 commit
 
 | No | Commit | Tanggal | Pesan Commit |
 |:--:|:---:|:---:|:---|
-| 1 | `07254ab` | 2026-12-02 | test(resources): tambah feature test fitur diferensiasi #17 dan perbarui README |
-| 2 | `8c3f54c` | 2026-12-02 | feat(resources): tambah controller, route, dan UI penanda sudah dibaca |
-| 3 | `1fbfcac` | 2026-12-02 | feat(resources): tambah skema, model, dan policy kurasi sumber belajar (#17) |
-| 4 | `cbc87ba` | 2026-12-02 | docs(w15): tambah docs/integrasi.md dan perbarui URL produksi Hostinger |
-| 5 | `0fe7d78` | 2026-12-02 | test(w15): tambah uji alur penuh 20 mahasiswa dan skenario BREAK 1 sampai 8 |
-| 6 | `b9d2cee` | 2026-12-02 | fix(config): ubah zona waktu default aplikasi ke APP_TIMEZONE Asia/Jakarta |
-| 7 | `082e756` | 2026-12-01 | docs(w15): finalisasi README dan tambah catatan latihan read minggu 15 |
-| 8 | `d69855c` | 2026-12-01 | test(w15): tambahkan feature test halaman error, empty state, dan nama file panjang |
-| 9 | `6991aed` | 2026-12-01 | fix(ui): rapikan empty state dan tata letak nama file panjang |
-| 10 | `b31fe7e` | 2026-12-01 | feat(errors): tambahkan halaman error kustom 419 dan 500 |
-| 11 | `9131ef7` | 2026-11-25 | docs(w14): lengkapi rujukan WeekFourteenCoverageTest di docs/keamanan.md |
-| 12 | `87650f2` | 2026-11-25 | test(w14): lengkapi feature test cakupan minggu 14 dan perbaiki AuditPagesTest |
-| 13 | `b541e69` | 2026-11-18 | docs(w13): catat tindak lanjut temuan peer review PR #49 pada checkpoint |
-| 14 | `0c64e22` | 2026-11-18 | fix(authz,ui): selesaikan temuan peer review PR #49 pada otorisasi rekap nilai dan navigasi layout |
-| 15 | `7641190` | 2026-11-18 | docs(w13): catat bukti peer review PR #31 Kelompok 06 di laporan Rifa |
-| 16 | `855b7aa` | 2026-11-18 | docs(w13): tambah laporan praktikum minggu 13 Rifa |
-| 17 | `45ebe61` | 2026-11-18 | docs(readme): perbaiki tautan GitHub rifarizqul-itk dan lengkapi daftar laporan minggu 13 |
-| 18 | `24ecef9` | 2026-11-18 | fix(dashboard): batasi scope antrean submission dosen dan tugas terbit mahasiswa |
-| 19 | `61de2d1` | 2026-11-11 | fix(auth): hapus kartu tombol cepat demo dari halaman login |
-| 20 | `32f9ae7` | 2026-11-11 | docs(deployment): lengkapi bukti unggah 20MB live dan simulasi BREAK 1-3 |
-| 21 | `b6e3890` | 2026-11-11 | docs(deployment): rapikan bagian uji tampilan mobile 360-430px |
-| 22 | `abd1322` | 2026-11-11 | docs(deployment): tambah hasil audit live mobile Chrome DevTools MCP |
-| 23 | `1de1d9a` | 2026-11-11 | docs(deployment): lengkapi bukti verifikasi live dan catatan kendala Railway |
-| 24 | `45c2b76` | 2026-11-11 | fix(docker): pasang ekstensi intl dan opcache untuk PHP produksi |
-| 25 | `bcdcd00` | 2026-11-10 | fix(migrations): tambah migrasi tabel sessions untuk session driver database |
-| 26 | `e826dd6` | 2026-11-10 | feat(docker): tambah multi-stage Dockerfile, uploads.ini, .dockerignore, dan entrypoint produksi |
-| 27 | `3f80e5c` | 2026-11-03 | feat(ui): optimisasi performa frontend minggu 11, blade template hygiene, dan laporan performa |
-| 28 | `5ebfde7` | 2026-10-28 | feat(ui): tambahkan pilihan status tugas, selaraskan payload notifikasi, dan dokumentasi minggu 10 |
-| 29 | `e695b3e` | 2026-10-27 | feat(ui): implementasi pusat notifikasi, lonceng realtime navbar, dan perapian kepatuhan modul |
-| 30 | `a2adee4` | 2026-10-21 | feat(ui): penyempurnaan antarmuka swiss academic, kepatuhan minggu 1-9, dan ilustrasi latar kampus opendoodles |
-| 31 | `25bae81` | 2026-10-20 | feat: selesaikan penugasan minggu 9 (unggah berkas privat, dynamic blade view, pengujian, dan dokumentasi) |
-| 32 | `e6a8bff` | 2026-10-11 | fix(seeder): selesaikan sisa konflik pembagian enrolment di DatabaseSeeder |
-| 33 | `836cc2d` | 2026-10-11 | docs(w07): tambah catatan minggu 7 rifa dan hapus placeholder screenshot minggu sebelumnya |
-| 34 | `3537161` | 2026-10-11 | chore: hapus folder sesi .freebuff dan abaikan di .gitignore |
-| 35 | `5312af2` | 2026-10-11 | feat(lms): finalisasi persiapan UTS, dashboard peran adaptif, form penilaian dosen, dan perapian repo |
-| 36 | `3b4f75a` | 2026-10-10 | fix(web): perbaiki rute 404/500, lengkapi view materi & tugas, serta tambahkan uji audit halaman |
-| 37 | `bef22d6` | 2026-10-10 | feat(auth): implement full web authentication flow, login page, and user logout |
-| 38 | `1d7a107` | 2026-10-07 | refactor(ui): remove evaluation mode role and keep 3 canonical roles |
-| 39 | `ad59338` | 2026-10-07 | fix(auth): add role to User fillable for role switching simulation |
-| 40 | `b163ef2` | 2026-10-07 | docs: remove checkpoint section from week 6 practical report |
-| 41 | `0ef9a69` | 2026-10-07 | feat: complete week 6 rest api docs, test suite, and restore role middleware |
-| 42 | `bfdf531` | 2026-09-30 | docs: add lab report for week 5 (Muhammad Rifa Al-Rizqul Aulia) |
-| 43 | `bbaffc7` | 2026-09-30 | refactor(ui): streamline course create and edit forms and optimize aria accessibility |
-| 44 | `c716d5d` | 2026-09-30 | fix(ci): add submissions.show view and restore phpunit db configuration |
-| 45 | `1913567` | 2026-09-22 | docs: add lab report for week 4 and fix UpdateCourseRequest class |
-| 46 | `4f5a266` | 2026-09-16 | feat(ui): complete design system redesign, responsive layouts, role switcher, and illustrations |
-| 47 | `1bacd8a` | 2026-09-15 | ci: add Node.js setup and npm run build to compile Vite assets |
-| 48 | `7fe5654` | 2026-09-15 | ci: add --ignore-platform-reqs to composer install in GitHub Actions workflow |
-| 49 | `c98e924` | 2026-09-15 | perf(dashboard): eliminate N+1 subquery overhead on dashboard leaderboard |
-| 50 | `a764a1d` | 2026-09-15 | refactor(ui): fix sidebar scroll stickiness, remove AI slop cards & eyebrow pills, add week 3 docs draft |
-| 51 | `a59784f` | 2026-09-15 | feat(dashboard): populate authentic reference layout with dynamic database data for Pemrograman Web |
-| 52 | `c4ba686` | 2026-09-15 | test: update ExampleTest to verify root redirect and dashboard response |
-| 53 | `ba69cd8` | 2026-09-15 | feat(dashboard): implement authentic 3-panel layout matching DESIGN_REFERENCE.pdf image_013 |
-| 54 | `e4034db` | 2026-09-15 | ci: tambahkan workflow GitHub Actions untuk validasi migrasi seeder dan keamanan .env M1 |
-| 55 | `28fc03a` | 2026-09-15 | feat(users): integrasi UserController dan views manajemen pengguna modern sesuai DESIGN.md |
-| 56 | `7836276` | 2026-09-15 | feat(ui): implementasi design system baru berbasis DESIGN.md dan perombakan master layout |
-| 57 | `a33aeb6` | 2026-09-09 | fix(controller): lengkapi key id mata kuliah dan method create pada CourseController |
-| 58 | `027d219` | 2026-09-09 | docs: lengkapi dokumentasi build minggu 2, checkpoint, dan bukti git log rifa |
-| 59 | `ca4eb03` | 2026-09-09 | feat(layout): kembangkan komponen master layout blade x-layout berstandar modern |
-| 60 | `e57a1a5` | 2026-09-04 | fix: bersihkan rute eksperimen break XSS dari routes/web.php |
-| 61 | `41d8861` | 2026-09-04 | docs: tambah catatan minggu 2 rifa dan pemisahan folder img-rifa |
-| 62 | `69c7415` | 2026-09-02 | update dikit hehe |
-| 63 | `3d8a5d2` | 2026-09-02 | update file docs |
-| 64 | `7703875` | 2026-08-30 | docs: update catatan |
-| 65 | `3473f3a` | 2026-08-30 | docs: tambah catatan minggu 1 rifa, README tentang kelompok, dan buat halaman serta rute tentang |
+| 1 | `565c546` | 2026-12-09 | test: tambah unit test kontrak keamanan model pada tests/Unit |
+| 2 | `a080768` | 2026-12-09 | refactor: siapkan codebase KampusLMS untuk wide-release UAS (keamanan, DB, UI/UX, Pint, docs) |
+| 3 | `b654209` | 2026-12-09 | docs(w14): tambah catatan praktikum minggu 14 Rifa dan lengkapi daftar docs di README |
+| 4 | `2b9b246` | 2026-12-02 | feat(ui): tambah pencarian mahasiswa pada form pendaftaran mata kuliah |
+| 5 | `ac3f534` | 2026-12-02 | docs(readme): tambah tabel rincian seluruh commit non-merge per anggota |
+| 6 | `c54c2db` | 2026-12-02 | fix(resources): ubah prefix URI ke /learning-resources agar tidak bentrok dengan folder resources |
+| 7 | `07254ab` | 2026-12-02 | test(resources): tambah feature test fitur diferensiasi #17 dan perbarui README |
+| 8 | `8c3f54c` | 2026-12-02 | feat(resources): tambah controller, route, dan UI penanda sudah dibaca |
+| 9 | `1fbfcac` | 2026-12-02 | feat(resources): tambah skema, model, dan policy kurasi sumber belajar (#17) |
+| 10 | `cbc87ba` | 2026-12-02 | docs(w15): tambah docs/integrasi.md dan perbarui URL produksi Hostinger |
+| 11 | `0fe7d78` | 2026-12-02 | test(w15): tambah uji alur penuh 20 mahasiswa dan skenario BREAK 1 sampai 8 |
+| 12 | `b9d2cee` | 2026-12-02 | fix(config): ubah zona waktu default aplikasi ke APP_TIMEZONE Asia/Jakarta |
+| 13 | `082e756` | 2026-12-01 | docs(w15): finalisasi README dan tambah catatan latihan read minggu 15 |
+| 14 | `d69855c` | 2026-12-01 | test(w15): tambahkan feature test halaman error, empty state, dan nama file panjang |
+| 15 | `6991aed` | 2026-12-01 | fix(ui): rapikan empty state dan tata letak nama file panjang |
+| 16 | `b31fe7e` | 2026-12-01 | feat(errors): tambahkan halaman error kustom 419 dan 500 |
+| 17 | `9131ef7` | 2026-11-25 | docs(w14): lengkapi rujukan WeekFourteenCoverageTest di docs/keamanan.md |
+| 18 | `87650f2` | 2026-11-25 | test(w14): lengkapi feature test cakupan minggu 14 dan perbaiki AuditPagesTest |
+| 19 | `b541e69` | 2026-11-18 | docs(w13): catat tindak lanjut temuan peer review PR #49 pada checkpoint |
+| 20 | `0c64e22` | 2026-11-18 | fix(authz,ui): selesaikan temuan peer review PR #49 pada otorisasi rekap nilai dan navigasi layout |
+| 21 | `7641190` | 2026-11-18 | docs(w13): catat bukti peer review PR #31 Kelompok 06 di laporan Rifa |
+| 22 | `855b7aa` | 2026-11-18 | docs(w13): tambah laporan praktikum minggu 13 Rifa |
+| 23 | `45ebe61` | 2026-11-18 | docs(readme): perbaiki tautan GitHub rifarizqul-itk dan lengkapi daftar laporan minggu 13 |
+| 24 | `24ecef9` | 2026-11-18 | fix(dashboard): batasi scope antrean submission dosen dan tugas terbit mahasiswa |
+| 25 | `61de2d1` | 2026-11-11 | fix(auth): hapus kartu tombol cepat demo dari halaman login |
+| 26 | `32f9ae7` | 2026-11-11 | docs(deployment): lengkapi bukti unggah 20MB live dan simulasi BREAK 1-3 |
+| 27 | `b6e3890` | 2026-11-11 | docs(deployment): rapikan bagian uji tampilan mobile 360-430px |
+| 28 | `abd1322` | 2026-11-11 | docs(deployment): tambah hasil audit live mobile Chrome DevTools MCP |
+| 29 | `1de1d9a` | 2026-11-11 | docs(deployment): lengkapi bukti verifikasi live dan catatan kendala Railway |
+| 30 | `45c2b76` | 2026-11-11 | fix(docker): pasang ekstensi intl dan opcache untuk PHP produksi |
+| 31 | `bcdcd00` | 2026-11-10 | fix(migrations): tambah migrasi tabel sessions untuk session driver database |
+| 32 | `e826dd6` | 2026-11-10 | feat(docker): tambah multi-stage Dockerfile, uploads.ini, .dockerignore, dan entrypoint produksi |
+| 33 | `3f80e5c` | 2026-11-03 | feat(ui): optimisasi performa frontend minggu 11, blade template hygiene, dan laporan performa |
+| 34 | `5ebfde7` | 2026-10-28 | feat(ui): tambahkan pilihan status tugas, selaraskan payload notifikasi, dan dokumentasi minggu 10 |
+| 35 | `e695b3e` | 2026-10-27 | feat(ui): implementasi pusat notifikasi, lonceng realtime navbar, dan perapian kepatuhan modul |
+| 36 | `a2adee4` | 2026-10-21 | feat(ui): penyempurnaan antarmuka swiss academic, kepatuhan minggu 1-9, dan ilustrasi latar kampus opendoodles |
+| 37 | `25bae81` | 2026-10-20 | feat: selesaikan penugasan minggu 9 (unggah berkas privat, dynamic blade view, pengujian, dan dokumentasi) |
+| 38 | `e6a8bff` | 2026-10-11 | fix(seeder): selesaikan sisa konflik pembagian enrolment di DatabaseSeeder |
+| 39 | `836cc2d` | 2026-10-11 | docs(w07): tambah catatan minggu 7 rifa dan hapus placeholder screenshot minggu sebelumnya |
+| 40 | `3537161` | 2026-10-11 | chore: hapus folder sesi .freebuff dan abaikan di .gitignore |
+| 41 | `5312af2` | 2026-10-11 | feat(lms): finalisasi persiapan UTS, dashboard peran adaptif, form penilaian dosen, dan perapian repo |
+| 42 | `3b4f75a` | 2026-10-10 | fix(web): perbaiki rute 404/500, lengkapi view materi & tugas, serta tambahkan uji audit halaman |
+| 43 | `bef22d6` | 2026-10-10 | feat(auth): implement full web authentication flow, login page, and user logout |
+| 44 | `1d7a107` | 2026-10-07 | refactor(ui): remove evaluation mode role and keep 3 canonical roles |
+| 45 | `ad59338` | 2026-10-07 | fix(auth): add role to User fillable for role switching simulation |
+| 46 | `b163ef2` | 2026-10-07 | docs: remove checkpoint section from week 6 practical report |
+| 47 | `0ef9a69` | 2026-10-07 | feat: complete week 6 rest api docs, test suite, and restore role middleware |
+| 48 | `bfdf531` | 2026-09-30 | docs: add lab report for week 5 (Muhammad Rifa Al-Rizqul Aulia) |
+| 49 | `bbaffc7` | 2026-09-30 | refactor(ui): streamline course create and edit forms and optimize aria accessibility |
+| 50 | `c716d5d` | 2026-09-30 | fix(ci): add submissions.show view and restore phpunit db configuration |
+| 51 | `1913567` | 2026-09-22 | docs: add lab report for week 4 and fix UpdateCourseRequest class |
+| 52 | `4f5a266` | 2026-09-16 | feat(ui): complete design system redesign, responsive layouts, role switcher, and illustrations |
+| 53 | `1bacd8a` | 2026-09-15 | ci: add Node.js setup and npm run build to compile Vite assets |
+| 54 | `7fe5654` | 2026-09-15 | ci: add --ignore-platform-reqs to composer install in GitHub Actions workflow |
+| 55 | `c98e924` | 2026-09-15 | perf(dashboard): eliminate N+1 subquery overhead on dashboard leaderboard |
+| 56 | `a764a1d` | 2026-09-15 | refactor(ui): fix sidebar scroll stickiness, remove AI slop cards & eyebrow pills, add week 3 docs draft |
+| 57 | `a59784f` | 2026-09-15 | feat(dashboard): populate authentic reference layout with dynamic database data for Pemrograman Web |
+| 58 | `c4ba686` | 2026-09-15 | test: update ExampleTest to verify root redirect and dashboard response |
+| 59 | `ba69cd8` | 2026-09-15 | feat(dashboard): implement authentic 3-panel layout matching DESIGN_REFERENCE.pdf image_013 |
+| 60 | `e4034db` | 2026-09-15 | ci: tambahkan workflow GitHub Actions untuk validasi migrasi seeder dan keamanan .env M1 |
+| 61 | `28fc03a` | 2026-09-15 | feat(users): integrasi UserController dan views manajemen pengguna modern sesuai DESIGN.md |
+| 62 | `7836276` | 2026-09-15 | feat(ui): implementasi design system baru berbasis DESIGN.md dan perombakan master layout |
+| 63 | `a33aeb6` | 2026-09-09 | fix(controller): lengkapi key id mata kuliah dan method create pada CourseController |
+| 64 | `027d219` | 2026-09-09 | docs: lengkapi dokumentasi build minggu 2, checkpoint, dan bukti git log rifa |
+| 65 | `ca4eb03` | 2026-09-09 | feat(layout): kembangkan komponen master layout blade x-layout berstandar modern |
+| 66 | `e57a1a5` | 2026-09-04 | fix: bersihkan rute eksperimen break XSS dari routes/web.php |
+| 67 | `41d8861` | 2026-09-04 | docs: tambah catatan minggu 2 rifa dan pemisahan folder img-rifa |
+| 68 | `69c7415` | 2026-09-02 | update dikit hehe |
+| 69 | `3d8a5d2` | 2026-09-02 | update file docs |
+| 70 | `7703875` | 2026-08-30 | docs: update catatan |
+| 71 | `3473f3a` | 2026-08-30 | docs: tambah catatan minggu 1 rifa, README tentang kelompok, dan buat halaman serta rute tentang |
 
 ### Muhammad Yuspa Ardiansyah (10241052) — 28 commit
 
@@ -324,30 +330,32 @@ Daftar lengkap seluruh commit non-merge pada branch `main` (per commit `5307b79`
 | 27 | `84bbcb7` | 2026-09-03 | Update dokumentasi Minggu 1 |
 | 28 | `a640e31` | 2026-09-02 | Minggu 1 Yuspa |
 
-### Nova Reskianti (10241058) — 20 commit
+### Nova Reskianti (10241058) — 22 commit
 
 | No | Commit | Tanggal | Pesan Commit |
 |:--:|:---:|:---:|:---|
-| 1 | `be61fda` | 2026-12-01 | docs: tambah catatan latihan read minggu 15 nova |
-| 2 | `81968e1` | 2026-12-01 | style: seragamkan istilah ui dan bersihkan kode frontend |
-| 3 | `3a87d5c` | 2026-12-01 | fix: perbaiki empty state dan responsivitas hp pada ui |
-| 4 | `a070464` | 2026-12-01 | docs: perbaikan catatan |
-| 5 | `30389e3` | 2026-11-24 | feat(test): tambah feature test form submission mahasiswa dan dokumen minggu 14 |
-| 6 | `9de8a0b` | 2026-11-18 | fix(views): hapus blok php fallback dan bersihkan pengecekan defensif courses/show sesuai review pr 55 |
-| 7 | `8f9b16c` | 2026-11-17 | docs: Update catatan  minggu 13 dan pasang pr template |
-| 8 | `0b2552c` | 2026-11-10 | docs(deployment): tambah panduan produksi Railway/VPS dan perbaiki overflow dropdown notifikasi di HP |
-| 9 | `86479ba` | 2026-11-03 | feat(ui): optimisasi performa matriks nilai, blade template hygiene, dan laporan minggu 11 Nova |
-| 10 | `b2d6ed0` | 2026-10-28 | catatan Minggu 9 dan Minggu 10 |
-| 11 | `791f282` | 2026-10-27 | feat(m3): Implementasi Sistem Tampilan Rekap Nilai Mahasiswa & Dosen |
-| 12 | `ec82207` | 2026-10-11 | docs:week 67 |
-| 13 | `3be6909` | 2026-10-10 | feat(ui): tambah tampilan Blade CRUD Assignment dan Material serta tombol aksi di course detail |
-| 14 | `ebef0e3` | 2026-09-30 | catatan-week-5-nova-reskianti |
-| 15 | `3bfa366` | 2026-09-23 | docs: add nova minggu 4 |
-| 16 | `8b29e53` | 2026-09-22 | feat: implement user form requests, backend search, and pagination with query string |
-| 17 | `ff6d890` | 2026-09-15 | docs: catatan week 3 |
-| 18 | `a9e59df` | 2026-09-09 | add: course controller and update documentation |
-| 19 | `2f40a3e` | 2026-09-04 | docs: add Nova week 2 |
-| 20 | `8309eb0` | 2026-09-02 | nambahkan punya nova |
+| 1 | `4710216` | 2026-12-09 | docs: tambah laporan akhir proyek kelompok 05 beserta lampiran |
+| 2 | `a6f8b84` | 2026-12-06 | docs: catatan minggu 15 |
+| 3 | `be61fda` | 2026-12-01 | docs: tambah catatan latihan read minggu 15 nova |
+| 4 | `81968e1` | 2026-12-01 | style: seragamkan istilah ui dan bersihkan kode frontend |
+| 5 | `3a87d5c` | 2026-12-01 | fix: perbaiki empty state dan responsivitas hp pada ui |
+| 6 | `a070464` | 2026-12-01 | docs: perbaikan catatan |
+| 7 | `30389e3` | 2026-11-24 | feat(test): tambah feature test form submission mahasiswa dan dokumen minggu 14 |
+| 8 | `9de8a0b` | 2026-11-18 | fix(views): hapus blok php fallback dan bersihkan pengecekan defensif courses/show sesuai review pr 55 |
+| 9 | `8f9b16c` | 2026-11-17 | docs: Update catatan  minggu 13 dan pasang pr template |
+| 10 | `0b2552c` | 2026-11-10 | docs(deployment): tambah panduan produksi Railway/VPS dan perbaiki overflow dropdown notifikasi di HP |
+| 11 | `86479ba` | 2026-11-03 | feat(ui): optimisasi performa matriks nilai, blade template hygiene, dan laporan minggu 11 Nova |
+| 12 | `b2d6ed0` | 2026-10-28 | catatan Minggu 9 dan Minggu 10 |
+| 13 | `791f282` | 2026-10-27 | feat(m3): Implementasi Sistem Tampilan Rekap Nilai Mahasiswa & Dosen |
+| 14 | `ec82207` | 2026-10-11 | docs:week 67 |
+| 15 | `3be6909` | 2026-10-10 | feat(ui): tambah tampilan Blade CRUD Assignment dan Material serta tombol aksi di course detail |
+| 16 | `ebef0e3` | 2026-09-30 | catatan-week-5-nova-reskianti |
+| 17 | `3bfa366` | 2026-09-23 | docs: add nova minggu 4 |
+| 18 | `8b29e53` | 2026-09-22 | feat: implement user form requests, backend search, and pagination with query string |
+| 19 | `ff6d890` | 2026-09-15 | docs: catatan week 3 |
+| 20 | `a9e59df` | 2026-09-09 | add: course controller and update documentation |
+| 21 | `2f40a3e` | 2026-09-04 | docs: add Nova week 2 |
+| 22 | `8309eb0` | 2026-09-02 | nambahkan punya nova |
 
 ### Muhammad Zaldy Syah Firaz (10241054) — 20 commit
 
@@ -374,17 +382,29 @@ Daftar lengkap seluruh commit non-merge pada branch `main` (per commit `5307b79`
 | 19 | `ee90894` | 2026-09-02 | commit: penambahan catatan zaldy |
 | 20 | `bb9d883` | 2026-08-27 | commit pertama: setup laravel |
 
-### Muhammad Farin Murtadho Syafiq (10241046) — 8 commit
+### Muhammad Farin Murtadho Syafiq (10241046) — 20 commit
 
 | No | Commit | Tanggal | Pesan Commit |
 |:--:|:---:|:---:|:---|
-| 1 | `a473a22` | 2026-11-25 | docs: menyelaraskan dokumentasi keamanan dan debugging dengan draf yuspa |
-| 2 | `5a0988c` | 2026-11-25 | feat(test): implementasi seederless factories, feature test database integrity dan dokumen debugging minggu 14 |
-| 3 | `5ce1aec` | 2026-11-18 | fix(seeder): selesaikan temuan peer review m13 dengan penguatan keamanan entrypoint, bulk attach, dan modularisasi seeder |
-| 4 | `7c4b520` | 2026-11-10 | feat(seeder): refaktor DatabaseSeeder bebas faker dan tambah DemoAccountSeeder produksi |
-| 5 | `2cbc3db` | 2026-11-04 | feat(database): menambahkan migrasi index performa untuk optimasi query |
-| 6 | `0c46344` | 2026-09-14 | Add UsersController |
-| 7 | `0d0cca4` | 2026-09-09 | Update index view |
-| 8 | `dd1e5db` | 2026-09-02 | Menambahkan catatan minggu 1 Farin |
+| 1 | `52ec897` | 2026-12-09 | docs: tambah catatan praktikum minggu 15 (integrasi dan latihan READ berpasangan) |
+| 2 | `3257551` | 2026-12-09 | docs: tambah catatan praktikum minggu 14 (debugging dan testing basis data) |
+| 3 | `2b809d3` | 2026-12-09 | docs: tambah catatan praktikum minggu 13 (kolaborasi git dan peer review) |
+| 4 | `8ff8880` | 2026-12-09 | docs: tambah catatan praktikum minggu 11 (optimisasi performa dan indeks DB) |
+| 5 | `a96563d` | 2026-12-09 | docs: tambah catatan praktikum minggu 10 (event, queue, notifikasi M3) |
+| 6 | `d4cf811` | 2026-12-09 | docs: tambah catatan praktikum minggu 09 (upload berkas privat) |
+| 7 | `e91885a` | 2026-12-09 | docs: tambah catatan praktikum minggu 07 (autentikasi, otorisasi M2) |
+| 8 | `56ad9ec` | 2026-12-09 | docs: tambah catatan praktikum minggu 06 (REST API v1, Sanctum, Resource) |
+| 9 | `7898aab` | 2026-12-09 | docs: tambah catatan praktikum minggu 05 (routing lanjutan, middleware, IDOR) |
+| 10 | `e5341b2` | 2026-12-09 | docs: tambah catatan praktikum minggu 04 (session, validasi, pagination) |
+| 11 | `cf33fd6` | 2026-12-09 | docs: tambah catatan praktikum minggu 03 (database, migrasi, relasi M1) |
+| 12 | `f79c7f5` | 2026-12-09 | docs: tambah catatan praktikum minggu 02 (route, controller, view) |
+| 13 | `a473a22` | 2026-11-25 | docs: menyelaraskan dokumentasi keamanan dan debugging dengan draf yuspa |
+| 14 | `5a0988c` | 2026-11-25 | feat(test): implementasi seederless factories, feature test database integrity dan dokumen debugging minggu 14 |
+| 15 | `5ce1aec` | 2026-11-18 | fix(seeder): selesaikan temuan peer review m13 dengan penguatan keamanan entrypoint, bulk attach, dan modularisasi seeder |
+| 16 | `7c4b520` | 2026-11-10 | feat(seeder): refaktor DatabaseSeeder bebas faker dan tambah DemoAccountSeeder produksi |
+| 17 | `2cbc3db` | 2026-11-04 | feat(database): menambahkan migrasi index performa untuk optimasi query |
+| 18 | `0c46344` | 2026-09-14 | Add UsersController |
+| 19 | `0d0cca4` | 2026-09-09 | Update index view |
+| 20 | `dd1e5db` | 2026-09-02 | Menambahkan catatan minggu 1 Farin |
 
 

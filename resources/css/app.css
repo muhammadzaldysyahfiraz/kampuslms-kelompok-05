@@ -494,7 +494,7 @@ body {
     user-select: none;
 }
 
-body > *:not(#notion-campus-backdrop):not(script):not(style) {
+:where(body > *:not(#notion-campus-backdrop):not(script):not(style)) {
     position: relative;
     z-index: 10;
 }
@@ -502,9 +502,8 @@ body > *:not(#notion-campus-backdrop):not(script):not(style) {
 header[role="banner"] {
     position: sticky;
     top: 0;
-    z-index: 30;
-    background-color: rgba(255, 255, 255, 0.98);
-    backdrop-filter: blur(8px);
+    z-index: 50;
+    background-color: #ffffff;
 }
 
 footer[role="contentinfo"] {

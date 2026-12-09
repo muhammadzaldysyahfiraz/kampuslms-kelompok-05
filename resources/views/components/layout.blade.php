@@ -37,7 +37,7 @@
     </a>
 
     {{-- TOP NAVIGATION BAR --}}
-    <header class="sticky top-0 z-30 bg-white border-b border-slate-200" role="banner">
+    <header class="sticky top-0 z-50 bg-white border-b border-slate-200" role="banner">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-2">
 
             {{-- Logo Brand & Desktop Navbar Links --}}
@@ -98,7 +98,7 @@
                         {{-- Dropdown Panel --}}
                         <div
                             id="notif-dropdown"
-                            class="hidden fixed left-4 right-4 top-16 rounded-xl bg-white border border-slate-200 shadow-lg z-50 overflow-hidden divide-y divide-slate-100 transition-all sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-2 sm:w-96"
+                            class="hidden fixed left-4 right-4 top-16 rounded-xl bg-white border border-slate-200 shadow-xl ring-1 ring-slate-900/5 z-[60] overflow-hidden divide-y divide-slate-100 transition-all sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-2 sm:w-96"
                         >
                             <div class="px-4 py-3 flex items-center justify-between bg-slate-50/70">
                                 <div class="flex items-center gap-2">
@@ -178,8 +178,8 @@
                             </div>
                         </div>
 
-                        {{-- Tombol Logout --}}
-                        <form action="{{ route('logout') }}" method="POST" class="inline ml-1">
+                        {{-- Tombol Logout (hanya tampil di desktop; di mobile ada di dalam menu hamburger) --}}
+                        <form action="{{ route('logout') }}" method="POST" class="hidden md:inline ml-1">
                             @csrf
                             <button
                                 type="submit"
@@ -296,6 +296,7 @@
             if (!dropdown || !btn) return;
             const isHidden = dropdown.classList.contains('hidden');
             if (isHidden) {
+                closeMobileNav();
                 dropdown.classList.remove('hidden');
                 btn.setAttribute('aria-expanded', 'true');
             } else {
@@ -307,6 +308,8 @@
             const drawer = document.getElementById('mobile-nav-drawer');
             const toggleBtn = document.getElementById('mobile-nav-toggle');
             if (drawer && toggleBtn) {
+                const willOpen = drawer.classList.contains('hidden');
+                if (willOpen) closeNotifDropdown();
                 const isHidden = drawer.classList.toggle('hidden');
                 toggleBtn.setAttribute('aria-expanded', String(!isHidden));
             }
